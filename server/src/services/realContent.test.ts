@@ -38,8 +38,8 @@ describe("real dialogue content", () => {
       expect(topics.has(topic)).toBe(true);
     }
   });
-  
-    // ---------------------------------------------------------------
+
+  // ---------------------------------------------------------------
   // Test 4: The whole graph is valid (rules 5 and 6, endings reachable)
   // ---------------------------------------------------------------
   it("has no unreachable nodes, no dead ends, and every node can reach an ending", () => {
