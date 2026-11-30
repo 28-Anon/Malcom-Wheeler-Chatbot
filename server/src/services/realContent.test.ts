@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { loadDialogueContent } from "./dialogueLoader.js";
-
+import { validateGraph } from "./graphValidator.js";
 /**
  * Checks the real dialogue files in src/data, not test data.
  * If anyone breaks a dialogue file, intents.json or fallbacks.json, these tests fail.
@@ -37,5 +37,15 @@ describe("real dialogue content", () => {
     for (const topic of ["military", "pulps", "founding", "downfall", "legacy"]) {
       expect(topics.has(topic)).toBe(true);
     }
+  });
+  
+    // ---------------------------------------------------------------
+  // Test 4: The whole graph is valid (rules 5 and 6, endings reachable)
+  // ---------------------------------------------------------------
+  it("has no unreachable nodes, no dead ends, and every node can reach an ending", () => {
+    const { graph } = loadDialogueContent();
+
+    // Checking for an empty list means a failure shows exactly which nodes are wrong
+    expect(validateGraph(graph)).toEqual([]);
   });
 });
