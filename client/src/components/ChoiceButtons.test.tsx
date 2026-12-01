@@ -11,14 +11,14 @@ const choices = [
 
 /**
  * Tests for the reply choice buttons.
- * Covers showing the available choices (FR 2.1), reporting which one was picked,
+ * Covers showing the available choices (1.2), reporting which one was picked,
  * disabling while waiting for the server, and the empty state on the ending screen.
  */
 describe("ChoiceButtons", () => {
   // ---------------------------------------------------------------
-  // Test 1: Showing one button per choice (FR 2.1)
+  // Test 1: Showing one button per choice (1.2)
   // ---------------------------------------------------------------
-  it("FR 2.1: shows one button for each choice", () => {
+  it("1.2: shows one button for each choice", () => {
     // onChoose isn't needed here, so an empty function is passed in
     render(<ChoiceButtons choices={choices} onChoose={() => {}} />);
 

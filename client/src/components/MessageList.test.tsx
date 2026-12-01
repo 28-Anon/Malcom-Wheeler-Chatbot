@@ -12,14 +12,14 @@ const messages: ChatMessage[] = [
 
 /**
  * Tests for the conversation history.
- * Covers keeping earlier messages visible (FR 5.1), labelling who said each message,
+ * Covers keeping earlier messages visible (3.3), labelling who said each message,
  * and the screen reader settings that announce new messages.
  */
 describe("MessageList", () => {
   // ---------------------------------------------------------------
-  // Test 1: Showing every message in order (FR 5.1)
+  // Test 1: Showing every message in order (3.3)
   // ---------------------------------------------------------------
-  it("FR 5.1: shows every message in the order it was said", () => {
+  it("3.3: shows every message in the order it was said", () => {
     render(<MessageList messages={messages} />);
 
     // Each message is one item in the list

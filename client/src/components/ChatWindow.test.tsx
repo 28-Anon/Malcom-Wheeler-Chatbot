@@ -18,9 +18,9 @@ const mockReply: DialogueResponse = {
 
 /**
  * Tests for the main conversation screen, with the API replaced by fakes.
- * Covers the opening (FR 1.2), choices and typed questions (FR 1.1, FR 2.1),
- * the conversation history (FR 5.1), the ending and restart (FR 4.3)
- * and the server being unreachable (FR 3.4).
+ * Covers the opening (1.1, 1.2), choices and typed questions (1.3, 2.1),
+ * the conversation history (3.3), the ending and restart (3.1)
+ * and the server being unreachable.
  */
 describe("ChatWindow", () => {
   // Before every test: clear any fakes set by earlier tests,
@@ -31,9 +31,9 @@ describe("ChatWindow", () => {
   });
 
   // ---------------------------------------------------------------
-  // Test 1: Loading the opening line and suggested questions (FR 1.2)
+  // Test 1: Loading the opening line and suggested questions (1.1, 1.2)
   // ---------------------------------------------------------------
-  it("FR 1.2: shows the opening line and suggested questions", async () => {
+  it("1.1, 1.2: shows the opening line and suggested questions", async () => {
     render(<ChatWindow />);
 
     // While waiting for the server, a loading message is shown
@@ -49,9 +49,9 @@ describe("ChatWindow", () => {
   });
 
   // ---------------------------------------------------------------
-  // Test 2: Picking a choice adds to the history (FR 2.1, FR 5.1)
+  // Test 2: Picking a choice adds to the history (1.3, 3.3)
   // ---------------------------------------------------------------
-  it("FR 5.1: picking a choice adds the user's message and the reply to the history", async () => {
+  it("3.3: picking a choice adds the user's message and the reply to the history", async () => {
     vi.mocked(sendChoice).mockResolvedValue(mockReply);
     const user = userEvent.setup();
     render(<ChatWindow />);
@@ -71,9 +71,9 @@ describe("ChatWindow", () => {
   });
 
   // ---------------------------------------------------------------
-  // Test 3: Asking a typed question (FR 1.1)
+  // Test 3: Asking a typed question (2.1)
   // ---------------------------------------------------------------
-  it("FR 1.1: sends a typed question and shows the reply", async () => {
+  it("2.1: sends a typed question and shows the reply", async () => {
     vi.mocked(sendQuestion).mockResolvedValue(mockReply);
     const user = userEvent.setup();
     render(<ChatWindow />);
@@ -86,9 +86,9 @@ describe("ChatWindow", () => {
   });
 
   // ---------------------------------------------------------------
-  // Test 4: Reaching the ending and starting again (FR 4.3)
+  // Test 4: Reaching the ending and starting again (3.1)
   // ---------------------------------------------------------------
-  it("FR 4.3: shows the ending screen and can start a new conversation", async () => {
+  it("3.1: shows the ending screen and can start a new conversation", async () => {
     vi.mocked(sendChoice).mockResolvedValue(mockEnding);
     const user = userEvent.setup();
     render(<ChatWindow />);
@@ -106,9 +106,9 @@ describe("ChatWindow", () => {
   });
 
   // ---------------------------------------------------------------
-  // Test 5: Server unreachable, then retrying (FR 3.4)
+  // Test 5: Server unreachable, then retrying
   // ---------------------------------------------------------------
-  it("FR 3.4: shows an error when the server cannot be reached, and can try again", async () => {
+  it("shows an error when the server cannot be reached, and can try again", async () => {
     // The first call fails as if the network were down. Later calls use the default from beforeEach.
     vi.mocked(startConversation).mockRejectedValueOnce(new Error("Network down"));
     const user = userEvent.setup();
