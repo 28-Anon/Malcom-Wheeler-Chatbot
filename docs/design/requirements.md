@@ -28,7 +28,7 @@ Now the requirements were created from the coursework brief and then properly es
 | 2.1 | The system shall allow the user to type a free-text question as an alternative to selecting a choice. | More natural interaction; extends beyond a basic choice tree. | Should | API test: `POST /api/sessions/:id/message` |
 | 2.2 | The system shall match typed questions to a relevant topic using the team's own keyword/intent matching. | Core logic must be team-built, not an LLM (brief requirement). | Should | Unit tests with sample questions per topic |
 | 2.3 | The system shall reply with an in-character fallback line when a typed question cannot be matched. | Keeps immersion and avoids dead ends. | Should | Unit test with unmatched input |
-| 2.4 | The system shall reject empty messages and messages longer than 500 characters with a clear error. | Prevents misuse and confusing behaviour. | Must | API test with invalid input; component test |
+| 2.4 | The system shall reject empty messages and messages longer than 200 characters with a clear error. | Prevents misuse and confusing behaviour. | Must | API test with invalid input; component test |
 
 ### 3.x Session & progress
 | ID | Requirement | Rationale | Priority | Verification |
