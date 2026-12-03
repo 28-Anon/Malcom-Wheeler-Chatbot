@@ -8,6 +8,7 @@ import {
   type DialogueNode,
   type Intent,
 } from "../validation/dialogueSchema.js";
+import { validateGraph } from "./graphValidator.js";
 
 /** The folder holding the real dialogue data (server/src/data). */
 export const DEFAULT_DATA_DIR = fileURLToPath(new URL("../data/", import.meta.url));
@@ -129,6 +130,11 @@ export function loadDialogueContent(dataDir: string = DEFAULT_DATA_DIR): Dialogu
       throw new Error(`intents.json: "${intent.intent}" targets missing node "${intent.target}"`);
     }
   }
-
+  // Rules 5 and 6, and every node can reach an ending: checks that need the whole graph
+  const problems = validateGraph(graph);
+  if (problems.length > 0) {
+    const list = problems.map((problem) => `- ${problem.nodeId}: ${problem.message} (${problem.rule})`).join("\n");
+    throw new Error(`The dialogue graph has problems:\n${list}`);
+  }
   return { graph, intents: intents.data, fallbackLines: fallbacks.data.fallbackLines };
 }
