@@ -32,7 +32,7 @@ describe("real dialogue content", () => {
   // ---------------------------------------------------------------
   it("1.9: has dialogue for at least five conversation topics", () => {
     const { graph } = loadDialogueContent();
-        const topics = new Set<string>([...graph.values()].map((node) => node.topic));
+    const topics = new Set<string>([...graph.values()].map((node) => node.topic));
 
     for (const topic of ["military", "pulps", "founding", "downfall", "legacy"]) {
       expect(topics.has(topic)).toBe(true);
@@ -43,9 +43,10 @@ describe("real dialogue content", () => {
   // Test 4: The whole graph is valid (rules 5 and 6, endings reachable)
   // ---------------------------------------------------------------
   it("has no unreachable nodes, no dead ends, and every node can reach an ending", () => {
-    const { graph } = loadDialogueContent();
+    const { graph, intents } = loadDialogueContent();
 
+    // Intent targets count as reachable, the same as when the server loads the content
     // Checking for an empty list means a failure shows exactly which nodes are wrong
-    expect(validateGraph(graph)).toEqual([]);
+    expect(validateGraph(graph, intents.map((intent) => intent.target))).toEqual([]);
   });
 });
