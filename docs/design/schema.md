@@ -50,7 +50,7 @@ server/src/data/
 │   ├── pulps.json        # adventure writing
 │   ├── founding.json     # National Allied, New Fun, Siegel & Shuster
 │   ├── downfall.json     # Donenfeld, Detective Comics, losing the company
-│   ├── legacy.json       # Superman, Batman, regrets
+│   ├── legacy.json       # Superman, Batman, regrets, hero and villain gallery
 │   └── endings.json      # ending_01 gate, ending_reconciled, ending_unfinished, ending_door_closed
 ├── fallbacks.json        # replies for unmatched typed questions
 ├── topics.json           # topic list for the "topics discovered" tracker
@@ -163,6 +163,14 @@ The server holds the session state. The client keeps the conversation history ac
 | `challengedBusiness` | The user challenged the business deal in the §8 example. |
 | `askedAboutSuperman` | Example flag for asking about Superman (§6). |
 
+### Topics explored
+
+Nodes in the `intro` and `ending` topics are not added to `topicsVisited`, so they don't count towards the topics tracker (`UNTRACKED_TOPICS` in `dialogueEngine.ts`).
+
+### Unlocking topics in the hub
+
+`intro_hub` choices use `requiresTopics`. Downfall appears after the user visits founding, and legacy appears after downfall. Typed questions skip the hub, so a typed question about a later topic, such as "Who is the Joker?", works from the start.
+
 ---
 
 ## 8. Example of two connected nodes
@@ -243,6 +251,11 @@ React sends `POST /api/sessions/:id/message` with a JSON body such as:
 The server validates the body with `messageSchema`. The `text` field must be a string. Trim surrounding whitespace, then reject a blank question or one longer than 200 characters (requirement 2.4). The client and server values of `MAX_QUESTION_LENGTH` must match.
 
 A valid question goes through the matcher. A match moves the conversation to its target node. An unmatched question returns a fallback on the current node.
+
+
+### 9.2 Fallback lines
+
+`fallbacks.json` holds an array called `fallbackLines`. When no intent matches, the server picks one at random, and the conversation stays on the current node.
 
 ---
 
