@@ -266,8 +266,8 @@ The loader uses Zod for the data it loads. Run `npm run validate:dialogue` to ch
 2. Every `choice.next` and `intent.target` points to a node that exists.
 3. Every node except `type: "ending"` has at least one choice.
 4. Every node and choice includes all required fields with the correct types.
-5. Every node is reachable from the opening node.
-6. Every non-ending node has at least one choice with no conditions.
+5. Every node is reachable from `intro_start` or an intent target.
+6. Every non-ending node has at least one choice with no conditions, so the user can never get stuck.
 7. Rapport effects stay within −25 to +25 per choice.
 8. Every topic ID must belong to the `topicIdSchema` enum. The loader skips `topics.json`, and `topicsFileSchema` is unused.
 9. Every node has a route to an ending.

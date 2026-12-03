@@ -10,7 +10,7 @@ const graph = buildDialogueGraph([
     name: "fixture.json",
     content: [
       {
-        id: "intro_01",
+        id: "intro_start",
         topic: "intro",
         type: "line",
         text: "Hello.",
@@ -23,7 +23,7 @@ const graph = buildDialogueGraph([
         type: "line",
         text: "The Cavalry.",
         mood: "proud",
-        choices: [{ id: "a", text: "Go on.", next: "intro_01" }],
+        choices: [{ id: "a", text: "Go on.", next: "intro_start" }],
       },
       {
         id: "secret_01",
@@ -32,7 +32,7 @@ const graph = buildDialogueGraph([
         text: "The full story.",
         mood: "guarded",
         conditions: { minRapport: 60 },
-        choices: [{ id: "a", text: "Go on.", next: "intro_01" }],
+        choices: [{ id: "a", text: "Go on.", next: "intro_start" }],
       },
       {
         id: "deflect_01",
@@ -41,7 +41,7 @@ const graph = buildDialogueGraph([
         text: "I'd rather not say.",
         mood: "guarded",
         conditions: { maxRapport: 59 },
-        choices: [{ id: "a", text: "Go on.", next: "intro_01" }],
+        choices: [{ id: "a", text: "Go on.", next: "intro_start" }],
       },
       { id: "the_end", topic: "ending", type: "ending", text: "Good day.", mood: "warm", choices: [] },
     ],
@@ -50,10 +50,10 @@ const graph = buildDialogueGraph([
 
 /** Test intents, in the order they'd appear in intents.json. Order matters for ties. */
 const intents: Intent[] = [
-  { intent: "early_cavalry", keywords: ["cavalry"], target: "intro_01" },
+  { intent: "early_cavalry", keywords: ["cavalry"], target: "intro_start" },
   { intent: "ask_army", keywords: ["army", "cavalry", "war"], target: "army_01" },
   { intent: "horses_first", keywords: ["horses"], target: "army_01" },
-  { intent: "horses_second", keywords: ["horses"], target: "intro_01" },
+  { intent: "horses_second", keywords: ["horses"], target: "intro_start" },
   { intent: "shooting_warm", keywords: ["the shooting"], target: "secret_01", conditions: { minRapport: 60 } },
   { intent: "shooting_cold", keywords: ["the shooting"], target: "deflect_01", conditions: { maxRapport: 59 } },
   { intent: "sneaky", keywords: ["sneaky"], target: "secret_01" },
@@ -151,7 +151,7 @@ describe("answerQuestion", () => {
     const first = answerQuestion(graph, intents, fallbackLines, start, "What's the weather?", () => 0);
     const second = answerQuestion(graph, intents, fallbackLines, start, "What's the weather?", () => 0.99);
 
-    expect(first.state.currentNodeId).toBe("intro_01");
+    expect(first.state.currentNodeId).toBe("intro_start");
     expect(first.fallbackLine).toBe("First fallback.");
     expect(second.fallbackLine).toBe("Second fallback.");
   });

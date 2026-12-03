@@ -40,25 +40,27 @@ function nextIds(node: DialogueNode | undefined): string[] {
  * Checks the whole dialogue graph for problems that no single file would show (schema.md section 11).
  * Returns every problem found, so they can all be fixed at once.
  * @param graph - All dialogue nodes.
+ * @param intentTargetIds - Nodes a typed question can jump to, so they count as ways into the graph.
  * @param startNodeId - Where every conversation starts.
  * @param engineOnlyNodeIds - Nodes the engine sends users to directly, so nothing needs to link to them.
  * @returns A list of problems. Empty if the graph is valid.
  */
 export function validateGraph(
   graph: DialogueGraph,
+  intentTargetIds: string[] = [],
   startNodeId: string = START_NODE_ID,
   engineOnlyNodeIds: string[] = [DOOR_CLOSED_NODE_ID],
 ): GraphProblem[] {
   const problems: GraphProblem[] = [];
 
-  // Rule 5: every node can be reached from the start, otherwise nobody will ever see it
-  const reachable = reachableFrom(graph, [startNodeId], (id) => nextIds(graph.get(id)));
+  // Rule 5: every node can be reached from the start or from a typed question, otherwise nobody will ever see it
+  const reachable = reachableFrom(graph, [startNodeId, ...intentTargetIds], (id) => nextIds(graph.get(id)));
   for (const id of graph.keys()) {
     if (!reachable.has(id) && !engineOnlyNodeIds.includes(id)) {
-      problems.push({ rule: "Rule 5", nodeId: id, message: `can't be reached from ${startNodeId}` });
+      problems.push({ rule: "Rule 5", nodeId: id, message: `can't be reached from ${startNodeId} or any intent` });
     }
   }
-
+  
   // Rule 6: every non-ending node has a choice with no conditions, so a user can never be left with no buttons
   for (const node of graph.values()) {
     if (node.type !== "ending" && !node.choices.some((choice) => choice.conditions === undefined)) {

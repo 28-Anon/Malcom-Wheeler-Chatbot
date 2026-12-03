@@ -7,10 +7,10 @@
   { "intent": "char_batman", "keywords": ["batman", "bruce wayne", "detective comics 27"], "target": "legacy_char_batman" },
   { "intent": "char_later_heroes", "keywords": ["wonder woman", "flash", "justice league", "green lantern", "aquaman"], "target": "legacy_char_later" },
 
-  { "intent": "ask_who", "keywords": ["who are you", "your name", "introduce yourself"], "target": "intro_02" },
+  { "intent": "ask_who", "keywords": ["who are you", "your name", "introduce yourself"], "target": "intro_who" },
 
   { "intent": "ask_family", "keywords": ["family", "mother", "childhood", "grew up", "roosevelt", "kipling"], "target": "military_01b" },
-  { "intent": "ask_army", "keywords": ["army", "cavalry", "military", "soldier", "major", "war"], "target": "military_01" },
+  { "intent": "ask_army", "keywords": ["army", "cavalry", "military", "soldier", "war"], "target": "military_01" },
   { "intent": "ask_school", "keywords": ["school", "manlius", "join the army", "joined the army"], "target": "military_02" },
   { "intent": "ask_postings", "keywords": ["mexico", "border", "philippines", "siberia", "bolsheviks"], "target": "military_03" },
   { "intent": "ask_france", "keywords": ["france", "french", "saint cyr"], "target": "military_03b" },
@@ -37,6 +37,13 @@
   { "intent": "ask_regrets", "keywords": ["regret", "regrets", "mistake", "wrong partner"], "target": "legacy_02" },
   { "intent": "ask_advice", "keywords": ["advice", "start a company", "starting a company"], "target": "legacy_03" },
   { "intent": "ask_legacy", "keywords": ["legacy", "proud of", "remembered", "children reading"], "target": "legacy_01" },
+  { "intent": "ask_how_are_you", "keywords": ["how are you", "how have you been", "how are things", "you alright", "you ok"], "target": "intro_how_are_you" },
+  { "intent": "greet_formal", "keywords": ["pleased to meet you", "nice to meet you", "how do you do", "greetings"], "target": "intro_formal", "conditions": { "blockedByFlags": ["introDone"] } },
+  { "intent": "greet_morning", "keywords": ["good morning"], "target": "intro_morning", "conditions": { "blockedByFlags": ["introDone"] } },
+  { "intent": "greet_afternoon", "keywords": ["good afternoon"], "target": "intro_afternoon", "conditions": { "blockedByFlags": ["introDone"] } },
+  { "intent": "greet_evening", "keywords": ["good evening"], "target": "intro_evening", "conditions": { "blockedByFlags": ["introDone"] } },
+  { "intent": "say_hello", "keywords": ["hello", "hi", "hey", "hiya", "howdy", "yo", "whats up"], "target": "intro_hello", "conditions": { "blockedByFlags": ["introDone"] } },
+  { "intent": "say_hello_again", "keywords": ["hello", "hi", "hey", "hiya", "howdy", "yo", "whats up", "good morning", "good afternoon", "good evening", "pleased to meet you", "nice to meet you", "how do you do", "greetings"], "target": "intro_hello_again", "conditions": { "requiresFlags": ["introDone"] } },
 
   { "intent": "say_goodbye", "keywords": ["bye", "goodbye", "farewell", "thats all", "that is all", "im done"], "target": "ending_01" }
 ]

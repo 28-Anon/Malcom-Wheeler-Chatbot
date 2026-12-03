@@ -11,6 +11,17 @@
       { "id": "b", "text": "Wasn't that a risk?", "next": "founding_03" }
     ]
   },
+    {
+    "id": "founding_what_started",
+    "topic": "founding",
+    "type": "line",
+    "text": "Comic books, friend. Every newspaper strip worth reprinting was already spoken for, so I made my own. New stories and new characters, all in one magazine.",
+    "mood": "proud",
+    "choices": [
+      { "id": "a", "text": "What did you call your company?", "next": "founding_02" },
+      { "id": "b", "text": "Wasn't that a risk?", "next": "founding_03" }
+    ]
+  },
   {
     "id": "founding_02",
     "topic": "founding",
