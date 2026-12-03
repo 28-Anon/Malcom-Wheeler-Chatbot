@@ -7,7 +7,7 @@ import { EndingScreen } from "./EndingScreen";
 /**
  * Tests for the ending screen.
  * Covers showing the closing line, listing the topics the user explored,
- * and starting a new conversation (FR 4.3).
+ * and starting a new conversation (3.1).
  */
 describe("EndingScreen", () => {
   // ---------------------------------------------------------------
@@ -47,9 +47,9 @@ describe("EndingScreen", () => {
   });
 
   // ---------------------------------------------------------------
-  // Test 4: Starting a new conversation (FR 4.3)
+  // Test 4: Starting a new conversation (3.1)
   // ---------------------------------------------------------------
-  it("FR 4.3: lets the user start a new conversation", async () => {
+  it("3.1: lets the user start a new conversation", async () => {
     const onRestart = vi.fn();
     render(<EndingScreen ending={mockEnding.node} state={mockEnding.state} onRestart={onRestart} />);
 

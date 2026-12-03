@@ -15,7 +15,7 @@ function createTestApp() {
   return app;
 }
 
-describe("typed question validation (FR 3.2)", () => {
+describe("typed question validation (2.4)", () => {
   const app = createTestApp();
 
   it("accepts a question exactly at the limit", async () => {

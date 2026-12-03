@@ -5,14 +5,14 @@ import { MAX_QUESTION_LENGTH, QuestionInput } from "./QuestionInput";
 
 /**
  * Tests for the free-text question box.
- * Covers sending a question (FR 1.1), blocking empty questions (FR 3.1)
- * and the length limit (FR 3.2), including boundary tests at the limit.
+ * Covers sending a question (2.1), blocking empty questions (2.4)
+ * and the length limit (2.4), including boundary tests at the limit.
  */
 describe("QuestionInput", () => {
   // ---------------------------------------------------------------
-  // Test 1: Sending a question (FR 1.1)
+  // Test 1: Sending a question (2.1)
   // ---------------------------------------------------------------
-  it("FR 1.1: sends the typed question", async () => {
+  it("2.1: sends the typed question", async () => {
     // Arrange: a fake onSubmit that records how it was called, and a simulated user
     const onSubmit = vi.fn();
     const user = userEvent.setup();
@@ -44,9 +44,9 @@ describe("QuestionInput", () => {
   });
 
   // ---------------------------------------------------------------
-  // Test 3: Blocking empty or blank questions (FR 3.1)
+  // Test 3: Blocking empty or blank questions (2.4)
   // ---------------------------------------------------------------
-  it("FR 3.1: does not send an empty or blank question", async () => {
+  it("2.4: does not send an empty or blank question", async () => {
     const onSubmit = vi.fn();
     const user = userEvent.setup();
     render(<QuestionInput onSubmit={onSubmit} />);
@@ -62,9 +62,9 @@ describe("QuestionInput", () => {
   });
 
   // ---------------------------------------------------------------
-  // Test 4: Blocking questions over the length limit (FR 3.2)
+  // Test 4: Blocking questions over the length limit (2.4)
   // ---------------------------------------------------------------
-  it("FR 3.2: blocks questions over the limit and tells the user the limit", async () => {
+  it("2.4: blocks questions over the limit and tells the user the limit", async () => {
     const onSubmit = vi.fn();
     const user = userEvent.setup();
     render(<QuestionInput onSubmit={onSubmit} />);
@@ -82,9 +82,9 @@ describe("QuestionInput", () => {
   });
 
   // ---------------------------------------------------------------
-  // Test 5: Allowing a question exactly at the limit (FR 3.2, boundary)
+  // Test 5: Allowing a question exactly at the limit (2.4, boundary)
   // ---------------------------------------------------------------
-  it("FR 3.2: allows a question exactly at the limit", async () => {
+  it("2.4: allows a question exactly at the limit", async () => {
     const onSubmit = vi.fn();
     const user = userEvent.setup();
     render(<QuestionInput onSubmit={onSubmit} />);
