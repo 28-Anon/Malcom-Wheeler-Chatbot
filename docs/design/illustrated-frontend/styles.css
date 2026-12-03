@@ -1,0 +1,14 @@
+@font-face { font-family: DM Sans; src: url(DMSans400.woff2); font-weight: 400; }
+@font-face { font-family: DM Sans; src: url(DMSans700.woff2); font-weight: 700; }
+@font-face { font-family: Instrument Serif; src: url(InstrumentSerif400.woff2); }
+@font-face { font-family: Barlow Condensed; src: url(BarlowCondensed700.woff2); }
+body { margin: 0; background: #cad1d7; color: #19263a; font: 16px "DM Sans", sans-serif; }
+header { background: #fff; padding: .5rem 1rem; display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: center; }
+select { min-height: 44px; font: inherit; max-width: 65vw; }
+#viewport { margin: auto; overflow: hidden; position: relative; }
+.board { position: relative; transform-origin: top left; overflow: hidden; }
+.layer, .hotspot { position: absolute; box-sizing: border-box; }
+.layer { margin: 0; }
+.text { white-space: pre; line-height: 1.2; }
+.photo { object-fit: cover; }
+.hotspot:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
