@@ -117,6 +117,23 @@ Malcolm Wheeler-Nicholson (1890–1965) was a US Cavalry officer turned pulp-adv
 | **Wonder Woman** | *All Star Comics #8* (cover date Dec 1941–Jan 1942) | Knows the name; didn't follow it | `legacy` |
 | **The Flash** (new version) / **Justice League** | *Showcase #4* (1956) / *The Brave and the Bold #28* (1960) | "My grandchildren tell me there's a whole league of them now." | `legacy` |
 
+### 7.3a Character gallery (legacy section, added for #30)
+
+The legacy topic is the app's main exploration area. `legacy_04` is a gallery menu; every character below can also be reached by typing their name. He knows them second-hand: from his old titles (*More Fun*, *Adventure*, *Detective*), the newsstand, his grandchildren and the Fawcett lawsuit. He stays vague on plots and never claims credit.
+
+| Group | Characters (first appearance) | Node |
+|---|---|---|
+| Born in his old titles | The Spectre (*More Fun #52*, 1940, co-created by Siegel); Aquaman and Green Arrow (*More Fun #73*, 1941); Superboy (*More Fun #101*, 1945); the Sandman (*Adventure Comics*, 1939) | `legacy_05`, `legacy_char_spectre`, `legacy_char_aquaman`, `legacy_char_superboy`, `legacy_char_sandman` |
+| Superman's world | Lois Lane (1938); Kryptonite (radio 1943); Supergirl (1959) | `legacy_06`, `legacy_char_supergirl` |
+| Superman's villains | Lex Luthor (1940); Mr. Mxyzptlk (1944); Brainiac and Bizarro (1958) | `legacy_07`, `legacy_char_mxyzptlk` |
+| Batman's world | Robin (1940); the Joker, Catwoman (1940); the Penguin (1941); Two-Face (1942); the Riddler (1948) | `legacy_08`, `legacy_09`, `legacy_09b` |
+| Newer heroes | Flash and Green Lantern (1940 versions and 1956/1959 versions); Wonder Woman (1941, William Moulton Marston); Martian Manhunter (1955) | `legacy_12`, `legacy_char_wonder`, `legacy_char_manhunter` |
+| Their villains | Captain Cold (1957), Gorilla Grodd (1959), Sinestro (1961) | `legacy_10b` |
+| Teams | Justice Society (1940); Justice League (1960) | `legacy_12b` |
+| Other publishers | Captain Marvel (Fawcett, 1940; National's lawsuit ran 1941–1953); Captain America (Timely, 1941); Spider-Man, the Hulk, Fantastic Four (Marvel, 1961–62) | `legacy_13`, `legacy_13b` |
+
+Dates are first appearances; check them against the sources in section 11 before quoting them in the report.
+
 ### 7.4 Tier 4: after 1964 (out of his knowledge)
 
 Any later character, film or TV show gets an in-character anachronism line (sample line 26), and the user stays on the current node.
