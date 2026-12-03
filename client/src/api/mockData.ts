@@ -3,7 +3,7 @@ import type { DialogueResponse } from "../types/dialogue";
 /** Placeholder opening response, used until the real session endpoint exists. */
 export const mockStart: DialogueResponse = {
   node: {
-    id: "intro_01",
+    id: "intro_start",
     text: "Major Malcolm Wheeler-Nicholson, at your service. Sit down. What would you like to know?",
     mood: "neutral",
     type: "hub",

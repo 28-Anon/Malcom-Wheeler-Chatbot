@@ -6,7 +6,7 @@ import { buildDialogueGraph, type DialogueContent } from "../services/dialogueLo
 
 /**
  * A small test conversation:
- *   intro_01 ─ polite (+10) ─▶ army_01 ─ secret (rapport 70+) ─▶ the_end
+ *   intro_start ─ polite (+10) ─▶ army_01 ─ secret (rapport 70+) ─▶ the_end
  *            ─ rude (-25) ───▶ rude_01 ─ ruder (-25) ─▶ door closed
  *            ─ leave ────────▶ the_end
  */
@@ -16,7 +16,7 @@ const content: DialogueContent = {
       name: "fixture.json",
       content: [
         {
-          id: "intro_01",
+          id: "intro_start",
           topic: "intro",
           type: "line",
           text: "Hello.",
@@ -33,7 +33,7 @@ const content: DialogueContent = {
           type: "line",
           text: "I beg your pardon?",
           mood: "angry",
-          choices: [{ id: "ruder", text: "Ruder.", next: "intro_01", effects: { rapport: -25 } }],
+          choices: [{ id: "ruder", text: "Ruder.", next: "intro_start", effects: { rapport: -25 } }],
         },
         {
           id: "army_01",
@@ -42,7 +42,7 @@ const content: DialogueContent = {
           text: "The Cavalry.",
           mood: "proud",
           choices: [
-            { id: "back", text: "Back.", next: "intro_01" },
+            { id: "back", text: "Back.", next: "intro_start" },
             { id: "secret", text: "A secret?", next: "the_end", conditions: { minRapport: 70 } },
           ],
         },
@@ -71,7 +71,7 @@ describe("POST /api/sessions", () => {
 
     expect(response.status).toBe(201);
     expect(typeof response.body.sessionId).toBe("string");
-    expect(response.body.node.id).toBe("intro_01");
+    expect(response.body.node.id).toBe("intro_start");
     expect(response.body.choices.map((choice: { id: string }) => choice.id)).toEqual(["polite", "rude", "leave"]);
   });
 
@@ -193,7 +193,7 @@ describe("POST /api/sessions/:id/message", () => {
     const response = await request(app).post(`/api/sessions/${sessionId}/message`).send({ text: "What's the weather like?" });
 
     expect(response.body.node.text).toBe("I'm not sure I follow you.");
-    expect(response.body.node.id).toBe("intro_01");
+    expect(response.body.node.id).toBe("intro_start");
     expect(response.body.choices).toHaveLength(3);
   });
 

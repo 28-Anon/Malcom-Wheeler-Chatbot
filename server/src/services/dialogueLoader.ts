@@ -14,7 +14,7 @@ import { validateGraph } from "./graphValidator.js";
 export const DEFAULT_DATA_DIR = fileURLToPath(new URL("../data/", import.meta.url));
 
 /** Nodes the engine relies on, which must always exist (schema.md rule 5 and section 10). */
-const REQUIRED_NODE_IDS = ["intro_01", "ending_door_closed"];
+const REQUIRED_NODE_IDS = ["intro_start", "ending_door_closed"];
 
 /** Every dialogue node from every file, looked up by node id. */
 export type DialogueGraph = Map<string, DialogueNode>;

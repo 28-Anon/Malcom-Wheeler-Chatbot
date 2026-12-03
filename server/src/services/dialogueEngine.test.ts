@@ -14,7 +14,7 @@ import {
 
 /**
  * A small test conversation, built so each test can reach one rule:
- *   intro_01 ─ polite (+10) ──▶ founding_01 ─ secret (rapport 60+) ─▶ secret_01 ─▶ the_end
+ *   intro_start ─ polite (+10) ──▶ founding_01 ─ secret (rapport 60+) ─▶ secret_01 ─▶ the_end
  *            ─ neutral ───────▶ founding_01 ─ leave ─────────────────────────────▶ the_end
  *            ─ rude (-25) ────▶ rude_01 ─ ruder (-25) ─▶ door closed (rapport below 25)
  */
@@ -23,7 +23,7 @@ const graph = buildDialogueGraph([
     name: "fixture.json",
     content: [
       {
-        id: "intro_01",
+        id: "intro_start",
         topic: "intro",
         type: "line",
         text: "Hello.",
@@ -40,7 +40,7 @@ const graph = buildDialogueGraph([
         type: "line",
         text: "I beg your pardon?",
         mood: "angry",
-        choices: [{ id: "ruder", text: "Ruder.", next: "intro_01", effects: { rapport: -25 } }],
+        choices: [{ id: "ruder", text: "Ruder.", next: "intro_start", effects: { rapport: -25 } }],
       },
       {
         id: "founding_01",
@@ -91,7 +91,7 @@ describe("startSession", () => {
   it("1.1: starts at the opening node with the starting rapport and topics", () => {
     const state = newSession();
 
-    expect(state.currentNodeId).toBe("intro_01");
+    expect(state.currentNodeId).toBe("intro_start");
     expect(state.rapport).toBe(50);
     expect(state.topicsUnlocked).toEqual(STARTING_TOPICS);
     // "intro" isn't a subject of the conversation, so it isn't listed as explored
@@ -190,7 +190,7 @@ describe("chooseOption", () => {
     chooseOption(graph, start, "polite");
 
     expect(start.rapport).toBe(50);
-    expect(start.currentNodeId).toBe("intro_01");
+    expect(start.currentNodeId).toBe("intro_start");
   });
 });
 

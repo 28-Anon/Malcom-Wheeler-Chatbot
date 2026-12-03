@@ -275,7 +275,7 @@ The data loader validates every file with Zod, and a graph validator script chec
 2. Every `choice.next` and `intent.target` points to a node that exists.
 3. Every node except `type: "ending"` has at least one choice.
 4. Every node and choice includes all required fields with the correct types.
-5. Every node is reachable from `intro_01`.
+5. Every node is reachable from `intro_start` or an intent target.
 6. Every non-ending node has at least one choice with no conditions, so the user can never get stuck.
 7. Rapport effects stay within −25 to +25 per choice.
 8. Every `topic` matches an entry in `topics.json`.
