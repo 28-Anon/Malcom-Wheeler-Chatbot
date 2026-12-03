@@ -57,8 +57,23 @@ describe("validateGraph", () => {
     ]);
 
     expect(validateGraph(graph)).toEqual([
-      { rule: "Rule 5", nodeId: "orphan_01", message: "can't be reached from intro_01" },
+      { rule: "Rule 5", nodeId: "orphan_01", message: "can't be reached from intro_01 or any intent" },
     ]);
+  });
+
+  // ---------------------------------------------------------------
+  // Test 2b: Nodes only reached by typing (rule 5)
+  // ---------------------------------------------------------------
+  it("rule 5: counts a node an intent targets as reachable", () => {
+    // greeting_01 has no choice linking to it, but a typed question can jump there
+    const graph = makeGraph([
+      line("intro_01", [choice("a", "the_end")]),
+      line("greeting_01", [choice("a", "the_end")]),
+      ending("the_end"),
+      doorClosed,
+    ]);
+
+    expect(validateGraph(graph, ["greeting_01"])).toEqual([]);
   });
 
   // ---------------------------------------------------------------

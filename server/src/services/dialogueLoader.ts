@@ -131,7 +131,7 @@ export function loadDialogueContent(dataDir: string = DEFAULT_DATA_DIR): Dialogu
     }
   }
   // Rules 5 and 6, and every node can reach an ending: checks that need the whole graph
-  const problems = validateGraph(graph);
+    const problems = validateGraph(graph, intents.data.map((intent) => intent.target));
   if (problems.length > 0) {
     const list = problems.map((problem) => `- ${problem.nodeId}: ${problem.message} (${problem.rule})`).join("\n");
     throw new Error(`The dialogue graph has problems:\n${list}`);
