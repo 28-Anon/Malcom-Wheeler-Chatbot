@@ -2,7 +2,7 @@ import type { Choice, Conditions, DialogueNode, Effects, Mood, TopicId } from ".
 import type { DialogueGraph } from "./dialogueLoader.js";
 
 /** Where every conversation starts (schema.md validation rule 5). */
-export const START_NODE_ID = "intro_01";
+export const START_NODE_ID = "intro_start";
 
 /** The ending the engine sends the user to when rapport falls too low (schema.md section 10). */
 export const DOOR_CLOSED_NODE_ID = "ending_door_closed";

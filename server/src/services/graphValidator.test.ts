@@ -35,7 +35,7 @@ describe("validateGraph", () => {
   it("finds no problems in a valid graph", () => {
     // ending_door_closed isn't linked from anywhere, but that's allowed: the engine sends users there
     const graph = makeGraph([
-      line("intro_01", [choice("a", "middle_01")]),
+      line("intro_start", [choice("a", "middle_01")]),
       line("middle_01", [choice("a", "the_end")]),
       ending("the_end"),
       doorClosed,
@@ -47,18 +47,33 @@ describe("validateGraph", () => {
   // ---------------------------------------------------------------
   // Test 2: Nodes nobody can reach (rule 5)
   // ---------------------------------------------------------------
-  it("rule 5: reports a node that can't be reached from intro_01", () => {
+  it("rule 5: reports a node that can't be reached from intro_start", () => {
     // orphan_01 links onwards, but nothing links to it, so nobody would ever see it
     const graph = makeGraph([
-      line("intro_01", [choice("a", "the_end")]),
+      line("intro_start", [choice("a", "the_end")]),
       line("orphan_01", [choice("a", "the_end")]),
       ending("the_end"),
       doorClosed,
     ]);
 
     expect(validateGraph(graph)).toEqual([
-      { rule: "Rule 5", nodeId: "orphan_01", message: "can't be reached from intro_01" },
+      { rule: "Rule 5", nodeId: "orphan_01", message: "can't be reached from intro_start or any intent" },
     ]);
+  });
+
+  // ---------------------------------------------------------------
+  // Test 2b: Nodes only reached by typing (rule 5)
+  // ---------------------------------------------------------------
+  it("rule 5: counts a node an intent targets as reachable", () => {
+    // greeting_01 has no choice linking to it, but a typed question can jump there
+    const graph = makeGraph([
+      line("intro_start", [choice("a", "the_end")]),
+      line("greeting_01", [choice("a", "the_end")]),
+      ending("the_end"),
+      doorClosed,
+    ]);
+
+    expect(validateGraph(graph, ["greeting_01"])).toEqual([]);
   });
 
   // ---------------------------------------------------------------
@@ -67,7 +82,7 @@ describe("validateGraph", () => {
   it("rule 6: reports a node where every choice has conditions", () => {
     // At rapport below 60, the only choice is hidden, so the user would see no buttons
     const graph = makeGraph([
-      line("intro_01", [choice("a", "the_end", { conditions: { minRapport: 60 } })]),
+      line("intro_start", [choice("a", "the_end", { conditions: { minRapport: 60 } })]),
       ending("the_end"),
       doorClosed,
     ]);
@@ -75,7 +90,7 @@ describe("validateGraph", () => {
     const problems = validateGraph(graph);
 
     expect(problems).toHaveLength(1);
-    expect(problems[0]).toMatchObject({ rule: "Rule 6", nodeId: "intro_01" });
+    expect(problems[0]).toMatchObject({ rule: "Rule 6", nodeId: "intro_start" });
   });
 
   // ---------------------------------------------------------------
@@ -84,7 +99,7 @@ describe("validateGraph", () => {
   it("reports nodes stuck in a loop that never reaches an ending", () => {
     // loop_a and loop_b only link to each other, so a user who goes in can never finish
     const graph = makeGraph([
-      line("intro_01", [choice("a", "loop_a"), choice("b", "the_end")]),
+      line("intro_start", [choice("a", "loop_a"), choice("b", "the_end")]),
       line("loop_a", [choice("a", "loop_b")]),
       line("loop_b", [choice("a", "loop_a")]),
       ending("the_end"),
@@ -102,7 +117,7 @@ describe("validateGraph", () => {
   it("reports every problem at once, not just the first", () => {
     // An unreachable node and a stuck loop together
     const graph = makeGraph([
-      line("intro_01", [choice("a", "loop_a"), choice("b", "the_end")]),
+      line("intro_start", [choice("a", "loop_a"), choice("b", "the_end")]),
       line("loop_a", [choice("a", "loop_a")]),
       line("orphan_01", [choice("a", "the_end")]),
       ending("the_end"),

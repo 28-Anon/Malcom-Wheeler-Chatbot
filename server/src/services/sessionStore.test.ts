@@ -6,7 +6,7 @@ import { SessionStore } from "./sessionStore.js";
 function makeState(sessionId: string, rapport = 50): SessionState {
   return {
     sessionId,
-    currentNodeId: "intro_01",
+    currentNodeId: "intro_start",
     rapport,
     flags: [],
     topicsUnlocked: [],

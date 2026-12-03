@@ -1,59 +1,139 @@
 [
   {
-    "id": "intro_01",
+    "id": "intro_start",
     "topic": "intro",
     "type": "line",
     "text": "Come in, come in. Not many people knock on this door asking about the old days anymore. Sit down, friend.",
     "mood": "warm",
     "choices": [
-      { "id": "a", "text": "Thank you. Who am I speaking to?", "next": "intro_02", "effects": { "rapport": 5 } },
-      { "id": "b", "text": "I'd like to ask you about your life.", "next": "intro_hub" }
+      { "id": "a", "text": "How are you keeping, Major?", "next": "intro_how_are_you", "effects": { "rapport": 5 } },
+      { "id": "b", "text": "I know a bit of your story, Major. I'd like to learn more.", "next": "intro_hub", "effects": { "rapport": 5 } },
+      { "id": "c", "text": "Can you tell me about yourself?", "next": "intro_who" }
+    ]
+  },
+    {
+    "id": "intro_hub",
+    "topic": "intro",
+    "type": "hub",
+    "text": "Ask what you like. I've faced a court-martial, so I doubt you'll trouble me.",
+    "mood": "amused",
+    "onEnter": { "setFlags": ["introDone"] },
+    "choices": [
+      { "id": "a", "text": "Tell me about your time in the Army.", "next": "military_01" },
+      { "id": "b", "text": "How did you come to write for the pulps?", "next": "pulps_01" },
+      { "id": "c", "text": "How did you start publishing comics?", "next": "founding_01" },
+      { "id": "d", "text": "What happened to your company?", "next": "downfall_01", "conditions": { "requiresTopics": ["founding"] } },
+      { "id": "e", "text": "What do you make of Superman and Batman now?", "next": "legacy_01", "conditions": { "requiresTopics": ["downfall"] } },
+      { "id": "f", "text": "I'll let you rest now, Major.", "next": "ending_01" }
     ]
   },
   {
-    "id": "intro_02",
+    "id": "intro_who",
     "topic": "intro",
     "type": "line",
-    "text": "Major Malcolm Wheeler-Nicholson, formerly of the United States Cavalry. These days, mostly a writer, and a man with a long memory.",
+    "text": "Name's Major Malcolm Wheeler-Nicholson, formerly of the United States Cavalry. These days, mostly a writer.",
     "mood": "proud",
     "choices": [
-      { "id": "a", "text": "Why don't many people visit?", "next": "intro_03" },
-      { "id": "b", "text": "Let's begin, then.", "next": "intro_hub" }
+      { "id": "a", "text": "Why don't many people visit?", "next": "intro_forgotten" },
+      { "id": "b", "text": "Can I ask some questions about your life?", "next": "intro_hub" }
     ]
   },
   {
-    "id": "intro_03",
+    "id": "intro_forgotten",
     "topic": "intro",
     "type": "line",
     "text": "I started something once that grew far bigger than me. Other men's names ended up on it. A fellow gets used to that, mostly.",
     "mood": "guarded",
     "choices": [
-      { "id": "a", "text": "I'd like to hear your side of it.", "next": "intro_hub", "effects": { "rapport": 5 } }
+      { "id": "a", "text": "I'd like to hear your side of it.", "next": "intro_hub", "effects": { "rapport": 5 } },
+      { "id": "b", "text": "What was it you started?", "next": "founding_what_started" }
     ]
   },
   {
-    "id": "intro_hub",
+    "id": "intro_how_are_you",
     "topic": "intro",
-    "type": "hub",
-    "text": "Ask what you like. I have answered harder questions in front of a court-martial.",
+    "type": "line",
+    "text": "Kind of you to ask. Old bones and a long memory, but I am well enough.",
+    "mood": "warm",
+    "choices": [
+      { "id": "a", "text": "Can you tell me about yourself?", "next": "intro_who" },
+      { "id": "b", "text": "I'd like to ask you some questions about your life.", "next": "intro_hub" }
+    ]
+  },
+  {
+    "id": "intro_hello",
+    "topic": "intro",
+    "type": "line",
+    "text": "Well, hello. What can I do for you?",
+    "mood": "warm",
+    "onEnter": { "setFlags": ["introDone"] },
+    "choices": [
+      { "id": "a", "text": "How are you keeping, Major?", "next": "intro_how_are_you", "effects" : {"rapport" : 5}},
+      { "id": "b", "text": "I'd like to ask you some questions about your life.", "next": "intro_hub" },
+      { "id": "c", "text": "Can you tell me about yourself?", "next": "intro_who" }
+    ]
+  },
+  {
+    "id": "intro_morning",
+    "topic": "intro",
+    "type": "line",
+    "text": "Good morning. You have caught me before my second cup of coffee, so go easy on an old man.",
+    "mood": "amused",
+    "onEnter": { "setFlags": ["introDone"] },
+    "choices": [
+      { "id": "a", "text": "How are you keeping, Major?", "next": "intro_how_are_you", "effects": { "rapport": 5 } },
+      { "id": "b", "text": "I'd like to ask you some questions about your life.", "next": "intro_hub" },
+      { "id": "c", "text": "Can you tell me about yourself?", "next": "intro_who" }
+    ]
+  },
+  {
+    "id": "intro_afternoon",
+    "topic": "intro",
+    "type": "line",
+    "text": "Good afternoon. They do say this is the best time for a story. Mine came with pictures, once upon a time.",
+    "mood": "warm",
+    "onEnter": { "setFlags": ["introDone"] },
+    "choices": [
+      { "id": "a", "text": "How are you keeping, Major?", "next": "intro_how_are_you", "effects": { "rapport": 5 } },
+      { "id": "b", "text": "I'd like to ask you some questions about your life.", "next": "intro_hub" },
+      { "id": "c", "text": "Can you tell me about yourself?", "next": "intro_who" }
+    ]
+  },
+  {
+    "id": "intro_evening",
+    "topic": "intro",
+    "type": "line",
+    "text": "Good evening. Late to come calling, but writers like me do keep odd hours.",
+    "mood": "warm",
+    "onEnter": { "setFlags": ["introDone"] },
+    "choices": [
+      { "id": "a", "text": "How are you keeping, Major?", "next": "intro_how_are_you", "effects": { "rapport": 5 } },
+      { "id": "b", "text": "I'd like to ask you some questions about your life.", "next": "intro_hub" },
+      { "id": "c", "text": "Can you tell me about yourself?", "next": "intro_who" }
+    ]
+  },
+  {
+    "id": "intro_formal",
+    "topic": "intro",
+    "type": "line",
+    "text": "Proper manners! I am pleased to meet you.",
+    "mood": "warm",
+    "onEnter": { "setFlags": ["introDone"] },
+    "choices": [
+      { "id": "a", "text": "I trust you are keeping well, Major?", "next": "intro_how_are_you", "effects": { "rapport": 5 } },
+      { "id": "b", "text": "Might I ask you a few questions about your life?", "next": "intro_hub", "effects": { "rapport": 5 } },
+      { "id": "c", "text": "Would you tell me a little about yourself?", "next": "intro_who", "effects": { "rapport": 5 } }
+    ]
+  },
+    {
+    "id": "intro_hello_again",
+    "topic": "intro",
+    "type": "line",
+    "text": "Hello again. Where were we?",
     "mood": "amused",
     "choices": [
-      { "id": "a", "text": "Tell me about your time in the Army.", "next": "military_01" },
-      { "id": "b", "text": "How did you come to write for the pulps?", "next": "pulps_01" },
-      { "id": "c", "text": "How did you start publishing comics?", "next": "founding_01" },
-      {
-        "id": "d",
-        "text": "What happened to your company?",
-        "next": "downfall_01",
-        "conditions": { "requiresTopics": ["founding"] }
-      },
-      {
-        "id": "e",
-        "text": "What do you make of Superman and Batman now?",
-        "next": "legacy_01",
-        "conditions": { "requiresTopics": ["downfall"] }
-      },
-      { "id": "f", "text": "I think that's all I wanted to ask.", "next": "ending_01" }
+      { "id": "a", "text": "I have more questions, Major.", "next": "intro_hub" },
+      { "id": "b", "text": "I should let you rest now.", "next": "ending_01" }
     ]
   }
 ]
