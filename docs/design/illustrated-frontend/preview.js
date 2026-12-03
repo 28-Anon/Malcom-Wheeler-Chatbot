@@ -60,7 +60,7 @@ function addLayer(layer, container) {
     });
   } else if (ty === 'pic') {
     node.classList.add('photo');
-    node.src = '' + layer.src + '.jpg';
+    node.src = layer.src + '.jpg';
     node.alt = layer.name;
   } else {
     Object.assign(node.style, {
@@ -73,6 +73,42 @@ function addLayer(layer, container) {
   container.append(node);
 }
 
+// Keep the menu inside the scaled board so its position follows the profile icon.
+function addAccountMenu(board, action, theme) {
+  const menu = document.createElement('details');
+  menu.className = 'account-menu';
+  position(menu, action.x, action.y, action.w, action.h);
+
+  const trigger = document.createElement('summary');
+  trigger.setAttribute('aria-label', action.n);
+  trigger.title = action.n;
+  const options = document.createElement('nav');
+  options.setAttribute('aria-label', action.n);
+  for (const label of ['Account', 'Settings']) {
+    const option = document.createElement('a');
+    option.textContent = label;
+    option.href = '#' + theme + label.toLowerCase();
+    option.addEventListener('click', () => { menu.open = false; });
+    options.append(option);
+  }
+  menu.append(trigger, options);
+  menu.addEventListener('keydown', event => {
+    if (event.key === 'Escape') {
+      menu.open = false;
+      trigger.focus();
+    }
+  });
+  menu.addEventListener('focusout', event => {
+    if (event.relatedTarget && !menu.contains(event.relatedTarget)) menu.open = false;
+  });
+  board.append(menu);
+}
+
+document.addEventListener('click', event => {
+  const menu = viewport.querySelector('.account-menu[open]');
+  if (menu && !menu.contains(event.target)) menu.open = false;
+});
+
 function render() {
   const device = window.innerWidth < 720 ? 'phone' : 'desktop';
   const boards = layouts[device];
@@ -80,7 +116,7 @@ function render() {
   const key = Object.hasOwn(boards, requested) ? requested : '@start';
   const model = boards[key];
   const board = document.createElement('article');
-  board.className = 'board';
+  board.className = key.startsWith('N') ? 'board dark' : 'board';
   board.setAttribute('aria-label', model.title);
   const width = Math.min(window.innerWidth, model.width);
   const scale = width / model.width;
@@ -92,6 +128,10 @@ function render() {
   board.style.setProperty('--focus', key.startsWith('N') ? '#ffd372' : '#005ec0');
   for (const element of model.elements) addLayer(element, board);
   for (const action of model.links) {
+    if (action.to === 'menu') {
+      addAccountMenu(board, action, key[0]);
+      continue;
+    }
     const link = document.createElement('a');
     link.className = 'hotspot';
     link.href = '#' + action.to;
