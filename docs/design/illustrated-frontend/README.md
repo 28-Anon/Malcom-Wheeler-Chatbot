@@ -1,26 +1,29 @@
 # The Major’s Desk design handoff
 
-The Illustrated Edition is a standalone HTML, CSS and JavaScript design preview. It has 27 screens and states in both themes for desktop and phone, plus the screen index. It uses sample interactions and does not need the Express server. To run the working chatbot or its tests, see the [project README](../../../README.md).
+I designed and built the Illustrated Edition preview to show how The Major’s Desk could look and feel. It includes desktop and phone layouts in light and dark mode, with sample screens for Interview, Messages, Comic Notebook, endings, Account, Settings, Appearance and Privacy.
 
-## 1. Get the latest designs
+**Status: design preview only.** It uses sample interactions and is not connected to the backend. The designs are ready for the team to use as a reference; building them into the app and connecting them to the backend are still to do.
 
-[Open or clone the project in VS Code](../../../README.md#get-the-project). Save and commit or stash unfinished work on your branch before switching. From the repository root:
+## 1. Get the design files
+
+If you haven't cloned the repository, run:
 
 ```bash
-git fetch origin
-git switch main
-git pull --ff-only origin main
+git clone https://github.com/28-Anon/Malcom-Wheeler-Chatbot.git
+cd Malcom-Wheeler-Chatbot
 ```
+
+Open the folder in VS Code. If you already have the project, save your work before switching to `main`, then use `git pull --ff-only origin main` to get the latest changes.
 
 ## 2. Open the design preview
 
-Open [index.html](index.html) directly from your local checkout in a browser. No build step or dependencies are needed. To serve it over HTTP instead, run this from the repository root:
+Open [index.html](index.html) from your local checkout in a browser. There is no build or dependency install, and you do not need to start the backend. To serve it over HTTP, run this from the repository root:
 
 ```bash
 python3 -m http.server 8000 --directory docs/design/illustrated-frontend
 ```
 
-On Windows with the Python launcher:
+On Windows, if you use the Python launcher:
 
 ```powershell
 py -m http.server 8000 --directory docs/design/illustrated-frontend
@@ -30,27 +33,27 @@ Open [http://localhost:8000](http://localhost:8000). In a VS Code Dev Container 
 
 ## 3. Explore the designs
 
-Start at **The Illustrated Edition** screen index. Use the screen and theme selectors to explore Interview, Messages, Comic Notebook and transcript, comic endings, Account, Settings, Appearance and Privacy in light and dark modes. Narrow your browser to see the phone layouts. There is no Hologram option. Account and Settings share the profile icon in the top right. Text size is under **Settings → Appearance**.
+Start at **The Illustrated Edition** screen index. Use the screen and theme selectors, and narrow your browser to see the phone layouts. Hologram is not in this version. Account and Settings share the profile icon, and text size is under **Settings → Appearance**. The replies, account, preferences and comic interactions are examples for the preview.
 
-## 4. Find and edit the preview files
+## 4. Find the design code
 
 | File | Purpose |
 | --- | --- |
 | [`index.html`](index.html) | Main preview page |
-| [`boards.js`](boards.js) | Board text, colours, layers and action destinations. State prefixes `D` and `N` select light and dark. |
-| [`preview.js`](preview.js) | Displays the layers and links the sample states |
+| [`boards.js`](boards.js) | Screen text, colours, positions and destinations. `D` and `N` prefix the light and dark states. |
+| [`preview.js`](preview.js) | Renders the layouts and links the sample states |
 | [`styles.css`](styles.css) | Preview styles and fonts |
 | Images and fonts | Bundled illustrations and typefaces |
 
-`boards.js` is large. Use **Ctrl+F** or **Cmd+F** in VS Code to find individual elements. The preview scales fixed Penpot layouts. Use it as a reference when building responsive components in [`client/`](../../../client/). The sample replies, profile, preferences and comic are design examples; connect actual state, forms and backend events in the working app.
+`boards.js` is large. Use **Ctrl+F** or **Cmd+F** to find individual elements. The preview scales fixed Penpot layouts. Use it as a visual reference when building responsive components in [`client/`](../../../client/).
 
-## 5. Share changes with the team
+## 5. Share design changes
 
-Start from the latest `main` and create your own branch, for example `git switch -c feature/chat-interface`. After testing, use `git status`, stage only the files you meant to change with `git add <file>`, and inspect `git diff --cached`. Commit and push your branch:
+Start from the latest `main` and make your own branch, for example `git switch -c feature/chat-interface`. After checking the preview, use `git status`, stage only the files you intended to change with `git add <file>`, and review `git diff --cached`. Commit and push your branch:
 
 ```bash
 git commit -m "Update illustrated chat interface"
 git push -u origin feature/chat-interface
 ```
 
-On GitHub, use **Compare & pull request** to open a PR into `main`. Explain what changed and how you checked it, then request a teammate's review. Keeping work in individual branches and PRs records contributions for assessment.
+On GitHub, open a pull request into `main` and describe what changed and how you checked it. Request a teammate's review so the work and individual contributions are recorded.
