@@ -1,6 +1,7 @@
 import express, { type RequestHandler } from "express";
 import cors from "cors";
 import helmet from "helmet";
+import { CORS_ORIGIN } from "./config/env.js";
 import { errorHandler } from "./middleware/errorHandler.js";
 import { createRateLimiter } from "./middleware/rateLimiter.js";
 import { createSessionsRouter } from "./routes/sessions.js";
@@ -21,7 +22,7 @@ export function createApp(
 ) {
   const app = express();
   app.use(helmet());
-  app.use(cors({ origin: "http://localhost:5173" }));
+  app.use(cors({ origin: CORS_ORIGIN }));
   app.use(express.json({ limit: "10kb" }));
 
   // Every API route counts towards the limit, so it goes before the routes
