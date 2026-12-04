@@ -2,43 +2,38 @@
 
 An interactive conversation with Major Malcolm Wheeler-Nicholson, founder of the company that became DC Comics. Built with a React frontend and an Express backend.
 
-**Looking for the Illustrated Edition mockups?** See the [design preview guide](docs/design/illustrated-frontend/README.md). The preview is separate from the working chatbot.
-
-## Get the project
-
-```bash
-git clone https://github.com/28-Anon/Malcom-Wheeler-Chatbot.git
-cd Malcom-Wheeler-Chatbot
-```
-
-Open the folder in VS Code, or run `code .` if the command is installed. If you already have a clone, save your work before switching to `main`, then run `git pull --ff-only origin main`.
-
 ## How to run
 
-Use [Node.js](https://nodejs.org/) **22.12 or later** (check with `node -v`). Open two terminals from the project root and leave both running.
+You need [Node.js](https://nodejs.org) version 22 or later.
 
-**Terminal 1: Express backend**
+The server and the client run separately, so open **two terminals** in the project folder.
 
+**Terminal 1: server**
 ```bash
 cd server
 npm install
 npm run dev
 ```
+The API runs on http://localhost:3000.
 
-**Terminal 2: React frontend**
-
+**Terminal 2: client**
 ```bash
 cd client
 npm install
 npm run dev
 ```
+Then open http://localhost:5173 in your browser.
 
-Open [http://localhost:5173](http://localhost:5173) for the chatbot. The API runs on port **3000**. In a VS Code Dev Container or Codespace, forward port **5173** and open it from VS Code. Run `npm install` on first setup or when dependencies change.
+`npm install` is only needed the first time, or after someone adds a new package.
 
 ## Running the tests
 
-Run `npm test` separately from `server/` and `client/` after installing dependencies.
+```bash
+cd server
+npm test
+```
 
-## Contributing
-
-Work on your own branch and open a pull request into `main` for teammate review. See the [Git and pull request steps](docs/design/illustrated-frontend/README.md#5-share-changes-with-the-team).
+```bash
+cd client
+npm test
+```
