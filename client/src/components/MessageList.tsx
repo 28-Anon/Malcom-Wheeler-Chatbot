@@ -1,4 +1,5 @@
 import type { ChatMessage } from "../types/dialogue";
+import styles from "./Messages.module.css";
 
 interface MessageListProps {
   messages: ChatMessage[];
@@ -11,13 +12,13 @@ interface MessageListProps {
  */
 export function MessageList({ messages }: MessageListProps) {
   return (
-    <ol className="message-list" role="log" aria-live="polite">
+    <ol className={styles.log} role="log" aria-label="Conversation" aria-live="polite">
       {messages.map((message) => (
-        <li key={message.id} className={`message message--${message.speaker}`}>
-          <span className="message__speaker">
+        <li key={message.id} className={styles[message.speaker]}>
+          <span className={styles.speaker}>
             {message.speaker === "mwn" ? "Wheeler-Nicholson" : "You"}
           </span>
-          <p className="message__text">{message.text}</p>
+          <p className={styles.bubble}>{message.text}</p>
         </li>
       ))}
     </ol>
