@@ -119,7 +119,7 @@
     "conditions": { "minRapport": 60 },
     "choices": [
       { "id": "a", "text": "I understand.", "next": "pulps_08", "effects": { "rapport": 5 } },
-      { "id": "b", "text": "Will you tell me about the court-martial?", "next": "military_04" }
+      { "id": "b", "text": "Will you tell me about the court-martial?", "next": "military_letter" }
     ]
   },
   {
