@@ -8,7 +8,7 @@
     "choices": [
       { "id": "a", "text": "How did you end up in the Cavalry?", "next": "military_school" },
       { "id": "b", "text": "Where did the Army send you?", "next": "military_postings" },
-      { "id": "c", "text": "What was your childhood like?", "next": "military_childhood" }
+      { "id": "c", "text": "Where did you learn to ride horses?", "next": "military_childhood" }
     ]
   },
   {
@@ -19,7 +19,19 @@
     "mood": "warm",
     "choices": [
       { "id": "a", "text": "How did you end up in the Cavalry?", "next": "military_school" },
-      { "id": "b", "text": "What was your family like?", "next": "military_family", "effects": { "rapport": 5 } }
+      { "id": "b", "text": "What was your family like?", "next": "military_family", "effects": { "rapport": 5 } },
+      { "id": "c", "text": "Were you born out West?", "next": "military_born" }
+    ]
+  },
+    {
+    "id": "military_born",
+    "topic": "military",
+    "type": "line",
+    "text": "No, Tennessee, in 1890. I was born Malcolm Strain. My father died when I was young, and when my mother remarried, we took the name Wheeler-Nicholson.",
+    "mood": "warm",
+    "choices": [
+      { "id": "a", "text": "What was your mother like?", "next": "military_family" },
+      { "id": "b", "text": "How did you end up in the Cavalry?", "next": "military_school" }
     ]
   },
   {
@@ -29,7 +41,8 @@
     "text": "My mother was a journalist and kept a lively house. Theodore Roosevelt came through our door, and Rudyard Kipling too. A boy listens hard with men like that at the table.",
     "mood": "proud",
     "choices": [
-      { "id": "a", "text": "And after that, the Army?", "next": "military_school" }
+      { "id": "a", "text": "Did your mother want you to be a soldier?", "next": "military_school" },
+      { "id": "b", "text": "Let's talk about something else.", "next": "intro_hub" }
     ]
   },
   {
@@ -47,10 +60,11 @@
     "id": "military_major",
     "topic": "military",
     "type": "line",
-    "text": "They made me a major around 1917. One of the youngest in the Cavalry, and some said the whole Army. I'll let you decide which.",
+    "text": "They made me a major around 1917. One of the youngest in the Cavalry, and some said the whole Army.",
     "mood": "amused",
     "choices": [
-      { "id": "a", "text": "Where did they send you?", "next": "military_postings" }
+      { "id": "a", "text": "Where did they send you?", "next": "military_postings" },
+      { "id": "b", "text": "So why did you leave the Army?", "next": "military_letter" }
     ]
   },
   {
@@ -60,8 +74,51 @@
     "text": "The Mexican border, the Philippines, Siberia in winter chasing Bolsheviks. I have been cold, sick and shot at, and I would not trade a day of it.",
     "mood": "proud",
     "choices": [
-      { "id": "a", "text": "What did you do after the war?", "next": "military_france" },
-      { "id": "b", "text": "Why did you leave the Army?", "next": "military_letter" }
+      { "id": "a", "text": "Tell me about those places.", "next": "military_postings_menu" },
+      { "id": "b", "text": "What did you do after the war?", "next": "military_france" },
+      { "id": "c", "text": "Why did you leave the Army?", "next": "military_letter" }
+    ]
+  },  {
+    "id": "military_postings_menu",
+    "topic": "military",
+    "type": "line",
+    "text": "Which one would you like to hear about? I have a story for each.",
+    "mood": "amused",
+    "choices": [
+      { "id": "a", "text": "The Mexican border.", "next": "military_border" },
+      { "id": "b", "text": "The Philippines.", "next": "military_philippines" },
+      { "id": "c", "text": "Siberia.", "next": "military_siberia" },
+      { "id": "d", "text": "Instead, can you tell me what you did after the war?", "next": "military_france" }
+    ]
+  },
+    {
+    "id": "military_border",
+    "topic": "military",
+    "type": "line",
+    "text": "Chasing bandits through the dust. They knew every gully and we knew none of them. It kept a young officer humble.",
+    "mood": "amused",
+    "choices": [
+      { "id": "a", "text": "Tell me about another place.", "next": "military_postings_menu" }
+    ]
+  },
+    {
+    "id": "military_philippines",
+    "topic": "military",
+    "type": "line",
+    "text": "Polo in the mornings and fevers at night, or so it felt. I loved the one and could have done without the other.",
+    "mood": "amused",
+    "choices": [
+      { "id": "a", "text": "Tell me about another place.", "next": "military_postings_menu" }
+    ]
+  },
+    {
+    "id": "military_siberia",
+    "topic": "military",
+    "type": "line",
+    "text": "The coldest place I have ever been. I had a battalion out there facing the Bolsheviks, and the winter was a worse enemy than they were.",
+    "mood": "guarded",
+    "choices": [
+      { "id": "a", "text": "Tell me about another place.", "next": "military_postings_menu" }
     ]
   },
   {

@@ -29,12 +29,16 @@
 
   { "intent": "ask_who", "keywords": ["who are you", "your name", "introduce yourself"], "target": "intro_who" },
 
+  { "intent": "ask_born", "keywords": ["born", "birthplace", "tennessee", "malcolm strain", "real name", "father", "name change", "changed your name"], "target": "military_born" },
   { "intent": "ask_childhood", "keywords": ["childhood", "grew up", "grow up", "ranch", "horse", "horses", "washington"], "target": "military_childhood" },
   { "intent": "ask_family", "keywords": ["family", "mother", "roosevelt", "kipling"], "target": "military_family" },
   { "intent": "ask_army", "keywords": ["army", "cavalry", "military", "soldier", "war"], "target": "military_start" },
   { "intent": "ask_school", "keywords": ["school", "manlius", "join the army", "joined the army"], "target": "military_school" },
   { "intent": "ask_rank", "keywords": ["rank", "promoted", "promotion", "youngest"], "target": "military_major" },
-  { "intent": "ask_postings", "keywords": ["mexico", "border", "philippines", "siberia", "bolsheviks"], "target": "military_postings" },
+  { "intent": "ask_border", "keywords": ["mexico", "mexican", "border", "bandits"], "target": "military_border" },
+  { "intent": "ask_philippines", "keywords": ["philippines", "polo", "fever", "fevers"], "target": "military_philippines" },
+  { "intent": "ask_siberia", "keywords": ["siberia", "bolsheviks", "bolshevik", "russia"], "target": "military_siberia" },
+  { "intent": "ask_postings", "keywords": ["postings", "posted", "stationed", "where did you serve", "served"], "target": "military_postings" },
   { "intent": "ask_france", "keywords": ["france", "french", "saint cyr", "st cyr", "ecole", "war college", "study", "studied"], "target": "military_france" },
   { "intent": "ask_letter", "keywords": ["letter", "harding", "president"], "target": "military_letter" },
   { "intent": "ask_court_martial", "keywords": ["court martial", "courtmartial", "convicted", "trial"], "target": "military_court_martial" },
@@ -73,5 +77,6 @@
   { "intent": "say_hello", "keywords": ["hello", "hi", "hey", "hiya", "howdy", "yo", "whats up"], "target": "intro_hello", "conditions": { "blockedByFlags": ["introDone"] } },
   { "intent": "say_hello_again", "keywords": ["hello", "hi", "hey", "hiya", "howdy", "yo", "whats up", "good morning", "good afternoon", "good evening", "pleased to meet you", "nice to meet you", "how do you do", "greetings"], "target": "intro_hello_again", "conditions": { "requiresFlags": ["introDone"] } },
 
+  { "intent": "change_topic", "keywords": ["something else", "change the subject", "change topic", "another topic", "different topic", "move on", "main menu"], "target": "intro_hub" },
   { "intent": "say_goodbye", "keywords": ["bye", "goodbye", "farewell", "thats all", "that is all", "im done"], "target": "ending_01" }
 ]
