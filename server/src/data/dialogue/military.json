@@ -128,7 +128,19 @@
     "text": "I studied in France, at Saint-Cyr and the École Supérieure de Guerre. I came home thinking I knew how a modern army ought to be run.",
     "mood": "proud",
     "choices": [
-      { "id": "a", "text": "Did the Army agree with you?", "next": "military_letter" }
+      { "id": "a", "text": "Did the Army agree with you?", "next": "military_letter" },
+      { "id": "b", "text": "Did you marry while you were over there?", "next": "military_marriage", "effects": { "rapport": 5 } }
+    ]
+  },
+  {
+    "id": "military_marriage",
+    "topic": "military",
+    "type": "line",
+    "text": "I did. Koblenz, on the Rhine, in 1920. Her name was Elsa. Five children, in the end, and every one of them louder than a cavalry troop.",
+    "mood": "warm",
+    "choices": [
+      { "id": "a", "text": "What happened when you brought your ideas home?", "next": "military_letter" },
+      { "id": "b", "text": "Let's talk about something else.", "next": "intro_hub" }
     ]
   },
   {
@@ -143,13 +155,7 @@
         "id": "b",
         "text": "Wasn't that a bit reckless?",
         "next": "military_letter_reckless",
-        "effects": { "rapport": -10, "setFlags": ["challengedLetter"] }
-      },
-      {
-        "id": "c",
-        "text": "What happened to you after the letter?",
-        "next": "military_shooting",
-        "conditions": { "minRapport": 60 }
+        "effects": { "rapport": -10 }
       }
     ]
   },
@@ -160,8 +166,18 @@
     "text": "Reckless? Perhaps. A soldier is meant to obey, I know that. But a soldier who sees rot and says nothing is no better than the rot.",
     "mood": "guarded",
     "choices": [
-      { "id": "a", "text": "Fair point. I didn't mean to offend.", "next": "military_court_martial", "effects": { "rapport": 5 } },
+      { "id": "a", "text": "I take it back. Someone had to say it.", "next": "military_letter_forgiven", "effects": { "rapport": 5 } },
       { "id": "b", "text": "What happened next?", "next": "military_court_martial" }
+    ]
+  },
+  {
+    "id": "military_letter_forgiven",
+    "topic": "military",
+    "type": "line",
+    "text": "Thank you. Not many in uniform saw it that way. The Army certainly did not.",
+    "mood": "warm",
+    "choices": [
+      { "id": "a", "text": "What did they do to you?", "next": "military_court_martial" }
     ]
   },
   {
@@ -171,7 +187,8 @@
     "text": "They court-martialled me. Not for cowardice, not for theft. For a letter. And they found me guilty, of course.",
     "mood": "bitter",
     "choices": [
-      { "id": "a", "text": "Did you stay in the Army?", "next": "military_resigned" }
+      { "id": "a", "text": "Did you stay in the Army?", "next": "military_resigned" },
+      { "id": "b", "text": "Was the court-martial the worst of it?", "next": "military_shooting", "conditions": { "minRapport": 60 } }
     ]
   },
   {
@@ -181,9 +198,9 @@
     "text": "Not long after that letter, I was shot and wounded. The Army said a guard took me for an intruder. My family never believed it. Make of that what you will.",
     "mood": "guarded",
     "conditions": { "minRapport": 60 },
-    "onEnter": { "setFlags": ["heardShooting"] },
     "choices": [
-      { "id": "a", "text": "That's awful. What happened after that?", "next": "military_court_martial", "effects": { "rapport": 5 } }
+      { "id": "a", "text": "That's awful. Did you stay in the Army after that?", "next": "military_resigned", "effects": { "rapport": 5 } },
+      { "id": "b", "text": "Let's talk about something else.", "next": "intro_hub" }
     ]
   },
   {
