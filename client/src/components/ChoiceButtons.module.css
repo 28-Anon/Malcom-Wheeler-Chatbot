@@ -1,0 +1,79 @@
+.choices {
+  /* The current chat also renders this group outside MessagesLayout. */
+  --reply-ink: var(--outgoing, light-dark(#214f7d, #a5ceff));
+  --reply-surface: var(--incoming, light-dark(#fffcf5, #1b293b));
+  --reply-muted: var(--muted, light-dark(#46566b, #bdcad8));
+
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-family: "Desk Sans", sans-serif;
+  text-align: start;
+  letter-spacing: normal;
+}
+
+.choices legend {
+  margin-block-end: 0.875rem;
+  padding: 0;
+  color: var(--reply-muted);
+  font-size: max(14px, 0.78rem);
+  font-weight: 700;
+  line-height: 1.25;
+  text-transform: uppercase;
+}
+
+.choices button {
+  min-inline-size: 0;
+  min-block-size: 55px;
+  padding: 0.75rem 1rem;
+  border: 1.5px solid currentColor;
+  border-radius: 5px;
+  background: var(--reply-surface);
+  color: var(--reply-ink);
+  font: 700 max(18px, 1rem)/1.25 "Desk Sans", sans-serif;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+/* A single reply or the last reply in an odd set fills its row. */
+.choices button:last-of-type:nth-of-type(odd) {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 40rem) {
+  .choices {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .choices button {
+    min-block-size: 52px;
+  }
+}
+
+@media (hover: hover) {
+  .choices button:enabled:hover {
+    background: color-mix(in srgb, var(--reply-ink) 10%, var(--reply-surface));
+  }
+}
+
+.choices button:focus-visible {
+  outline: 3px solid light-dark(#005ec0, #ffd372);
+  outline-offset: 2px;
+}
+
+.choices button:enabled:active {
+  border-color: var(--reply-ink);
+  background: var(--reply-ink);
+  color: var(--on-outgoing, light-dark(#fff, #111b29));
+}
+
+.choices button:disabled {
+  border-color: var(--outline, light-dark(#827c70, #8899ae));
+  background: transparent;
+  color: var(--reply-muted);
+  cursor: not-allowed;
+}

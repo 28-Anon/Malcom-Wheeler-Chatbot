@@ -1,4 +1,5 @@
 import type { ChoiceView } from "../types/dialogue";
+import styles from "./ChoiceButtons.module.css";
 
 interface ChoiceButtonsProps {
   choices: ChoiceView[];
@@ -7,10 +8,11 @@ interface ChoiceButtonsProps {
 }
 
 /**
- * Shows the replies the user can pick, one button per choice.
- * @param choices - Replies available for the current line.
- * @param onChoose - Called with the choice's id when its button is clicked.
- * @param disabled - Stops clicks while waiting for the server to reply.
+ * Groups the current replies under one accessible label. Native buttons use
+ * the same click handler for touch, pointer, Enter and Space activation.
+ * @param props.choices - Replies in the order supplied by the server.
+ * @param props.onChoose - Receives the selected reply's ID once per activation.
+ * @param props.disabled - Prevents selection while a reply is pending.
  */
 export function ChoiceButtons({ choices, onChoose, disabled = false }: ChoiceButtonsProps) {
   if (choices.length === 0) {
@@ -18,7 +20,8 @@ export function ChoiceButtons({ choices, onChoose, disabled = false }: ChoiceBut
   }
 
   return (
-    <div className="choice-buttons">
+    <fieldset className={styles.choices}>
+      <legend>Choose a reply</legend>
       {choices.map((choice) => (
         <button
           key={choice.id}
@@ -29,6 +32,6 @@ export function ChoiceButtons({ choices, onChoose, disabled = false }: ChoiceBut
           {choice.text}
         </button>
       ))}
-    </div>
+    </fieldset>
   );
 }
