@@ -8,7 +8,7 @@
     "choices": [
       { "id": "a", "text": "How did you end up in the Cavalry?", "next": "military_school" },
       { "id": "b", "text": "Where did the Army send you?", "next": "military_postings" },
-      { "id": "c", "text": "What was your childhood like?", "next": "military_childhood" }
+      { "id": "c", "text": "Where did you learn to ride horses?", "next": "military_childhood" }
     ]
   },
   {
@@ -19,7 +19,19 @@
     "mood": "warm",
     "choices": [
       { "id": "a", "text": "How did you end up in the Cavalry?", "next": "military_school" },
-      { "id": "b", "text": "What was your family like?", "next": "military_family", "effects": { "rapport": 5 } }
+      { "id": "b", "text": "What was your family like?", "next": "military_family", "effects": { "rapport": 5 } },
+      { "id": "c", "text": "Were you born out West?", "next": "military_born" }
+    ]
+  },
+    {
+    "id": "military_born",
+    "topic": "military",
+    "type": "line",
+    "text": "No, Tennessee, in 1890. I was born Malcolm Strain. My father died when I was young, and when my mother remarried, we took the name Wheeler-Nicholson.",
+    "mood": "warm",
+    "choices": [
+      { "id": "a", "text": "What was your mother like?", "next": "military_family" },
+      { "id": "b", "text": "How did you end up in the Cavalry?", "next": "military_school" }
     ]
   },
   {
@@ -29,7 +41,8 @@
     "text": "My mother was a journalist and kept a lively house. Theodore Roosevelt came through our door, and Rudyard Kipling too. A boy listens hard with men like that at the table.",
     "mood": "proud",
     "choices": [
-      { "id": "a", "text": "And after that, the Army?", "next": "military_school" }
+      { "id": "a", "text": "Did your mother want you to be a soldier?", "next": "military_school" },
+      { "id": "b", "text": "Let's talk about something else.", "next": "intro_hub" }
     ]
   },
   {
@@ -47,10 +60,11 @@
     "id": "military_major",
     "topic": "military",
     "type": "line",
-    "text": "They made me a major around 1917. One of the youngest in the Cavalry, and some said the whole Army. I'll let you decide which.",
+    "text": "They made me a major around 1917. One of the youngest in the Cavalry, and some said the whole Army.",
     "mood": "amused",
     "choices": [
-      { "id": "a", "text": "Where did they send you?", "next": "military_postings" }
+      { "id": "a", "text": "Where did they send you?", "next": "military_postings" },
+      { "id": "b", "text": "So why did you leave the Army?", "next": "military_letter" }
     ]
   },
   {
@@ -60,8 +74,51 @@
     "text": "The Mexican border, the Philippines, Siberia in winter chasing Bolsheviks. I have been cold, sick and shot at, and I would not trade a day of it.",
     "mood": "proud",
     "choices": [
-      { "id": "a", "text": "What did you do after the war?", "next": "military_france" },
-      { "id": "b", "text": "Why did you leave the Army?", "next": "military_letter" }
+      { "id": "a", "text": "Tell me about those places.", "next": "military_postings_menu" },
+      { "id": "b", "text": "What did you do after the war?", "next": "military_france" },
+      { "id": "c", "text": "Why did you leave the Army?", "next": "military_letter" }
+    ]
+  },  {
+    "id": "military_postings_menu",
+    "topic": "military",
+    "type": "line",
+    "text": "Which one would you like to hear about? I have a story for each.",
+    "mood": "amused",
+    "choices": [
+      { "id": "a", "text": "The Mexican border.", "next": "military_border" },
+      { "id": "b", "text": "The Philippines.", "next": "military_philippines" },
+      { "id": "c", "text": "Siberia.", "next": "military_siberia" },
+      { "id": "d", "text": "Instead, can you tell me what you did after the war?", "next": "military_france" }
+    ]
+  },
+    {
+    "id": "military_border",
+    "topic": "military",
+    "type": "line",
+    "text": "Chasing bandits through the dust. They knew every gully and we knew none of them. It kept a young officer humble.",
+    "mood": "amused",
+    "choices": [
+      { "id": "a", "text": "Tell me about another place.", "next": "military_postings_menu" }
+    ]
+  },
+    {
+    "id": "military_philippines",
+    "topic": "military",
+    "type": "line",
+    "text": "Polo in the mornings and fevers at night, or so it felt. I loved the one and could have done without the other.",
+    "mood": "amused",
+    "choices": [
+      { "id": "a", "text": "Tell me about another place.", "next": "military_postings_menu" }
+    ]
+  },
+    {
+    "id": "military_siberia",
+    "topic": "military",
+    "type": "line",
+    "text": "The coldest place I have ever been. I had a battalion out there facing the Bolsheviks, and the winter was a worse enemy than they were.",
+    "mood": "guarded",
+    "choices": [
+      { "id": "a", "text": "Tell me about another place.", "next": "military_postings_menu" }
     ]
   },
   {
@@ -71,7 +128,19 @@
     "text": "I studied in France, at Saint-Cyr and the École Supérieure de Guerre. I came home thinking I knew how a modern army ought to be run.",
     "mood": "proud",
     "choices": [
-      { "id": "a", "text": "Did the Army agree with you?", "next": "military_letter" }
+      { "id": "a", "text": "Did the Army agree with you?", "next": "military_letter" },
+      { "id": "b", "text": "Did you marry while you were over there?", "next": "military_marriage", "effects": { "rapport": 5 } }
+    ]
+  },
+  {
+    "id": "military_marriage",
+    "topic": "military",
+    "type": "line",
+    "text": "I did. Koblenz, on the Rhine, in 1920. Her name was Elsa. Five children, in the end, and every one of them louder than a cavalry troop.",
+    "mood": "warm",
+    "choices": [
+      { "id": "a", "text": "What happened when you brought your ideas home?", "next": "military_letter" },
+      { "id": "b", "text": "Let's talk about something else.", "next": "intro_hub" }
     ]
   },
   {
@@ -86,13 +155,7 @@
         "id": "b",
         "text": "Wasn't that a bit reckless?",
         "next": "military_letter_reckless",
-        "effects": { "rapport": -10, "setFlags": ["challengedLetter"] }
-      },
-      {
-        "id": "c",
-        "text": "What happened to you after the letter?",
-        "next": "military_shooting",
-        "conditions": { "minRapport": 60 }
+        "effects": { "rapport": -10 }
       }
     ]
   },
@@ -103,8 +166,18 @@
     "text": "Reckless? Perhaps. A soldier is meant to obey, I know that. But a soldier who sees rot and says nothing is no better than the rot.",
     "mood": "guarded",
     "choices": [
-      { "id": "a", "text": "Fair point. I didn't mean to offend.", "next": "military_court_martial", "effects": { "rapport": 5 } },
+      { "id": "a", "text": "I take it back. Someone had to say it.", "next": "military_letter_forgiven", "effects": { "rapport": 5 } },
       { "id": "b", "text": "What happened next?", "next": "military_court_martial" }
+    ]
+  },
+  {
+    "id": "military_letter_forgiven",
+    "topic": "military",
+    "type": "line",
+    "text": "Thank you. Not many in uniform saw it that way. The Army certainly did not.",
+    "mood": "warm",
+    "choices": [
+      { "id": "a", "text": "What did they do to you?", "next": "military_court_martial" }
     ]
   },
   {
@@ -114,7 +187,8 @@
     "text": "They court-martialled me. Not for cowardice, not for theft. For a letter. And they found me guilty, of course.",
     "mood": "bitter",
     "choices": [
-      { "id": "a", "text": "Did you stay in the Army?", "next": "military_resigned" }
+      { "id": "a", "text": "Did you stay in the Army?", "next": "military_resigned" },
+      { "id": "b", "text": "Was the court-martial the worst of it?", "next": "military_shooting", "conditions": { "minRapport": 60 } }
     ]
   },
   {
@@ -124,9 +198,9 @@
     "text": "Not long after that letter, I was shot and wounded. The Army said a guard took me for an intruder. My family never believed it. Make of that what you will.",
     "mood": "guarded",
     "conditions": { "minRapport": 60 },
-    "onEnter": { "setFlags": ["heardShooting"] },
     "choices": [
-      { "id": "a", "text": "That's awful. What happened after that?", "next": "military_court_martial", "effects": { "rapport": 5 } }
+      { "id": "a", "text": "That's awful. Did you stay in the Army after that?", "next": "military_resigned", "effects": { "rapport": 5 } },
+      { "id": "b", "text": "Let's talk about something else.", "next": "intro_hub" }
     ]
   },
   {
