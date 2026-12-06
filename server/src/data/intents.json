@@ -42,12 +42,14 @@
   { "intent": "ask_postings", "keywords": ["postings", "posted", "stationed", "where did you serve", "served"], "target": "military_postings" },
   { "intent": "ask_france", "keywords": ["france", "french", "saint cyr", "st cyr", "ecole", "war college", "study", "studied"], "target": "military_france" },
   { "intent": "ask_letter", "keywords": ["letter", "harding", "president"], "target": "military_letter" },
-  { "intent": "ask_court_martial", "keywords": ["court martial", "courtmartial", "convicted", "trial"], "target": "military_court_martial" },
+  { "intent": "ask_court_martial", "keywords": ["court martial", "courtmartial", "convicted", "trial", "court martialed", "court martialled"], "target": "military_court_martial" },
   { "intent": "ask_shooting_warm", "keywords": ["shot", "shooting", "bullet", "wounded"], "target": "military_shooting", "conditions": { "minRapport": 60 } },
   { "intent": "ask_shooting_cold", "keywords": ["shot", "shooting", "bullet", "wounded"], "target": "military_shooting_deflect", "conditions": { "maxRapport": 59 } },
   { "intent": "ask_resign", "keywords": ["resign", "resigned", "left the army", "leave the army"], "target": "military_resigned" },
 
   { "intent": "ask_pulps", "keywords": ["pulp", "pulps", "argosy", "adventure magazine", "writer", "writing"], "target": "pulps_01" },
+
+  { "intent": "ask_pulp_pay", "keywords": ["per word", "paid per word", "penny a word", "how much were you paid"], "target": "pulps_03" },
   { "intent": "ask_pulp_stories", "keywords": ["stories", "yarns", "fiction"], "target": "pulps_05" },
   { "intent": "ask_deadlines", "keywords": ["deadline", "deadlines", "typewriter"], "target": "pulps_06" },
   { "intent": "ask_rejections", "keywords": ["rejected", "rejection", "turned down"], "target": "pulps_06b" },
@@ -57,9 +59,11 @@
   { "intent": "ask_new_fun", "keywords": ["new fun", "first comic", "comic book"], "target": "founding_04" },
   { "intent": "ask_advertising", "keywords": ["advert", "adverts", "advertising"], "target": "founding_04b" },
   { "intent": "ask_titles", "keywords": ["new comics", "detective comics"], "target": "founding_07" },
-  { "intent": "ask_founding", "keywords": ["national allied", "dc comics", "publishing", "publisher", "founded", "founding"], "target": "founding_01" },
+  { "intent": "ask_founding", "keywords": ["national allied", "dc comics", "publishing", "publisher", "founded", "founding", "comic company", "start a comic", "started publishing"], "target": "founding_01" },
 
   { "intent": "ask_debts", "keywords": ["debt", "debts", "owe", "money", "bankrupt", "bankruptcy"], "target": "downfall_01" },
+
+  { "intent": "ask_lost_company", "keywords": ["lose your company", "lost your company", "lost the company", "forced out", "locked out"], "target": "downfall_03c" },
   { "intent": "ask_returns", "keywords": ["returns", "unsold", "newsstand", "sales"], "target": "downfall_05" },
   { "intent": "ask_liebowitz", "keywords": ["liebowitz", "accountant"], "target": "downfall_03d" },
   { "intent": "ask_afterwards", "keywords": ["afterwards", "battle shield", "america can win", "later life"], "target": "downfall_08" },
@@ -69,7 +73,7 @@
 
   { "intent": "ask_regrets", "keywords": ["regret", "regrets", "mistake", "wrong partner"], "target": "legacy_02" },
   { "intent": "ask_advice", "keywords": ["advice", "start a company", "starting a company"], "target": "legacy_03" },
-  { "intent": "ask_legacy", "keywords": ["legacy", "proud of", "remembered", "children reading"], "target": "legacy_01" },
+  { "intent": "ask_legacy", "keywords": ["legacy", "proud of", "remembered", "children reading", "dc today", "dc now", "feel about dc"], "target": "legacy_01" },
   { "intent": "ask_how_are_you", "keywords": ["how are you", "how have you been", "how are things", "you alright", "you ok"], "target": "intro_how_are_you" },
   { "intent": "greet_formal", "keywords": ["pleased to meet you", "nice to meet you", "how do you do", "greetings"], "target": "intro_formal", "conditions": { "blockedByFlags": ["introDone"] } },
   { "intent": "greet_morning", "keywords": ["good morning"], "target": "intro_morning", "conditions": { "blockedByFlags": ["introDone"] } },
