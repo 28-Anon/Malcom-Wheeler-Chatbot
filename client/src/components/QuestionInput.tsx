@@ -1,5 +1,6 @@
-import { useState } from "react";
+import { useId, useState } from "react";
 import type { FormEvent } from "react";
+import styles from "./QuestionInput.module.css";
 
 /** Longest question the user can send. Must match the limit enforced by the server. */
 export const MAX_QUESTION_LENGTH = 200;
@@ -17,6 +18,7 @@ interface QuestionInputProps {
  * @param disabled - Stops sending while waiting for the server to reply.
  */
 export function QuestionInput({ onSubmit, disabled = false }: QuestionInputProps) {
+  const inputId = useId();
   const [question, setQuestion] = useState("");
 
   const trimmed = question.trim();
@@ -31,25 +33,33 @@ export function QuestionInput({ onSubmit, disabled = false }: QuestionInputProps
   }
 
   return (
-    <form className="question-input" onSubmit={handleSubmit}>
-      <label htmlFor="question">Ask your own question</label>
-      <input
-        id="question"
-        type="text"
-        value={question}
-        onChange={(event) => setQuestion(event.target.value)}
-        disabled={disabled}
-        aria-describedby="question-hint"
-        autoComplete="off"
-      />
-      <p id="question-hint" className={tooLong ? "question-input__hint--error" : "question-input__hint"}>
-        {tooLong
-          ? `Your question is too long. Please keep it to ${MAX_QUESTION_LENGTH} characters or fewer.`
-          : `${trimmed.length}/${MAX_QUESTION_LENGTH}`}
-      </p>
-      <button type="submit" disabled={!canSend}>
-        Send
-      </button>
+    <form className={styles.form} onSubmit={handleSubmit}>
+      <div className={styles.heading}>
+        <label htmlFor={inputId}>Ask your own question</label>
+        <span id={`${inputId}-count`}>{trimmed.length}/{MAX_QUESTION_LENGTH}</span>
+      </div>
+      <div className={styles.controls}>
+        <input
+          id={inputId}
+          type="text"
+          placeholder="Ask a question…"
+          enterKeyHint="send"
+          value={question}
+          onChange={(event) => setQuestion(event.target.value)}
+          disabled={disabled}
+          aria-invalid={tooLong}
+          aria-describedby={tooLong ? `${inputId}-error` : `${inputId}-count`}
+          autoComplete="off"
+        />
+        <button type="submit" disabled={!canSend}>
+          Send
+        </button>
+      </div>
+      {tooLong && (
+        <p id={`${inputId}-error`} className={styles.error} role="alert">
+          Your question is too long. Please keep it to {MAX_QUESTION_LENGTH} characters or fewer.
+        </p>
+      )}
     </form>
   );
 }
