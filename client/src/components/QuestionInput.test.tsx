@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { MAX_QUESTION_LENGTH, QuestionInput } from "./QuestionInput";
@@ -12,24 +12,26 @@ describe("QuestionInput", () => {
   // ---------------------------------------------------------------
   // Test 1: Sending a question (2.1)
   // ---------------------------------------------------------------
-  it("2.1: sends the typed question", async () => {
+  it("2.1: clicking Send submits the trimmed question exactly once", async () => {
     // Arrange: a fake onSubmit that records how it was called, and a simulated user
     const onSubmit = vi.fn();
     const user = userEvent.setup();
     render(<QuestionInput onSubmit={onSubmit} />);
 
     // Act: type a question into the box (found by its label) and click Send
-    await user.type(screen.getByLabelText("Ask your own question"), "Tell me about Superman");
+    const input = screen.getByRole("textbox", { name: "Ask your own question" });
+    await user.type(input, "  Tell me about Superman  ");
     await user.click(screen.getByRole("button", { name: "Send" }));
 
-    // Assert: the component passed exactly what was typed to onSubmit
+    expect(onSubmit).toHaveBeenCalledTimes(1);
+    expect(input).toHaveValue("");
     expect(onSubmit).toHaveBeenCalledWith("Tell me about Superman");
   });
 
   // ---------------------------------------------------------------
   // Test 2: Trimming spaces and clearing the box
   // ---------------------------------------------------------------
-  it("trims spaces and clears the box after sending", async () => {
+  it("Enter submits the trimmed question exactly once and clears the box", async () => {
     const onSubmit = vi.fn();
     const user = userEvent.setup();
     render(<QuestionInput onSubmit={onSubmit} />);
@@ -39,6 +41,7 @@ describe("QuestionInput", () => {
     await user.type(input, "  Who was Donenfeld?  {Enter}");
 
     // The spaces are removed before sending, and the box is emptied afterwards
+    expect(onSubmit).toHaveBeenCalledTimes(1);
     expect(onSubmit).toHaveBeenCalledWith("Who was Donenfeld?");
     expect(input).toHaveValue("");
   });
@@ -76,7 +79,9 @@ describe("QuestionInput", () => {
 
     // The error message appears (regex so small wording changes don't break the test),
     // Send is disabled, and nothing was sent
-    expect(screen.getByText(/too long/i)).toBeInTheDocument();
+    expect(screen.getByRole("alert")).toHaveTextContent(/too long/i);
+    expect(screen.getByRole("textbox")).toHaveAccessibleDescription(/200 characters or fewer/i);
+    expect(screen.getByRole("textbox")).toBeInvalid();
     expect(screen.getByRole("button", { name: "Send" })).toBeDisabled();
     expect(onSubmit).not.toHaveBeenCalled();
   });
@@ -92,8 +97,36 @@ describe("QuestionInput", () => {
     // Boundary test: exactly the limit must still be allowed.
     // Together with Test 4, this would catch a > vs >= mistake.
     await user.click(screen.getByLabelText("Ask your own question"));
-    await user.paste("a".repeat(MAX_QUESTION_LENGTH));
+    const question = "a".repeat(MAX_QUESTION_LENGTH);
+    await user.paste(`  ${question}  `);
 
     expect(screen.getByRole("button", { name: "Send" })).toBeEnabled();
+    await user.keyboard("{Enter}");
+    expect(onSubmit).toHaveBeenCalledTimes(1);
+    expect(onSubmit).toHaveBeenCalledWith(question);
+  });
+
+  it("blocks a valid draft while waiting and preserves it until re-enabled", async () => {
+    const onSubmit = vi.fn();
+    const user = userEvent.setup();
+    const { rerender } = render(<QuestionInput onSubmit={onSubmit} />);
+    const input = screen.getByRole("textbox");
+    const send = screen.getByRole("button", { name: "Send" });
+    await user.type(input, "What happened next?");
+
+    rerender(<QuestionInput onSubmit={onSubmit} disabled />);
+    expect(input).toBeDisabled();
+    expect(send).toBeDisabled();
+    await user.click(send);
+    await user.keyboard("{Enter}");
+    // Also exercise the form guard independently of native disabled controls.
+    fireEvent.submit(send.closest("form")!);
+    expect(onSubmit).not.toHaveBeenCalled();
+    expect(input).toHaveValue("What happened next?");
+
+    rerender(<QuestionInput onSubmit={onSubmit} />);
+    await user.click(send);
+    expect(onSubmit).toHaveBeenCalledTimes(1);
+    expect(onSubmit).toHaveBeenCalledWith("What happened next?");
   });
 });
