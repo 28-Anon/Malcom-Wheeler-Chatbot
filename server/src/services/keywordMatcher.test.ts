@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
-import type { Intent } from "../validation/dialogueSchema.js";
+import type { Intent, SmallTalkGroup } from "../validation/dialogueSchema.js";
 import { DialogueError, startSession, type SessionState } from "./dialogueEngine.js";
 import { buildDialogueGraph } from "./dialogueLoader.js";
-import { answerQuestion, matchIntent, normaliseText } from "./keywordMatcher.js";
+import { answerQuestion, matchIntent, matchSmallTalk, normaliseText } from "./keywordMatcher.js";
 
 /** A small test conversation: an Army line, a rapport-locked secret, and a deflection. */
 const graph = buildDialogueGraph([
@@ -60,6 +60,12 @@ const intents: Intent[] = [
 ];
 
 const fallbackLines = ["First fallback.", "Second fallback."];
+
+/** Test small talk, in the order it'd appear in smalltalk.json. */
+const smallTalk: SmallTalkGroup[] = [
+  { name: "impressed", keywords: ["cool", "wow"], mood: "amused", lines: ["Ha! I thought you'd like that."] },
+  { name: "thanks", keywords: ["thanks"], mood: "warm", lines: ["Not at all."] },
+];
 
 /** A fresh session at the opening node, with rapport 50. */
 function newSession(): SessionState {
@@ -163,5 +169,46 @@ describe("answerQuestion", () => {
     const ended = { ...newSession(), currentNodeId: "the_end", ended: true };
 
     expect(() => answerQuestion(graph, intents, [], fallbackLines, ended, "army")).toThrow(DialogueError);
+  });
+
+  // ---------------------------------------------------------------
+  // Test 11: Small talk gets a reply without moving the conversation
+  // ---------------------------------------------------------------
+  it("replies to small talk and keeps the user on the same node", () => {
+    const result = answerQuestion(graph, intents, smallTalk, fallbackLines, newSession(), "Wow, cool!");
+
+    expect(result.state.currentNodeId).toBe("intro_start");
+    expect(result.reply).toEqual({ text: "Ha! I thought you'd like that.", mood: "amused" });
+    expect(result.state.rapport).toBe(50);
+  });
+
+  // ---------------------------------------------------------------
+  // Test 12: Intents come before small talk
+  // ---------------------------------------------------------------
+  it("answers the real question when small talk is mixed in", () => {
+    const result = answerQuestion(graph, intents, smallTalk, fallbackLines, newSession(), "Cool, tell me about the army");
+
+    expect(result.state.currentNodeId).toBe("army_01");
+    expect(result.reply).toBeNull();
+  });
+
+  // ---------------------------------------------------------------
+  // Test 13: Fallback still used when nothing matches
+  // ---------------------------------------------------------------
+  it("2.3: still gives a neutral fallback when neither an intent nor small talk matches", () => {
+    const result = answerQuestion(graph, intents, smallTalk, fallbackLines, newSession(), "What's the weather?", () => 0);
+
+    expect(result.reply).toEqual({ text: "First fallback.", mood: "neutral" });
+  });
+});
+
+describe("matchSmallTalk", () => {
+  // ---------------------------------------------------------------
+  // Test 14: Whole words only
+  // ---------------------------------------------------------------
+  it("matches whole words only", () => {
+    expect(matchSmallTalk(smallTalk, "Thanks!")?.name).toBe("thanks");
+    // "cool" must not match inside "cooler"
+    expect(matchSmallTalk(smallTalk, "It was cooler back then")).toBeNull();
   });
 });
