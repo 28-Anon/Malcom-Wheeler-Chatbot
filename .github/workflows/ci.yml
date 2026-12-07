@@ -26,8 +26,8 @@ jobs:
         run: npm run typecheck
       - name: Validate dialogue
         run: npm run validate:dialogue
-      - name: Tests
-        run: npm test
+      - name: Tests with coverage
+        run: npm run coverage
 
   client:
     name: Client
@@ -46,7 +46,7 @@ jobs:
         run: npm ci
       - name: Lint
         run: npm run lint
-      - name: Tests
-        run: npm test
+      - name: Tests with coverage
+        run: npm run coverage
       - name: Build
         run: npm run build
