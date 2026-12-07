@@ -1,6 +1,6 @@
 import type { DialogueResponse } from "../types/dialogue";
-
-/** Placeholder opening response, used until the real session endpoint exists. */
+// Test data only. The app gets real responses from the server; these fixtures are used by the client tests.
+/** A sample opening response for tests. */
 export const mockStart: DialogueResponse = {
   node: {
     id: "intro_start",
@@ -21,7 +21,7 @@ export const mockStart: DialogueResponse = {
   },
 };
 
-/** Placeholder ending response, used to build the ending screen. */
+/** A sample ending response for tests. */
 export const mockEnding: DialogueResponse = {
   node: {
     id: "ending_01",

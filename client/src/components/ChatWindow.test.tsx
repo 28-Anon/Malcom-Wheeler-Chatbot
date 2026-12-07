@@ -2,7 +2,7 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { sendChoice, sendQuestion, startConversation } from "../api/client";
-import { mockEnding, mockStart } from "../api/mockData";
+import { mockEnding, mockStart } from "../test/fixtures";
 import type { DialogueResponse } from "../types/dialogue";
 import { ChatWindow } from "./ChatWindow";
 

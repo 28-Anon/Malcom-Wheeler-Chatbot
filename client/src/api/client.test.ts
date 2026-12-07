@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { mockStart } from "./mockData";
+import { mockStart } from "../test/fixtures";
 
 /** Builds a fake fetch response with the given status and body. */
 function fakeResponse(status: number, body: unknown) {
