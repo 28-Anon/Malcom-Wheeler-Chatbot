@@ -22,6 +22,7 @@ describe("ChoiceButtons", () => {
     // onChoose isn't needed here, so an empty function is passed in
     render(<ChoiceButtons choices={choices} onChoose={() => {}} />);
 
+    expect(screen.getByRole("group", { name: "Choose a reply" })).toBeInTheDocument();
     // There is one button per choice, and the buttons show the choice text
     expect(screen.getAllByRole("button")).toHaveLength(2);
     expect(screen.getByRole("button", { name: "Tell me about the Army." })).toBeInTheDocument();
@@ -39,20 +40,26 @@ describe("ChoiceButtons", () => {
     await userEvent.click(screen.getByRole("button", { name: "How did you start publishing?" }));
 
     // The component sends the id ("b"), not the text, as the server works with ids
-    expect(onChoose).toHaveBeenCalledWith("b");
+    expect(onChoose).toHaveBeenCalledExactlyOnceWith("b");
   });
 
   // ---------------------------------------------------------------
   // Test 3: Disabling buttons while waiting for a reply
   // ---------------------------------------------------------------
-  it("disables the buttons while waiting for a reply", () => {
+  it("disables the buttons while waiting for a reply", async () => {
+    const user = userEvent.setup();
+    const onChoose = vi.fn();
     // Writing just "disabled" is shorthand for disabled={true}
-    render(<ChoiceButtons choices={choices} onChoose={() => {}} disabled />);
+    render(<ChoiceButtons choices={choices} onChoose={onChoose} disabled />);
 
     // Every button must be disabled, so the user can't send two choices at once
     for (const button of screen.getAllByRole("button")) {
       expect(button).toBeDisabled();
+      await user.click(button);
     }
+    await user.tab();
+    expect(document.body).toHaveFocus();
+    expect(onChoose).not.toHaveBeenCalled();
   });
 
   // ---------------------------------------------------------------
@@ -65,5 +72,17 @@ describe("ChoiceButtons", () => {
     // The component returns null when there are no choices, so nothing is drawn at all.
     // This is the case on the ending screen.
     expect(container).toBeEmptyDOMElement();
+  });
+
+  it.each(["{Enter}", "[Space]"])("selects the focused reply once with %s", async (key) => {
+    const user = userEvent.setup();
+    const onChoose = vi.fn();
+    render(<ChoiceButtons choices={choices} onChoose={onChoose} />);
+
+    await user.tab();
+    expect(screen.getByRole("button", { name: choices[0].text })).toHaveFocus();
+    await user.keyboard(key);
+
+    expect(onChoose).toHaveBeenCalledExactlyOnceWith(choices[0].id);
   });
 });
