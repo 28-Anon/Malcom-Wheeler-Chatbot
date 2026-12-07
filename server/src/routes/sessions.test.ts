@@ -52,6 +52,7 @@ const content: DialogueContent = {
     },
   ]),
   intents: [{ intent: "ask_army", keywords: ["army"], target: "army_01" }],
+  smallTalk: [{ name: "thanks", keywords: ["thanks"], mood: "warm", lines: ["Not at all, friend."] }],
   fallbackLines: ["I'm not sure I follow you."],
 };
 
@@ -195,6 +196,21 @@ describe("POST /api/sessions/:id/message", () => {
     expect(response.body.node.text).toBe("I'm not sure I follow you.");
     expect(response.body.node.id).toBe("intro_start");
     expect(response.body.choices).toHaveLength(3);
+  });
+
+  // ---------------------------------------------------------------
+  // Test 10b: Small talk keeps the user where they were
+  // ---------------------------------------------------------------
+  it("replies to small talk with its own mood and keeps the same choices", async () => {
+    const { app, sessionId, response: start } = await startConversation();
+
+    const response = await request(app).post(`/api/sessions/${sessionId}/message`).send({ text: "Thanks!" });
+
+    expect(response.body.node.text).toBe("Not at all, friend.");
+    expect(response.body.node.mood).toBe("warm");
+    expect(response.body.node.id).toBe("intro_start");
+    expect(response.body.choices).toEqual(start.body.choices);
+    expect(response.body.state.rapport).toBe(start.body.state.rapport);
   });
 
   // ---------------------------------------------------------------

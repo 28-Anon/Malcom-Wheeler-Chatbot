@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { fallbacksFileSchema, intentSchema, topicsFileSchema } from "./dialogueSchema.js";
+import { fallbacksFileSchema, intentSchema, smallTalkFileSchema, topicsFileSchema } from "./dialogueSchema.js";
 
 /**
  * Tests for the schemas used by intents.json, fallbacks.json and topics.json.
@@ -44,4 +44,16 @@ describe("dialogue data schemas", () => {
     expect(topicsFileSchema.safeParse([{ id: "military", name: "Army career" }]).success).toBe(true);
     expect(topicsFileSchema.safeParse([{ id: "sport", name: "Sport" }]).success).toBe(false);
   });
+
+  // ---------------------------------------------------------------
+  // Test 5: Small talk
+  // ---------------------------------------------------------------
+  it("accepts valid small talk and rejects punctuation in keywords", () => {
+    const group = { name: "thanks", keywords: ["thank you"], mood: "warm", lines: ["Not at all."] };
+
+    expect(smallTalkFileSchema.safeParse({ groups: [group] }).success).toBe(true);
+    expect(smallTalkFileSchema.safeParse({ groups: [{ ...group, keywords: ["thank's"] }] }).success).toBe(false);
+    expect(smallTalkFileSchema.safeParse({ groups: [{ ...group, lines: [] }] }).success).toBe(false);
+  });
 });
+

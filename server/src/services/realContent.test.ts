@@ -18,12 +18,13 @@ describe("real dialogue content", () => {
   // Test 2: The nodes the engine relies on exist
   // ---------------------------------------------------------------
   it("includes the opening, the hub, the endings and the fallback lines", () => {
-    const { graph, intents, fallbackLines } = loadDialogueContent();
+    const { graph, intents, smallTalk, fallbackLines } = loadDialogueContent();
 
     for (const id of ["intro_start", "intro_hub", "ending_01", "ending_reconciled", "ending_unfinished", "ending_door_closed"]) {
       expect(graph.has(id)).toBe(true);
     }
     expect(intents.length).toBeGreaterThan(0);
+    expect(smallTalk.length).toBeGreaterThan(0);
     expect(fallbackLines.length).toBeGreaterThan(0);
   });
 

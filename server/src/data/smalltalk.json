@@ -1,0 +1,58 @@
+{
+  "groups": [
+    {
+      "name": "compliment",
+      "keywords": ["good story", "great story", "youre funny", "youre interesting", "youre great", "love your stories", "great storyteller"],
+      "mood": "warm",
+      "lines": ["Flattery will get you everywhere, friend.", "Kind of you to say. Not many do these days.", "Careful, or I'll start to believe it."]
+    },
+    {
+      "name": "impressed",
+      "keywords": ["cool", "wow", "amazing", "interesting", "fascinating", "incredible", "brilliant", "nice", "great"],
+      "mood": "amused",
+      "lines": ["Ha! I thought you'd like that one.", "It was something, wasn't it?", "I have plenty more where that came from."]
+    },
+    {
+      "name": "thanks",
+      "keywords": ["thanks", "thank you", "cheers"],
+      "mood": "warm",
+      "lines": ["Not at all, friend.", "You're very welcome.", "My pleasure. It's good to be asked."]
+    },
+    {
+      "name": "sympathy",
+      "keywords": ["sorry to hear", "im sorry", "so sorry", "im so sorry", "sorry to hear that", "thats sad", "unfair", "awful", "terrible"],
+      "mood": "guarded",
+      "lines": ["Kind of you. It was a long time ago now.", "That's how it went. No use crying over it.", "A soldier learns to take his losses, I've had practice."]
+    },
+    {
+      "name": "surprised",
+      "keywords": ["no way", "seriously", "is that true", "is that right", "you serious", "you dont say"],
+      "mood": "amused",
+      "lines": ["Every word of it true, friend.", "Hard to believe, I know.","You'd be surprised what a man can live through."]
+    },
+    {
+      "name": "laughing",
+      "keywords": ["haha", "hahaha", "ha", "lol", "lmao", "hehe", "thats funny"],
+      "mood": "amused",
+      "lines": ["Glad an old soldier can still raise a laugh.", "You're easily amused. I like that."]
+    },
+        {
+      "name": "thinking",
+      "keywords": ["hmm", "hmmm", "um", "umm", "uh", "let me think", "good question"],
+      "mood": "neutral",
+      "lines": ["Take your time. I'm not going anywhere.", "No rush, friend. I've waited longer for less.", "Mull it over. Questions keep."]
+    },
+    {
+      "name": "disbelief",
+      "keywords": ["i dont believe you", "dont believe", "liar", "not true", "made that up", "making it up", "nonsense", "rubbish"],
+      "mood": "guarded",
+      "lines": ["Believe what you like. I was there and you weren't.", "Every word of it true, whether you care for it or not."]
+    },
+    {
+      "name": "agree",
+      "keywords": ["ok", "okay", "i see", "fair enough", "makes sense", "right", "yes", "yep", "sure", "got it", "understood", "alright", "ah yeah"],
+      "mood": "neutral",
+      "lines": ["Quite so.", "Indeed.", "Just so."]
+    }
+  ]
+}

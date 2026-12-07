@@ -45,7 +45,7 @@ function sendSessionNotFound(res: Response): void {
  */
 export function createSessionsRouter(content: DialogueContent, store: SessionStore): Router {
   const router = Router();
-  const { graph, intents, fallbackLines } = content;
+  const { graph, intents, smallTalk, fallbackLines } = content;
 
   router.post("/", (_req, res) => {
     // randomUUID makes ids that can't be guessed, so one user can't take over another's conversation
@@ -80,17 +80,17 @@ export function createSessionsRouter(content: DialogueContent, store: SessionSto
 
     const { text } = req.body as MessageBody;
     try {
-      const result = answerQuestion(graph, intents, fallbackLines, state, text);
+      const result = answerQuestion(graph, intents, smallTalk, fallbackLines, state, text);
       store.save(result.state);
       const view = toClientView(graph, result.state);
 
-      if (result.fallbackLine === null) {
+      if (result.reply === null) {
         res.json(view);
         return;
       }
 
-      // Nothing matched: he says a fallback line, and the user stays where they were with the same choices
-      res.json({ ...view, node: { ...view.node, text: result.fallbackLine, mood: "neutral" } });
+      // Small talk or a fallback: he replies, and the user stays where they were with the same choices
+      res.json({ ...view, node: { ...view.node, text: result.reply.text, mood: result.reply.mood } });
     } catch (error) {
       sendDialogueError(res, error);
     }
