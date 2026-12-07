@@ -1,0 +1,40 @@
+{
+  "groups": [
+    {
+      "name": "impressed",
+      "keywords": ["cool", "wow", "amazing", "interesting", "fascinating", "incredible", "brilliant"],
+      "mood": "amused",
+      "lines": ["Ha! I thought you'd like that one.", "It was something, wasn't it?", "I have plenty more where that came from."]
+    },
+    {
+      "name": "thanks",
+      "keywords": ["thanks", "thank you", "cheers"],
+      "mood": "warm",
+      "lines": ["Not at all, friend.", "You're very welcome.", "My pleasure. It's good to be asked."]
+    },
+    {
+      "name": "sympathy",
+      "keywords": ["sorry", "thats sad", "unfair", "awful", "terrible"],
+      "mood": "guarded",
+      "lines": ["Kind of you. It was a long time ago now.", "That's how it went. No use crying over it.", "Life deals the cards it deals."]
+    },
+    {
+      "name": "surprised",
+      "keywords": ["really", "no way", "seriously"],
+      "mood": "amused",
+      "lines": ["Every word of it true, friend.", "Hard to believe, I know. I was there."]
+    },
+    {
+      "name": "laughing",
+      "keywords": ["haha", "ha", "lol"],
+      "mood": "amused",
+      "lines": ["Glad an old soldier can still raise a laugh.", "You're easily amused. I like that."]
+    },
+    {
+      "name": "agree",
+      "keywords": ["ok", "okay", "i see", "fair enough", "makes sense", "right"],
+      "mood": "neutral",
+      "lines": ["Quite so.", "Indeed.", "Just so."]
+    }
+  ]
+}

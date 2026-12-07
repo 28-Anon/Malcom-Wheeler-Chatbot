@@ -5,8 +5,10 @@ import {
   dialogueFileSchema,
   fallbacksFileSchema,
   intentsFileSchema,
+  smallTalkFileSchema,
   type DialogueNode,
   type Intent,
+  type SmallTalkGroup,
 } from "../validation/dialogueSchema.js";
 import { validateGraph } from "./graphValidator.js";
 
@@ -29,6 +31,7 @@ export interface DialogueFile {
 export interface DialogueContent {
   graph: DialogueGraph;
   intents: Intent[];
+  smallTalk: SmallTalkGroup[];
   fallbackLines: string[];
 }
 
@@ -96,7 +99,7 @@ export function loadDialogueGraph(directory: string): DialogueGraph {
  * Loads everything the conversation needs and checks it all fits together.
  * Called when the server starts, so broken content stops the server starting
  * instead of failing halfway through someone's conversation.
- * @param dataDir - Folder containing dialogue/, intents.json and fallbacks.json.
+ * @param dataDir - Folder containing dialogue/, intents.json , snalltalk.json and fallbacks.json.
  * @returns The dialogue graph, intents and fallback lines.
  * @throws Error describing the first problem found.
  */
@@ -111,6 +114,11 @@ export function loadDialogueContent(dataDir: string = DEFAULT_DATA_DIR): Dialogu
   const fallbacks = fallbacksFileSchema.safeParse(readJsonFile(join(dataDir, "fallbacks.json"), "fallbacks.json"));
   if (!fallbacks.success) {
     throw new Error(`fallbacks.json: ${fallbacks.error.issues[0]?.message ?? "invalid"}`);
+  }
+
+  const smallTalk = smallTalkFileSchema.safeParse(readJsonFile(join(dataDir, "smalltalk.json"), "smalltalk.json"));
+  if (!smallTalk.success) {
+    throw new Error(`smalltalk.json: ${smallTalk.error.issues[0]?.message ?? "invalid"}`);
   }
 
   for (const id of REQUIRED_NODE_IDS) {
@@ -136,5 +144,5 @@ export function loadDialogueContent(dataDir: string = DEFAULT_DATA_DIR): Dialogu
     const list = problems.map((problem) => `- ${problem.nodeId}: ${problem.message} (${problem.rule})`).join("\n");
     throw new Error(`The dialogue graph has problems:\n${list}`);
   }
-  return { graph, intents: intents.data, fallbackLines: fallbacks.data.fallbackLines };
+  return { graph, intents: intents.data, smallTalk: smallTalk.data.groups, fallbackLines: fallbacks.data.fallbackLines };
 }

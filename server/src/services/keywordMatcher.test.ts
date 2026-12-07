@@ -134,10 +134,10 @@ describe("answerQuestion", () => {
   // Test 8: A typed question moves the conversation (requirement 2.2)
   // ---------------------------------------------------------------
   it("2.2: moves to the matching node and doesn't change rapport", () => {
-    const result = answerQuestion(graph, intents, fallbackLines, newSession(), "Tell me about the army");
+    const result = answerQuestion(graph, intents, [], fallbackLines, newSession(), "Tell me about the army");
 
     expect(result.state.currentNodeId).toBe("army_01");
-    expect(result.fallbackLine).toBeNull();
+    expect(result.reply).toBeNull();
     expect(result.state.rapport).toBe(50);
   });
 
@@ -148,12 +148,12 @@ describe("answerQuestion", () => {
     const start = newSession();
 
     // A fixed "random" function, so the test knows which line it will get
-    const first = answerQuestion(graph, intents, fallbackLines, start, "What's the weather?", () => 0);
-    const second = answerQuestion(graph, intents, fallbackLines, start, "What's the weather?", () => 0.99);
+    const first = answerQuestion(graph, intents, [], fallbackLines, start, "What's the weather?", () => 0);
+    const second = answerQuestion(graph, intents, [], fallbackLines, start, "What's the weather?", () => 0.99);
 
     expect(first.state.currentNodeId).toBe("intro_start");
-    expect(first.fallbackLine).toBe("First fallback.");
-    expect(second.fallbackLine).toBe("Second fallback.");
+    expect(first.reply?.text).toBe("First fallback.");
+    expect(second.reply?.text).toBe("Second fallback.");
   });
 
   // ---------------------------------------------------------------
@@ -162,6 +162,6 @@ describe("answerQuestion", () => {
   it("rejects questions after the conversation has ended", () => {
     const ended = { ...newSession(), currentNodeId: "the_end", ended: true };
 
-    expect(() => answerQuestion(graph, intents, fallbackLines, ended, "army")).toThrow(DialogueError);
+    expect(() => answerQuestion(graph, intents, [], fallbackLines, ended, "army")).toThrow(DialogueError);
   });
 });

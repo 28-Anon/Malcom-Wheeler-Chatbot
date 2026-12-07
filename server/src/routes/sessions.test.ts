@@ -52,6 +52,7 @@ const content: DialogueContent = {
     },
   ]),
   intents: [{ intent: "ask_army", keywords: ["army"], target: "army_01" }],
+  smallTalk: [],
   fallbackLines: ["I'm not sure I follow you."],
 };
 

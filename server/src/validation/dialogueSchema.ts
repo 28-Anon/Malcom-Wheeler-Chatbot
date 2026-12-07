@@ -80,6 +80,20 @@ export const intentsFileSchema = z.array(intentSchema);
 /** The whole of fallbacks.json. */
 export const fallbacksFileSchema = z.object({ fallbackLines: z.array(z.string().min(1)).min(1) }).strict();
 
+/** One group of small talk: keywords to listen for, and the replies he gives (schema.md section 9). */
+export const smallTalkGroupSchema = z
+  .object({
+    name: z.string().min(1),
+    // Same rule as intent keywords: punctuation is stripped from the user's text before matching
+    keywords: z.array(z.string().regex(/^[a-z0-9 ]+$/, "Keywords must be lower case with no punctuation.")).min(1),
+    mood: moodSchema,
+    lines: z.array(z.string().min(1)).min(1),
+  })
+  .strict();
+
+/** The whole of smalltalk.json. */
+export const smallTalkFileSchema = z.object({ groups: z.array(smallTalkGroupSchema).min(1) }).strict();
+
 /** The whole of topics.json. */
 export const topicsFileSchema = z.array(z.object({ id: topicIdSchema, name: z.string().min(1) }).strict());
 
@@ -91,3 +105,4 @@ export type Effects = z.infer<typeof effectsSchema>;
 export type Choice = z.infer<typeof choiceSchema>;
 export type DialogueNode = z.infer<typeof dialogueNodeSchema>;
 export type Intent = z.infer<typeof intentSchema>;
+export type SmallTalkGroup = z.infer<typeof smallTalkGroupSchema>;

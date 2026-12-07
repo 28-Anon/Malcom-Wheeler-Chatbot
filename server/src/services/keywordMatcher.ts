@@ -1,11 +1,17 @@
-import type { Intent } from "../validation/dialogueSchema.js";
+import type {Intent , Mood, SmallTalkGroup } from "../validation/dialogueSchema.js";
 import { DialogueError, conditionsMet, enterNode, type SessionState } from "./dialogueEngine.js";
 import type { DialogueGraph } from "./dialogueLoader.js";
 
-/** The result of a typed question: the new state, and a fallback line if nothing matched. */
+/** What he says back when a typed message doesn't move the conversation on. */
+export interface Reply {
+  text: string;
+  mood: Mood;
+}
+
+/** The result of a typed message: the new state, and his reply if the user stays where they are. */
 export interface QuestionResult {
   state: SessionState;
-  fallbackLine: string | null;
+  reply: Reply | null;
 }
 
 /**
@@ -25,16 +31,21 @@ export function normaliseText(text: string): string {
 }
 
 /**
- * Counts how many of an intent's keywords appear in the text as whole words (schema.md section 9, rule 2).
+ * Counts how many keywords appear in the text as whole words (schema.md section 9, rule 2).
  * Whole words only, so "war" does not match "warm" and "owe" does not match "however".
- * @param intent - The intent to score.
- * @param normalisedText - The user's question, already passed through normaliseText.
+ * @param keywords - The keywords to look for.
+ * @param normalisedText - The user's message, already passed through normaliseText.
  * @returns The number of keywords found.
  */
-export function scoreIntent(intent: Intent, normalisedText: string): number {
+export function countKeywords(keywords: string[], normalisedText: string): number {
   // Spaces at both ends mean a keyword only matches when it sits between word boundaries
   const padded = ` ${normalisedText} `;
-  return intent.keywords.filter((keyword) => padded.includes(` ${keyword} `)).length;
+  return keywords.filter((keyword) => padded.includes(` ${keyword} `)).length;
+}
+
+/** Counts how many of an intent's keywords appear in the text. */
+export function scoreIntent(intent: Intent, normalisedText: string): number {
+  return countKeywords(intent.keywords, normalisedText);
 }
 
 /**
@@ -77,35 +88,71 @@ export function matchIntent(
 }
 
 /**
- * Answers a typed question. Moves to the matching intent's node, or stays on the current node
- * and returns a fallback line if nothing matches (schema.md section 9, rule 4).
- * Typed questions don't change rapport.
+ * Finds the small talk group that best matches a message, such as "cool" or "thanks".
+ * Ties go to the group that comes first in smalltalk.json.
+ * @param groups - The groups from smalltalk.json, in file order.
+ * @param message - The user's message as typed.
+ * @returns The best matching group, or null if nothing scores above zero.
+ */
+export function matchSmallTalk(groups: SmallTalkGroup[], message: string): SmallTalkGroup | null {
+  const text = normaliseText(message);
+  let best: SmallTalkGroup | null = null;
+  let bestScore = 0;
+
+  for (const group of groups) {
+    const score = countKeywords(group.keywords, text);
+    if (score > bestScore) {
+      best = group;
+      bestScore = score;
+    }
+  }
+
+  return best;
+}
+
+/** Picks one line at random. */
+function pickLine(lines: string[], random: () => number): string {
+  return lines[Math.floor(random() * lines.length)] ?? lines[0] ?? "";
+}
+
+/**
+ * Answers a typed message (schema.md section 9). Checks, in order:
+ * 1. Intents: moves to the matching node.
+ * 2. Small talk: he replies, and the user stays on the same node with the same choices.
+ * 3. Otherwise: a fallback line, and the user stays where they are.
+ * Typed messages never change rapport.
  * @param graph - All dialogue nodes.
  * @param intents - The intents from intents.json, in file order.
+ * @param smallTalk - The groups from smalltalk.json, in file order.
  * @param fallbackLines - The in-character lines from fallbacks.json.
  * @param state - The current session state.
- * @param question - The user's question as typed.
- * @param random - Returns a number from 0 up to 1, used to pick a fallback line. Can be replaced in tests.
- * @returns The new state, and the fallback line if nothing matched.
+ * @param message - The user's message as typed.
+ * @param random - Returns a number from 0 up to 1, used to pick a line. Can be replaced in tests.
+ * @returns The new state, and his reply if the user stays on the same node.
  * @throws DialogueError if the conversation has already ended.
  */
 export function answerQuestion(
   graph: DialogueGraph,
   intents: Intent[],
+  smallTalk: SmallTalkGroup[],
   fallbackLines: string[],
   state: SessionState,
-  question: string,
+  message: string,
   random: () => number = Math.random,
 ): QuestionResult {
   if (state.ended) {
     throw new DialogueError("SESSION_ENDED", "This conversation has already ended.");
   }
 
-  const intent = matchIntent(graph, intents, state, question);
+  const intent = matchIntent(graph, intents, state, message);
   if (intent) {
-    return { state: enterNode(graph, state, intent.target), fallbackLine: null };
+    return { state: enterNode(graph, state, intent.target), reply: null };
   }
 
-  const index = Math.floor(random() * fallbackLines.length);
-  return { state, fallbackLine: fallbackLines[index] ?? fallbackLines[0] ?? "" };
+  const group = matchSmallTalk(smallTalk, message);
+  if (group) {
+    return { state, reply: { text: pickLine(group.lines, random), mood: group.mood } };
+  }
+
+  return { state, reply: { text: pickLine(fallbackLines, random), mood: "neutral" } };
 }
