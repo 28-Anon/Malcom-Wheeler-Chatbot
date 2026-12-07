@@ -28,6 +28,8 @@ export interface ClientState {
 
 /** What the server returns after every action. */
 export interface DialogueResponse {
+  /** A fallback or small-talk reply that keeps the previous dialogue node. */
+  transientReply?: boolean;
   node: NodeView;
   choices: ChoiceView[];
   state: ClientState;

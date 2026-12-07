@@ -10,8 +10,24 @@ const expressionByMood: Record<Mood, string> = {
   angry: "angry-clench",
 };
 
-export function MalcolmPortrait({ mood, thinking = false }: { mood: Mood; thinking?: boolean }) {
-  const expression = thinking ? "expressive-pondering" : expressionByMood[mood];
+const scenes: Record<string, { image: string; alt: string }> = {
+  military_born: { image: "greeneville-place-date", alt: "Greeneville, Tennessee, January 7, 1890" },
+  legacy_death: { image: "new-york-city-place-date", alt: "New York City, September 21, 1965" },
+};
+
+for (const id of ["legacy_char_batman", "legacy_08", "legacy_09", "legacy_09b"]) {
+  scenes[id] = { image: "batman-blink", alt: "Batman under the Bat-Signal" };
+}
+
+interface PortraitProps {
+  mood: Mood;
+  thinking?: boolean;
+  nodeId?: string;
+}
+
+export function MalcolmPortrait({ mood, thinking = false, nodeId }: PortraitProps) {
+  const scene = nodeId && !thinking ? scenes[nodeId] : undefined;
+  const expression = scene?.image ?? (thinking ? "expressive-pondering" : expressionByMood[mood]);
   const still = new URL(`../../../docs/design/animations/${expression}.webp`, import.meta.url).href;
   const animation = new URL(`../../../docs/design/animations/${expression}.gif`, import.meta.url).href;
 
@@ -23,7 +39,7 @@ export function MalcolmPortrait({ mood, thinking = false }: { mood: Mood; thinki
         src={animation}
         width={192}
         height={192}
-        alt={`Malcolm Wheeler-Nicholson, ${thinking ? "thinking" : mood}`}
+        alt={scene?.alt ?? `Malcolm Wheeler-Nicholson, ${thinking ? "thinking" : mood}`}
       />
     </picture>
   );
