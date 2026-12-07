@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { mockEnding } from "../api/mockData";
+import { mockEnding } from "../test/fixtures";
 import { EndingScreen } from "./EndingScreen";
 
 /**
