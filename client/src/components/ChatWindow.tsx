@@ -3,6 +3,7 @@ import type { ChatMessage, DialogueResponse } from "../types/dialogue";
 import { sendChoice, sendQuestion, startConversation } from "../api/client";
 import { ChoiceButtons } from "./ChoiceButtons";
 import { EndingScreen } from "./EndingScreen";
+import { MalcolmPortrait } from "./MalcolmPortrait";
 import { MessageList } from "./MessageList";
 import { QuestionInput } from "./QuestionInput";
 
@@ -85,6 +86,7 @@ export function ChatWindow() {
     <main className="chat-window">
       <h1>Major Malcolm Wheeler-Nicholson</h1>
 
+      <MalcolmPortrait mood={current?.node.mood ?? "neutral"} thinking={loading} />
       <MessageList messages={messages} />
 
       {loading && <p className="chat-window__loading">Wheeler-Nicholson is thinking…</p>}
