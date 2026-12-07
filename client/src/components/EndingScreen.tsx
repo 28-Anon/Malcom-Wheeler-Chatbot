@@ -1,3 +1,4 @@
+import { MalcolmPortrait } from "./MalcolmPortrait";
 import type { ClientState, NodeView, TopicId } from "../types/dialogue";
 
 /** Readable names for each topic, shown in the ending summary. */
@@ -28,6 +29,7 @@ export function EndingScreen({ ending, state, onRestart }: EndingScreenProps) {
   return (
     <section className="ending-screen" aria-labelledby="ending-title">
       <h2 id="ending-title">The interview is over</h2>
+      <MalcolmPortrait mood={ending.mood} />
       <p className="ending-screen__line">{ending.text}</p>
 
       <h3>Topics you explored</h3>

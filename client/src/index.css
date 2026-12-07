@@ -109,3 +109,13 @@ code {
   padding: 4px 8px;
   background: var(--code-bg);
 }
+
+.malcolm-portrait {
+  box-sizing: border-box;
+  border: 3px solid #251e19;
+  background: #f4e7cc;
+  padding: 3px;
+  box-shadow: 3px 3px 0 #765741;
+  max-width: 100%;
+  height: auto;
+}

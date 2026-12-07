@@ -29,6 +29,7 @@
 
   { "intent": "ask_who", "keywords": ["who are you", "your name", "introduce yourself"], "target": "intro_who" },
 
+  { "intent": "ask_death", "keywords": ["did you die", "you died", "your death", "did you pass away", "you passed away", "did malcolm die", "did wheeler nicholson die"], "target": "legacy_death" },
   { "intent": "ask_born", "keywords": ["born", "birthplace", "tennessee", "malcolm strain", "real name", "father", "name change", "changed your name"], "target": "military_born" },
   { "intent": "ask_childhood", "keywords": ["childhood", "grew up", "grow up", "ranch", "horse", "horses", "washington"], "target": "military_childhood" },
   { "intent": "ask_family", "keywords": ["family", "mother", "roosevelt", "kipling"], "target": "military_family" },

@@ -1,5 +1,16 @@
 [
   {
+    "id": "legacy_death",
+    "topic": "legacy",
+    "type": "line",
+    "text": "The record ends in New York City on September 21, 1965.",
+    "mood": "neutral",
+    "choices": [
+      { "id": "a", "text": "Where were you born?", "next": "military_born" },
+      { "id": "b", "text": "Tell me about your legacy.", "next": "legacy_01" }
+    ]
+  },
+  {
     "id": "legacy_01",
     "topic": "legacy",
     "type": "line",

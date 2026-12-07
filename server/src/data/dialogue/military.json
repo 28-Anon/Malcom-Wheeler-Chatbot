@@ -27,7 +27,7 @@
     "id": "military_born",
     "topic": "military",
     "type": "line",
-    "text": "No, Tennessee, in 1890. I was born Malcolm Strain. My father died when I was young, and when my mother remarried, we took the name Wheeler-Nicholson.",
+    "text": "Greeneville, Tennessee, on January 7, 1890. I was born Malcolm Strain. My father died when I was young, and when my mother remarried, we took the name Wheeler-Nicholson.",
     "mood": "warm",
     "choices": [
       { "id": "a", "text": "What was your mother like?", "next": "military_family" },

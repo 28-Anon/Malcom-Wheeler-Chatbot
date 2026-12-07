@@ -90,7 +90,7 @@ export function createSessionsRouter(content: DialogueContent, store: SessionSto
       }
 
       // Small talk or a fallback: he replies, and the user stays where they were with the same choices
-      res.json({ ...view, node: { ...view.node, text: result.reply.text, mood: result.reply.mood } });
+      res.json({ ...view, transientReply: true, node: { ...view.node, text: result.reply.text, mood: result.reply.mood } });
     } catch (error) {
       sendDialogueError(res, error);
     }
