@@ -52,8 +52,8 @@
 
 .page {
   display: grid;
-  grid-template-areas: "brand brand" "edition edition" "chat portrait";
-  grid-template-columns: minmax(0, 67%) 1fr;
+  grid-template-areas: "brand brand" "edition edition" "portrait chat";
+  grid-template-columns: clamp(240px, 28vw, 320px) minmax(0, 1fr);
   align-content: start;
   gap: 0 3%;
 }
@@ -115,8 +115,14 @@
 
 .portrait {
   grid-area: portrait;
-  border-inline-start: 1px solid var(--outline);
-  padding-inline-start: 10%;
+  border-inline-end: 1px solid var(--outline);
+  padding-inline-end: 1rem;
+}
+
+.portrait img {
+  display: block;
+  inline-size: 100%;
+  height: auto;
 }
 
 .portrait picture {
@@ -233,8 +239,8 @@
 
 @media (max-width: 56rem) {
   .page {
-    grid-template-areas: "brand portrait" "edition edition" "chat chat";
-    grid-template-columns: minmax(0, 1fr) 4.5rem;
+    grid-template-areas: "brand" "edition" "portrait" "chat";
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .portrait {
@@ -242,9 +248,10 @@
     border: 0;
   }
 
-  .portrait img {
-    display: block;
-    inline-size: 100%;
+  .portrait picture {
+    position: static;
+    max-inline-size: 220px;
+    margin-inline: auto;
   }
 }
 
