@@ -6,6 +6,7 @@ import {
   DialogueError,
   chooseOption,
   startSession,
+  toClientView,
   visibleChoices,
   type SessionState,
 } from "./dialogueEngine.js";
@@ -82,6 +83,9 @@ function newSession(): SessionState {
 }
 
 describe("dialogue engine edge cases (#58)", () => {
+  // ---------------------------------------------------------------
+  // Test 1: The door stays open at exactly the limit (requirement 1.8)
+  // ---------------------------------------------------------------
   it(`1.8: keeps talking at exactly rapport ${DOOR_CLOSED_BELOW}`, () => {
     const state = chooseOption(graph, newSession(), "rude");
     expect(state.rapport).toBe(DOOR_CLOSED_BELOW);
@@ -89,6 +93,9 @@ describe("dialogue engine edge cases (#58)", () => {
     expect(state.ended).toBe(false);
   });
 
+  // ---------------------------------------------------------------
+  // Test 2: The door closes just below the limit (requirement 1.8)
+  // ---------------------------------------------------------------
   it(`1.8: closes the door at rapport ${DOOR_CLOSED_BELOW - 1}, even though the choice leads elsewhere`, () => {
     const atLimit = chooseOption(graph, newSession(), "rude");
     const state = chooseOption(graph, atLimit, "snub");
@@ -97,6 +104,9 @@ describe("dialogue engine edge cases (#58)", () => {
     expect(state.ended).toBe(true);
   });
 
+  // ---------------------------------------------------------------
+  // Test 3: Locked choices appear at the rapport minimum (requirement 1.6)
+  // ---------------------------------------------------------------
   it("1.6: shows a locked choice only once rapport reaches its minimum", () => {
     let state = chooseOption(graph, newSession(), "army");
     expect(choiceIds(state)).not.toContain("secret");
@@ -107,6 +117,9 @@ describe("dialogue engine edge cases (#58)", () => {
     expect(chooseOption(graph, state, "secret").currentNodeId).toBe("military_secret");
   });
 
+  // ---------------------------------------------------------------
+  // Test 4: Blocking flags hide choices (requirement 1.6)
+  // ---------------------------------------------------------------
   it("1.6: hides a choice once a blocking flag is set", () => {
     const friendly = chooseOption(graph, newSession(), "army");
     expect(choiceIds(friendly)).toContain("friendly");
@@ -117,10 +130,16 @@ describe("dialogue engine edge cases (#58)", () => {
     expect(errorCode(() => chooseOption(graph, insulted, "friendly"))).toBe("INVALID_CHOICE");
   });
 
+  // ---------------------------------------------------------------
+  // Test 5: Locked nodes can't be entered through a visible choice (requirement 1.6)
+  // ---------------------------------------------------------------
   it("1.6: refuses a visible choice that leads to a node the user hasn't unlocked", () => {
     expect(errorCode(() => chooseOption(graph, newSession(), "locked_node"))).toBe("CONDITIONS_NOT_MET");
   });
 
+  // ---------------------------------------------------------------
+  // Test 6: Intro and ending aren't counted as topics (requirement 3.2)
+  // ---------------------------------------------------------------
   it("3.2: doesn't count intro or ending nodes as topics explored", () => {
     const start = newSession();
     expect(start.topicsVisited).toEqual([]);
@@ -133,6 +152,9 @@ describe("dialogue engine edge cases (#58)", () => {
     expect(ended.topicsVisited).toEqual(["military"]);
   });
 
+  // ---------------------------------------------------------------
+  // Test 7: Topics are only counted once
+  // ---------------------------------------------------------------
   it("counts a topic only once, however many times it's visited", () => {
     let state = chooseOption(graph, newSession(), "army");
     state = chooseOption(graph, state, "praise");
@@ -140,9 +162,47 @@ describe("dialogue engine edge cases (#58)", () => {
     expect(state.topicsVisited).toEqual(["military"]);
   });
 
+  // ---------------------------------------------------------------
+  // Test 8: A missing node gives a clear error
+  // ---------------------------------------------------------------
   it("gives UNKNOWN_NODE if the session points at a node that doesn't exist", () => {
     const broken = { ...newSession(), currentNodeId: "missing_node" };
     expect(errorCode(() => visibleChoices(graph, broken))).toBe("UNKNOWN_NODE");
     expect(errorCode(() => chooseOption(graph, broken, "army"))).toBe("UNKNOWN_NODE");
   });
 });
+
+  // ---------------------------------------------------------------
+  // Test 9: Rapport only counts once per choice (#145)
+  // ---------------------------------------------------------------
+  it("only gives a choice's rapport the first time it's picked", () => {
+    let state = chooseOption(graph, newSession(), "army"); // 50
+    state = chooseOption(graph, state, "praise"); // 60
+    state = chooseOption(graph, state, "praise"); // still 60: already picked
+    expect(state.rapport).toBe(60);
+    expect(state.choicesTaken).toContain("military_01:praise");
+  });
+
+  // ---------------------------------------------------------------
+  // Test 10: Rude choices only count once too
+  // ---------------------------------------------------------------
+  it("only takes a rude choice's rapport the first time too", () => {
+    let state = chooseOption(graph, newSession(), "army");
+    state = chooseOption(graph, state, "snub"); // 49
+    state = chooseOption(graph, state, "army");
+    state = chooseOption(graph, state, "snub"); // still 49
+    expect(state.rapport).toBe(49);
+  });
+
+  // ---------------------------------------------------------------
+  // Test 11: Asked choices are marked for the frontend
+  // ---------------------------------------------------------------
+  it("marks a choice as asked once it has been picked", () => {
+    let state = chooseOption(graph, newSession(), "army");
+    const praiseBefore = toClientView(graph, state).choices.find((choice) => choice.id === "praise");
+    expect(praiseBefore?.asked).toBe(false);
+
+    state = chooseOption(graph, state, "praise");
+    const praiseAfter = toClientView(graph, state).choices.find((choice) => choice.id === "praise");
+    expect(praiseAfter?.asked).toBe(true);
+  });
