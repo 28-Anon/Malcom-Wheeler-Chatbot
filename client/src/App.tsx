@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { AboutSection } from "./components/AboutSection";
 import { ChatWindow } from "./components/ChatWindow";
 import { IllustratedCover } from "./components/IllustratedCover";
 
@@ -47,6 +48,12 @@ function App() {
           <ChatWindow />
         </div>
       )}
+/** Root component of the app: the conversation, with the About section below it. */
+function App() {
+  return (
+    <>
+      <ChatWindow />
+      <AboutSection />
     </>
   );
 }

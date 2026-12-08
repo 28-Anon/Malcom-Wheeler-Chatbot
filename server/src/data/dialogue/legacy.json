@@ -325,7 +325,7 @@
     "mood": "proud",
     "choices": [
       { "id": "a", "text": "Do you have any regrets?", "next": "legacy_02" },
-      { "id": "b", "text": "Thank you, Major. I think that's everything.", "next": "ending_01" },
+      { "id": "b", "text": "Thank you, Major. I think that's everything.", "next": "ending_goodbye" },
       { "id": "c", "text": "Let's talk about something else.", "next": "intro_hub" }
     ]
   },
@@ -348,7 +348,7 @@
     "text": "If you ever start a company, keep your own books and owe no man more than you can repay by Friday.",
     "mood": "amused",
     "choices": [
-      { "id": "a", "text": "Thank you, Major. I think that's everything.", "next": "ending_01" },
+      { "id": "a", "text": "Thank you, Major. I think that's everything.", "next": "ending_goodbye" },
       { "id": "b", "text": "Let's talk about something else.", "next": "intro_hub" }
     ]
   }

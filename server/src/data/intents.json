@@ -91,5 +91,5 @@
   { "intent": "say_hello_again", "keywords": ["hello", "hi", "hey", "hiya", "howdy", "yo", "whats up", "good morning", "good afternoon", "good evening", "pleased to meet you", "nice to meet you", "how do you do", "greetings"], "target": "intro_hello_again", "conditions": { "requiresFlags": ["introDone"] } },
 
   { "intent": "change_topic", "keywords": ["something else", "change the subject", "change topic", "another topic", "different topic", "move on", "main menu"], "target": "intro_hub" },
-  { "intent": "say_goodbye", "keywords": ["bye", "goodbye", "farewell", "thats all", "that is all", "im done"], "target": "ending_01" }
+  { "intent": "say_goodbye", "keywords": ["bye", "goodbye", "farewell", "thats all", "that is all", "im done"], "target": "ending_goodbye" }
 ]

@@ -24,7 +24,7 @@
       { "id": "c", "text": "How did you start publishing comics?", "next": "founding_01" },
       { "id": "d", "text": "What happened to your company?", "next": "downfall_01", "conditions": { "requiresTopics": ["founding"] } },
       { "id": "e", "text": "What do you make of Superman and Batman now?", "next": "legacy_01", "conditions": { "requiresTopics": ["downfall"] } },
-      { "id": "f", "text": "I'll let you rest now, Major.", "next": "ending_01" }
+      { "id": "f", "text": "I'll let you rest now, Major.", "next": "ending_goodbye" }
     ]
   },
   {
@@ -133,7 +133,7 @@
     "mood": "amused",
     "choices": [
       { "id": "a", "text": "I have more questions, Major.", "next": "intro_hub" },
-      { "id": "b", "text": "I should let you rest now.", "next": "ending_01" }
+      { "id": "b", "text": "I should let you rest now.", "next": "ending_goodbye" }
     ]
   }
 ]
