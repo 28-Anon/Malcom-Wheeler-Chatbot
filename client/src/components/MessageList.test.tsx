@@ -40,7 +40,7 @@ describe("MessageList", () => {
 
     // within() limits the search to one list item, so each label is checked
     // against the right message
-    expect(within(items[0]).getByText("Wheeler-Nicholson")).toBeInTheDocument();
+    expect(within(items[0]).getByText("The Major")).toBeInTheDocument();
     expect(within(items[1]).getByText("You")).toBeInTheDocument();
   });
 
