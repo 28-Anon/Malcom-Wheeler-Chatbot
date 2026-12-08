@@ -74,6 +74,9 @@ describe("ChoiceButtons", () => {
     expect(container).toBeEmptyDOMElement();
   });
 
+  // ---------------------------------------------------------------
+  // Test 5: Choosing with the keyboard
+  // ---------------------------------------------------------------
   it.each(["{Enter}", "[Space]"])("selects the focused reply once with %s", async (key) => {
     const user = userEvent.setup();
     const onChoose = vi.fn();
@@ -84,5 +87,22 @@ describe("ChoiceButtons", () => {
     await user.keyboard(key);
 
     expect(onChoose).toHaveBeenCalledExactlyOnceWith(choices[0].id);
+  });
+
+  // ---------------------------------------------------------------
+  // Test 6: Already-asked choices (#145)
+  // ---------------------------------------------------------------
+  it("marks asked choices but still lets the user pick them", async () => {
+    const onChoose = vi.fn();
+    render(<ChoiceButtons choices={[{ ...choices[0], asked: true }, choices[1]]} onChoose={onChoose} />);
+
+    // The asked choice says so in text, not just with colour, so screen readers announce it too
+    const asked = screen.getByRole("button", { name: /Tell me about the Army\..*already asked/ });
+    expect(asked).toBeEnabled();
+    expect(screen.getByRole("button", { name: "How did you start publishing?" })).not.toHaveTextContent("already asked");
+
+    // Asking again is allowed: it just won't earn rapport twice
+    await userEvent.click(asked);
+    expect(onChoose).toHaveBeenCalledExactlyOnceWith("a");
   });
 });

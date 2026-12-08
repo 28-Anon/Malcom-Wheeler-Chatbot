@@ -28,8 +28,10 @@ export function ChoiceButtons({ choices, onChoose, disabled = false }: ChoiceBut
           type="button"
           onClick={() => onChoose(choice.id)}
           disabled={disabled}
+          className={choice.asked ? styles.asked : undefined}
         >
           {choice.text}
+          {choice.asked && <span className={styles.visuallyHidden}> (already asked)</span>}
         </button>
       ))}
     </fieldset>

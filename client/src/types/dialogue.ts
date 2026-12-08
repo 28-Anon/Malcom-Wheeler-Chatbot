@@ -16,6 +16,8 @@ export interface NodeView {
 export interface ChoiceView {
   id: string;
   text: string;
+  /** True if the user has already picked this choice. */
+  asked?: boolean;
 }
 
 /** The parts of the session state the frontend is allowed to see. */
