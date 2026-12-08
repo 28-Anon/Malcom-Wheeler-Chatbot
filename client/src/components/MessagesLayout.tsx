@@ -1,10 +1,12 @@
-import type { ReactNode } from "react";
+import type { ReactNode, Ref } from "react";
 import type { ChatMessage } from "../types/dialogue";
 import { MessageList } from "./MessageList";
 import styles from "./Messages.module.css";
 
 interface MessagesLayoutProps {
+  ref?: Ref<HTMLElement>;
   messages: ChatMessage[];
+  portrait?: ReactNode;
   status?: ReactNode;
   suggestedReplies?: ReactNode;
   questionInput?: ReactNode;
@@ -12,30 +14,37 @@ interface MessagesLayoutProps {
 
 /** ChatWindow owns the conversation, loading/error state and control callbacks. */
 export function MessagesLayout({
+  ref,
   messages,
+  portrait,
   status,
   suggestedReplies,
   questionInput,
 }: MessagesLayoutProps) {
   return (
-    <main className={styles.page}>
-      <header>
-        <div className={styles.masthead}>
-          <span><b aria-hidden="true">W</b> The Major’s Desk</span>
-          <span className={styles.mode}>Messages</span>
+    <main ref={ref} className={styles.page}>
+      <div className={styles.masthead}>
+        <b aria-hidden="true">W</b> The Major’s Desk
+      </div>
+      <header className={styles.edition}>
+        <div>
+          <p className={styles.dateline}>NEW YORK &nbsp; / &nbsp; 1964</p>
+          <p className={styles.headline}>AT THE PUBLISHER’S DESK</p>
         </div>
-        <p className={styles.dateline}>New York &nbsp; / &nbsp; 1964</p>
-        <p className={styles.headline}>At the publisher’s desk</p>
+        <span className={styles.mode}>Messages</span>
+      </header>
+
+      {portrait && <div className={styles.portrait}>{portrait}</div>}
+      <div className={styles.chat}>
         <div className={styles.contact}>
           <h1>Malcolm Wheeler-Nicholson</h1>
           <span>Dramatised chat</span>
         </div>
-      </header>
-
-      <MessageList messages={messages} />
-      {status}
-      {suggestedReplies}
-      {questionInput}
+        <MessageList messages={messages} />
+        {status}
+        {suggestedReplies}
+        {questionInput}
+      </div>
     </main>
   );
 }

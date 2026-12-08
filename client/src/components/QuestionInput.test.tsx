@@ -19,7 +19,7 @@ describe("QuestionInput", () => {
     render(<QuestionInput onSubmit={onSubmit} />);
 
     // Act: type a question into the box (found by its label) and click Send
-    const input = screen.getByRole("textbox", { name: "Ask your own question" });
+    const input = screen.getByRole("textbox", { name: "Your question" });
     await user.type(input, "  Tell me about Superman  ");
     await user.click(screen.getByRole("button", { name: "Send" }));
 
@@ -35,7 +35,7 @@ describe("QuestionInput", () => {
     const onSubmit = vi.fn();
     const user = userEvent.setup();
     render(<QuestionInput onSubmit={onSubmit} />);
-    const input = screen.getByLabelText("Ask your own question");
+    const input = screen.getByLabelText("Your question");
 
     // Type a question with spaces at both ends, then press Enter instead of clicking Send
     await user.type(input, "  Who was Donenfeld?  {Enter}");
@@ -58,7 +58,7 @@ describe("QuestionInput", () => {
     expect(screen.getByRole("button", { name: "Send" })).toBeDisabled();
 
     // Typing only spaces and pressing Enter must not get past the check
-    await user.type(screen.getByLabelText("Ask your own question"), "   {Enter}");
+    await user.type(screen.getByLabelText("Your question"), "   {Enter}");
 
     expect(onSubmit).not.toHaveBeenCalled();
     expect(screen.getByRole("button", { name: "Send" })).toBeDisabled();
@@ -73,7 +73,7 @@ describe("QuestionInput", () => {
     render(<QuestionInput onSubmit={onSubmit} />);
 
     // Paste one character more than the limit (pasting is faster than typing each key)
-    await user.click(screen.getByLabelText("Ask your own question"));
+    await user.click(screen.getByLabelText("Your question"));
     await user.paste("a".repeat(MAX_QUESTION_LENGTH + 1));
     await user.keyboard("{Enter}");
 
@@ -96,7 +96,7 @@ describe("QuestionInput", () => {
 
     // Boundary test: exactly the limit must still be allowed.
     // Together with Test 4, this would catch a > vs >= mistake.
-    await user.click(screen.getByLabelText("Ask your own question"));
+    await user.click(screen.getByLabelText("Your question"));
     const question = "a".repeat(MAX_QUESTION_LENGTH);
     await user.paste(`  ${question}  `);
 

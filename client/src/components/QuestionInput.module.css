@@ -35,12 +35,12 @@
 .controls button {
   box-sizing: border-box;
   min-inline-size: 0;
-  min-block-size: 3.0625rem;
+  min-block-size: max(55px, 3.0625rem);
   padding: 0.625rem 0.875rem;
   border: 1px solid var(--outline, #827c70);
   border-radius: 5px;
   font-family: inherit;
-  font-size: inherit;
+  font-size: max(18px, 1rem);
   line-height: inherit;
   color: inherit;
   background: var(--incoming, #fffcf5);
@@ -88,19 +88,5 @@
 @media (max-width: 40rem) {
   .controls {
     grid-template-columns: minmax(0, 1fr);
-  }
-}
-
-/* The form also renders on its own until the Messages layout is connected. */
-@media (prefers-color-scheme: dark) {
-  .form {
-    --ink: #f4ebdd;
-    --paper: #111b29;
-    --muted: #c0ccdb;
-    --incoming: #1b293b;
-    --outline: #8899ae;
-    --outgoing: #a5ceff;
-    --on-outgoing: #132236;
-    --accent: #ff9979;
   }
 }
