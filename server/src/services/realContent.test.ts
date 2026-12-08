@@ -20,7 +20,7 @@ describe("real dialogue content", () => {
   it("includes the opening, the hub, the endings and the fallback lines", () => {
     const { graph, intents, smallTalk, fallbackLines } = loadDialogueContent();
 
-    for (const id of ["intro_start", "intro_hub", "ending_01", "ending_reconciled", "ending_unfinished", "ending_door_closed"]) {
+    for (const id of ["intro_start", "intro_hub", "ending_goodbye", "ending_reconciled", "ending_unfinished", "ending_door_closed"]) {
       expect(graph.has(id)).toBe(true);
     }
     expect(intents.length).toBeGreaterThan(0);
