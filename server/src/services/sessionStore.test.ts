@@ -11,6 +11,7 @@ function makeState(sessionId: string, rapport = 50): SessionState {
     flags: [],
     topicsUnlocked: [],
     topicsVisited: [],
+    choicesTaken: [],
     ended: false,
   };
 }

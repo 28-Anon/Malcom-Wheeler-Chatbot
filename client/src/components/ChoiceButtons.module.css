@@ -77,3 +77,23 @@
   color: var(--reply-muted);
   cursor: not-allowed;
 }
+
+/* Already-asked replies stay clickable but step back visually.
+   Not shown by colour alone: they also have a dashed border, plus hidden text for screen readers (WCAG 1.4.1). */
+.choices button.asked {
+  border-style: dashed;
+  color: var(--reply-muted);
+}
+
+/* Hidden on screen but still read by screen readers, so the "asked" state isn't visual-only */
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
