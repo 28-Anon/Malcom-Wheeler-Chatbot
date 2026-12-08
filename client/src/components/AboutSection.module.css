@@ -1,0 +1,39 @@
+/* About section (issue #69). Same paper and ink colours as the Interview page, in light and dark mode. */
+.about {
+  padding: 1rem 1.25rem 2.5rem;
+  color: light-dark(#19263a, #f4ebdd);
+  background: light-dark(#f6f1e6, #111b29);
+  font-family: "Desk Sans", system-ui, sans-serif;
+  line-height: 1.55;
+  text-align: start;
+}
+
+.about details {
+  max-inline-size: 70ch;
+  margin-inline: auto;
+  padding: 1rem 1.25rem;
+  border: 1px solid currentColor;
+}
+
+.about summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.about h2 {
+  margin: 1.25rem 0 0.25rem;
+  font-size: 1.05rem;
+}
+
+.about ul {
+  padding-inline-start: 1.25rem;
+}
+
+.about a {
+  color: inherit;
+}
+
+.about :focus-visible {
+  outline: 3px solid light-dark(#214f7d, #9cc4ec);
+  outline-offset: 3px;
+}

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { AboutSection } from "./components/AboutSection";
 import { ChatWindow } from "./components/ChatWindow";
 import { IllustratedCover } from "./components/IllustratedCover";
 
@@ -45,6 +46,7 @@ function App() {
       {hasStarted && (
         <div ref={interview} hidden={!interviewOpen} tabIndex={-1}>
           <ChatWindow />
+          <AboutSection />
         </div>
       )}
     </>

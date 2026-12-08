@@ -24,7 +24,7 @@ describe("dialogue data schemas", () => {
   // ---------------------------------------------------------------
   it("rejects a keyword with punctuation, as it could never match", () => {
     // The user's text has punctuation stripped before matching, so "that's all" would never be found
-    const intent = { intent: "say_goodbye", keywords: ["that's all"], target: "ending_01" };
+    const intent = { intent: "say_goodbye", keywords: ["that's all"], target: "ending_goodbye" };
 
     expect(intentSchema.safeParse(intent).success).toBe(false);
   });

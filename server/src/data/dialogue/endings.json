@@ -1,9 +1,9 @@
 [
   {
-    "id": "ending_01",
+    "id": "ending_goodbye",
     "topic": "ending",
     "type": "line",
-    "text": "Leaving already? Well, I won't keep you.",
+    "text": "Is that everything, then? Well, I won't keep you.",
     "mood": "neutral",
     "choices": [
       {
@@ -15,16 +15,22 @@
       {
         "id": "b",
         "text": "Thank you for your time, Major.",
-        "next": "ending_unfinished",
+        "next": "ending_almost",
         "conditions": { "minRapport": 70, "blockedByFlags": ["heardLockout"] }
       },
       {
         "id": "c",
         "text": "Thank you for your time, Major.",
         "next": "ending_unfinished",
-        "conditions": { "maxRapport": 69 }
+        "conditions": { "minRapport": 50, "maxRapport": 69 }
       },
-      { "id": "d", "text": "Actually, I have more questions.", "next": "intro_hub" }
+      { "id": "d", "text": "Actually, I have more questions.", "next": "intro_hub" },
+      {
+        "id": "e",
+        "text": "Thank you for your time, Major.",
+        "next": "ending_curt",
+        "conditions": { "maxRapport": 49 }
+      }
     ]
   },
   {
@@ -36,18 +42,34 @@
     "choices": []
   },
   {
+    "id": "ending_almost",
+    "topic": "ending",
+    "type": "ending",
+    "text": "You've been good company. There's a part of the story I haven't told you, and it's the part that matters most. Come back soon and ask me about Donenfeld.",
+    "mood": "warm",
+    "choices": []
+  },
+  {
     "id": "ending_unfinished",
     "topic": "ending",
     "type": "ending",
-    "text": "Well, that's enough for one afternoon. Come back sometime, and there's more I could tell you.",
+    "text": "Well, that's enough for one day. Come back sometime, and there's more I could tell you.",
     "mood": "neutral",
+    "choices": []
+  },
+  {
+    "id": "ending_curt",
+    "topic": "ending",
+    "type": "ending",
+    "text": "Hm. I've said all I care to say today. Mind the step on your way out.",
+    "mood": "guarded",
     "choices": []
   },
   {
     "id": "ending_door_closed",
     "topic": "ending",
     "type": "ending",
-    "text": "I think we're finished here. Good afternoon.",
+    "text": "I think we're finished here.",
     "mood": "angry",
     "choices": []
   }
