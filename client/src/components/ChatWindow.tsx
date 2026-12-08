@@ -4,7 +4,8 @@ import { sendChoice, sendQuestion, startConversation } from "../api/client";
 import { ChoiceButtons } from "./ChoiceButtons";
 import { EndingScreen } from "./EndingScreen";
 import { MalcolmPortrait } from "./MalcolmPortrait";
-import { MessageList } from "./MessageList";
+import { MessagesLayout } from "./MessagesLayout";
+import styles from "./Messages.module.css";
 import { QuestionInput } from "./QuestionInput";
 
 import flashbackArt from "../assets/publisher-flashback.jpg";
@@ -35,9 +36,25 @@ export function ChatWindow() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
+  const main = useRef<HTMLElement>(null);
+  const opening = useRef<Promise<DialogueResponse> | null>(null);
+  const restoreFocus = useRef(false);
+
+  // Disabling the controls during a request leaves keyboard focus on the body.
+  useEffect(() => {
+    if (loading || !restoreFocus.current) return;
+    restoreFocus.current = false;
+    if (document.activeElement === document.body) {
+      main.current?.querySelector<HTMLElement>("button:enabled, input:enabled")?.focus();
+    }
+  }, [loading]);
+
   /** Starts a fresh conversation and shows the opening line. */
   async function begin() {
     setAsk(false);
+    restoreFocus.current = true;
+    setCurrent(null);
+    setMessages([]);
     setLoading(true);
     setError(null);
     try {
@@ -59,6 +76,7 @@ export function ChatWindow() {
   async function respond(userText: string, request: () => Promise<DialogueResponse>) {
     setLoading(true);
     setError(null);
+    restoreFocus.current = true;
     setMessages((previous) => [...previous, createMessage("user", userText)]);
     try {
       const response = await request();
@@ -71,10 +89,12 @@ export function ChatWindow() {
     }
   }
 
-    useEffect(() => {
+  useEffect(() => {
     let cancelled = false;
 
-    startConversation()
+    // React StrictMode replays the effect. Both subscriptions must use one session.
+    opening.current ??= startConversation();
+    opening.current
       .then((response) => {
         if (cancelled) return;
         setCurrent(response);
@@ -93,7 +113,11 @@ export function ChatWindow() {
   }, []);
 
   if (current?.state.ended) {
-    return <EndingScreen ending={current.node} state={current.state} onRestart={() => void begin()} />;
+    return (
+      <main className={styles.ending} ref={main}>
+        <EndingScreen ending={current.node} state={current.state} onRestart={() => void begin()} />
+      </main>
+    );
   }
 
   const portrait = <MalcolmPortrait nodeId={current?.transientReply ? undefined : current?.node.id}
@@ -156,5 +180,49 @@ export function ChatWindow() {
       </section>}
       <footer className="desk-footer">THE MAJOR’S DESK　/　{mode.toUpperCase()}</footer>
     </main>
+  return (
+    <MessagesLayout
+      ref={main}
+      messages={messages}
+      portrait={
+        <MalcolmPortrait
+          nodeId={current?.transientReply ? undefined : current?.node.id}
+          mood={current?.node.mood ?? "neutral"}
+          thinking={loading}
+        />
+      }
+      status={
+        loading ? (
+          <p role="status" className={styles.typing}>The Major is typing…</p>
+        ) : error && (
+          <div role="alert" className={styles.error}>
+            <p>{error}</p>
+            {!current && (
+              <button type="button" onClick={() => void begin()}>Try again</button>
+            )}
+          </div>
+        )
+      }
+      suggestedReplies={
+        current && (
+          <ChoiceButtons
+            choices={current.choices}
+            onChoose={(choiceId) => {
+              const choice = current.choices.find((option) => option.id === choiceId);
+              if (choice) void respond(choice.text, () => sendChoice(choiceId));
+            }}
+            disabled={loading}
+          />
+        )
+      }
+      questionInput={
+        current && (
+          <QuestionInput
+            onSubmit={(question) => void respond(question, () => sendQuestion(question))}
+            disabled={loading}
+          />
+        )
+      }
+    />
   );
 }

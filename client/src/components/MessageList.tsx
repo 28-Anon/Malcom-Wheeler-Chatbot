@@ -16,7 +16,7 @@ export function MessageList({ messages }: MessageListProps) {
       {messages.map((message) => (
         <li key={message.id} className={styles[message.speaker]}>
           <span className={styles.speaker}>
-            {message.speaker === "mwn" ? "Wheeler-Nicholson" : "You"}
+            {message.speaker === "mwn" ? "The Major" : "You"}
           </span>
           <p className={styles.bubble}>{message.text}</p>
         </li>

@@ -1,4 +1,5 @@
-import { render, screen } from "@testing-library/react";
+import { StrictMode } from "react";
+import { act, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { sendChoice, sendQuestion, startConversation } from "../api/client";
@@ -37,7 +38,7 @@ describe("ChatWindow", () => {
     render(<ChatWindow />);
 
     // While waiting for the server, a loading message is shown
-    expect(screen.getByText(/is thinking/i)).toBeInTheDocument();
+    expect(screen.getByRole("status")).toHaveTextContent("The Major is typing…");
 
     // findBy waits for the element to appear (getBy would fail straight away)
     expect(await screen.findByText(mockStart.node.text)).toBeInTheDocument();
@@ -61,7 +62,7 @@ describe("ChatWindow", () => {
 
     // The reply appears, and the choice's id (not its text) was sent to the server
     expect(await screen.findByText(mockReply.node.text)).toBeInTheDocument();
-    expect(sendChoice).toHaveBeenCalledWith("a");
+    expect(sendChoice).toHaveBeenCalledExactlyOnceWith("a");
 
     // History now has three messages: the opening, the user's choice and the reply
     await user.click(screen.getByRole("button", { name: "Messages" }));
@@ -82,8 +83,9 @@ describe("ChatWindow", () => {
 
     await user.click(screen.getByRole("button", { name: "Ask your own question" }));
     await user.type(screen.getByLabelText("Ask your own question"), "Tell me about the cavalry{Enter}");
+    await user.type(screen.getByLabelText("Your question"), "Tell me about the cavalry{Enter}");
 
-    expect(sendQuestion).toHaveBeenCalledWith("Tell me about the cavalry");
+    expect(sendQuestion).toHaveBeenCalledExactlyOnceWith("Tell me about the cavalry");
     expect(await screen.findByText(mockReply.node.text)).toBeInTheDocument();
   });
 
@@ -125,5 +127,75 @@ describe("ChatWindow", () => {
 
     // The error message has gone
     expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+  });
+
+  it("mounts one Messages page and opens only one session under StrictMode", async () => {
+    render(<StrictMode><ChatWindow /></StrictMode>);
+    const page = within(screen.getByRole("main"));
+    expect(page.getByText("The Major’s Desk")).toBeVisible();
+    expect(page.getByText("Messages")).toBeVisible();
+    expect(page.getByText("AT THE PUBLISHER’S DESK")).toBeVisible();
+    expect(page.getByRole("heading", { name: "Malcolm Wheeler-Nicholson" })).toBeVisible();
+    expect(await page.findByText(mockStart.node.text)).toBeVisible();
+    expect(startConversation).toHaveBeenCalledTimes(1);
+    expect(page.getByRole("log")).toHaveAttribute("aria-live", "polite");
+    expect(page.getByRole("textbox", { name: "Your question" })).toHaveAttribute("placeholder", "Ask a question…");
+  });
+
+  it.each(["preset", "typed"])("blocks both controls during a %s request and preserves the log", async (path) => {
+    const user = userEvent.setup();
+    let resolve!: (reply: DialogueResponse) => void;
+    const promise = new Promise<DialogueResponse>((done) => { resolve = done; });
+    vi.mocked(sendChoice).mockReturnValue(promise);
+    vi.mocked(sendQuestion).mockReturnValue(promise);
+    render(<ChatWindow />);
+    const choice = await screen.findByRole("button", { name: mockStart.choices[0].text });
+    const log = screen.getByRole("log");
+    const input = screen.getByRole("textbox");
+    const typed = "What was your childhood like?";
+    await user.type(input, typed);
+    const send = screen.getByRole("button", { name: "Send" });
+    if (path === "preset") await user.click(choice);
+    else await user.keyboard("{Enter}");
+
+    expect(screen.getByRole("status")).toHaveTextContent("The Major is typing…");
+    expect(screen.getByRole("img", { name: /thinking/ })).toBeInTheDocument();
+    expect(input).toBeDisabled();
+    expect(send).toBeDisabled();
+    expect(choice).toBeDisabled();
+    await user.click(choice);
+    await user.click(send);
+    await user.keyboard("{Enter}");
+    expect(sendChoice).toHaveBeenCalledTimes(path === "preset" ? 1 : 0);
+    expect(sendQuestion).toHaveBeenCalledTimes(path === "typed" ? 1 : 0);
+
+    await act(async () => resolve(mockReply));
+    expect(screen.queryByRole("status")).not.toBeInTheDocument();
+    expect(screen.getByRole("log")).toBe(log);
+    const items = within(log).getAllByRole("listitem");
+    expect(items).toHaveLength(3);
+    expect(items[0]).toHaveTextContent(mockStart.node.text);
+    expect(items[1]).toHaveTextContent(path === "typed" ? typed : mockStart.choices[0].text);
+    expect(items[2]).toHaveTextContent(mockReply.node.text);
+    expect(screen.getByRole("button", { name: mockReply.choices[0].text })).toHaveFocus();
+    const portrait = screen.getByRole("img", { name: /proud/ });
+    expect(portrait).toHaveAttribute("src", expect.stringContaining("excited-portrait.gif"));
+    expect(portrait.closest("picture")?.querySelector("source")).toHaveAttribute(
+      "media", "(prefers-reduced-motion: reduce)",
+    );
+  });
+
+  it("offers a retry when restarting fails and clears the old session", async () => {
+    const user = userEvent.setup();
+    vi.mocked(sendChoice).mockResolvedValue(mockEnding);
+    render(<ChatWindow />);
+    await user.click(await screen.findByRole("button", { name: mockStart.choices[0].text }));
+    expect(screen.getByRole("main")).toHaveTextContent(mockEnding.node.text);
+    vi.mocked(startConversation).mockRejectedValueOnce(new Error("Network down"));
+    await user.click(screen.getByRole("button", { name: "Start a new conversation" }));
+    expect(await screen.findByRole("alert")).toHaveTextContent(/could not reach the server/i);
+    await user.click(screen.getByRole("button", { name: "Try again" }));
+    expect(await screen.findByText(mockStart.node.text)).toBeVisible();
+    expect(screen.getAllByRole("listitem")).toHaveLength(1);
   });
 });
