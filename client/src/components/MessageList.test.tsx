@@ -1,5 +1,5 @@
 import { render, screen, within } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import type { ChatMessage } from "../types/dialogue";
 import { MessageList } from "./MessageList";
 
@@ -66,5 +66,37 @@ describe("MessageList", () => {
 
     // The log itself is still there, ready for the first message
     expect(screen.getByRole("log")).toBeInTheDocument();
+  });
+});
+describe("scrolling to the newest message (#63)", () => {
+  const messages = [
+    { id: "1", speaker: "mwn" as const, text: "Come in." },
+    { id: "2", speaker: "user" as const, text: "Hello, Major." },
+  ];
+
+  function mockMotion(reduce: boolean) {
+    vi.stubGlobal("matchMedia", (query: string) => ({ matches: reduce && query.includes("reduce") }));
+  }
+
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    vi.restoreAllMocks();
+  });
+
+  it("scrolls the newest message into view smoothly", () => {
+    mockMotion(false);
+    const scroll = vi.fn();
+    Element.prototype.scrollIntoView = scroll;
+    render(<MessageList messages={messages} />);
+    expect(scroll).toHaveBeenCalledWith({ behavior: "smooth", block: "start" });
+    expect(scroll.mock.contexts.at(-1)).toHaveTextContent("Hello, Major.");
+  });
+
+  it("jumps without animation when the user prefers reduced motion", () => {
+    mockMotion(true);
+    const scroll = vi.fn();
+    Element.prototype.scrollIntoView = scroll;
+    render(<MessageList messages={messages} />);
+    expect(scroll).toHaveBeenCalledWith({ behavior: "auto", block: "start" });
   });
 });
