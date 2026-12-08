@@ -42,7 +42,7 @@
     "mood": "amused",
     "choices": [
       { "id": "a", "text": "Did you do anything besides magazines?", "next": "pulps_syndicate" },
-      { "id": "b", "text": "Was it enough to keep a family?", "next": "pulps_09" }
+      { "id": "b", "text": "Was it enough to keep a family?", "next": "pulps_bills" }
     ]
   },
   {
@@ -53,7 +53,7 @@
     "mood": "proud",
     "choices": [
       { "id": "a", "text": "Is that how you got into comics?", "next": "founding_01" },
-      { "id": "b", "text": "Why pictures rather than words?", "next": "pulps_10" },
+      { "id": "b", "text": "Why pictures rather than words?", "next": "pulps_pictures" },
       { "id": "c", "text": "Why Treasure Island?", "next": "pulps_treasure_island" },
       { "id": "d", "text": "Let's talk about something else.", "next": "intro_hub" }
     ]
@@ -66,7 +66,7 @@
     "mood": "amused",
     "choices": [
       { "id": "a", "text": "Is that how you got into comics?", "next": "founding_01" },
-      { "id": "b", "text": "Why pictures rather than words?", "next": "pulps_10" }
+      { "id": "b", "text": "Why pictures rather than words?", "next": "pulps_pictures" }
     ]
   },
   {
@@ -89,7 +89,7 @@
     "mood": "amused",
     "choices": [
       { "id": "a", "text": "Did editors ever turn you down?", "next": "pulps_rejections" },
-      { "id": "b", "text": "Did the writing pay the bills?", "next": "pulps_09" },
+      { "id": "b", "text": "Did the writing pay the bills?", "next": "pulps_bills" },
       { "id": "c", "text": "What kind of stories did you write?", "next": "pulps_stories", "conditions": { "blockedByFlags": ["heardStories"] } }
     ]
   },
@@ -100,7 +100,7 @@
     "text": "More often than I care to count. A rejection slip is a small wound. You patch it up and write the next one.",
     "mood": "amused",
     "choices": [
-      { "id": "a", "text": "Did the writing pay the bills?", "next": "pulps_09" },
+      { "id": "a", "text": "Did the writing pay the bills?", "next": "pulps_bills" },
       { "id": "b", "text": "What kind of stories did you write?", "next": "pulps_stories", "conditions": { "blockedByFlags": ["heardStories"] } }
     ]
   },
@@ -139,8 +139,8 @@
     "text": "The critics sneered. My readers didn't. I'd take a boy's dime over a critic's praise any day of the week.",
     "mood": "proud",
     "choices": [
-      { "id": "a", "text": "Did the writing pay the bills?", "next": "pulps_09" },
-      { "id": "b", "text": "So why move from words to pictures?", "next": "pulps_10" }
+      { "id": "a", "text": "Did the writing pay the bills?", "next": "pulps_bills" },
+      { "id": "b", "text": "So why move from words to pictures?", "next": "pulps_pictures" }
     ]
   },
   {
@@ -166,18 +166,18 @@
     ]
   },
   {
-    "id": "pulps_09",
+    "id": "pulps_bills",
     "topic": "pulps",
     "type": "line",
     "text": "Some months. Five children eat a great deal, and a penny a word does not stretch far in a Depression. I was always looking for a bigger idea.",
     "mood": "guarded",
     "choices": [
-      { "id": "a", "text": "What was the bigger idea?", "next": "pulps_syndicate" },
+      { "id": "a", "text": "What was the bigger idea?", "next": "founding_01" },
       { "id": "b", "text": "Let's talk about something else.", "next": "intro_hub" }
     ]
   },
   {
-    "id": "pulps_10",
+    "id": "pulps_pictures",
     "topic": "pulps",
     "type": "line",
     "text": "A boy who reads the pulps will read pictures even faster. Draw a cavalry charge and you don't need a thousand words to describe the dust.",

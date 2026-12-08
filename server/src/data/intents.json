@@ -60,6 +60,7 @@
   { "intent": "ask_rejections", "keywords": ["rejected", "rejection", "rejection slip", "turned down", "editors"], "target": "pulps_rejections" },
   { "intent": "ask_own_adventures", "keywords": ["real life", "your own adventures", "based on", "true stories", "own experience"], "target": "pulps_own_adventures" },
   { "intent": "ask_reputation", "keywords": ["critics", "reputation", "what did people think", "respectable", "lowbrow"], "target": "pulps_reputation" },
+  { "intent": "ask_pictures", "keywords": ["pictures", "drawings", "illustrations", "why comics", "words to pictures"], "target": "pulps_pictures" },
 
   { "intent": "ask_siegel_shuster", "keywords": ["siegel", "shuster", "cleveland"], "target": "founding_05" },
   { "intent": "ask_pay_artists", "keywords": ["pay the artists", "paid the artists", "pay them", "paid late", "late payment"], "target": "founding_05b" },
