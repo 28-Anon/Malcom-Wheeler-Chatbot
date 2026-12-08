@@ -4,6 +4,7 @@ import { sendChoice, sendQuestion, startConversation } from "../api/client";
 import { ChoiceButtons } from "./ChoiceButtons";
 import { EndingScreen } from "./EndingScreen";
 import { MalcolmPortrait } from "./MalcolmPortrait";
+import { MessagesLayout } from "./MessagesLayout";
 import { QuestionInput } from "./QuestionInput";
 
 import flashbackArt from "../assets/publisher-flashback.jpg";
@@ -43,7 +44,7 @@ export function ChatWindow() {
     if (loading || !restoreFocus.current) return;
     restoreFocus.current = false;
     if (document.activeElement === document.body) {
-      main.current?.querySelector<HTMLElement>("button:enabled, input:enabled")?.focus();
+      (main.current?.querySelector<HTMLElement>("fieldset button:enabled") ?? main.current?.querySelector<HTMLElement>("button:enabled, input:enabled"))?.focus();
     }
   }, [loading]);
 
@@ -133,9 +134,15 @@ export function ChatWindow() {
   const question = <QuestionInput disabled={loading}
     onSubmit={(text) => void respond(text, () => sendQuestion(text))} />;
   const status = <>
-    {loading && <p role="status">Wheeler-Nicholson is thinking…</p>}
+    {loading && <p role="status">The Major is typing…</p>}
     {error && <div role="alert">{error} {!current && <button onClick={() => void begin()}>Try again</button>}</div>}
   </>;
+
+  if (mode === "Messages") {
+    return <MessagesLayout ref={main} messages={messages} portrait={portrait}
+      status={status} suggestedReplies={choices} questionInput={current && question}
+      onInterview={() => setMode("Interview")} />;
+  }
 
   return (
     <main ref={main} className="interview-shell" style={{ colorScheme: scheme, fontSize: `${fontSize}em` }}>
@@ -155,7 +162,7 @@ export function ChatWindow() {
             <button key={view} aria-pressed={mode === view} onClick={() => setMode(view)}>{view}</button>)}</nav>
         </div>
       </header>
-      {mode === "Interview" ? <section className="interview-grid">
+      <section className="interview-grid">
         <figure>{flashback ? <>
           <img src={flashbackArt} alt="Illustration of the publisher at his desk" />
           <figcaption>FLASHBACK　/　1935</figcaption>
@@ -172,22 +179,8 @@ export function ChatWindow() {
               onClick={() => void respond("End conversation", () => sendQuestion("goodbye"))}>End conversation</button>
           </>}
         </div>
-      </section> : <section>
-        <h1>Malcolm Wheeler-Nicholson</h1><p className="desk-mood">Mood · {moodLabel}</p>
-        {portrait}<MessageList messages={messages} />{status}{choices}{current && question}
-      </section>}
+      </section>
       <footer className="desk-footer">THE MAJOR’S DESK　/　{mode.toUpperCase()}</footer>
     </main>
-  );
-}
-
-function MessageList({ messages }: { messages: ChatMessage[] }) {
-  if (messages.length === 0) return null;
-  return (
-    <div aria-live="polite">
-      {messages.map((message) => (
-        <p key={message.id}><b>{message.speaker === "mwn" ? "Wheeler-Nicholson" : "You"}:</b> {message.text}</p>
-      ))}
-    </div>
   );
 }

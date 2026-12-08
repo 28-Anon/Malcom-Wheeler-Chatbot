@@ -6,6 +6,7 @@ import styles from "./Messages.module.css";
 interface MessagesLayoutProps {
   ref?: Ref<HTMLElement>;
   messages: ChatMessage[];
+  onInterview?: () => void;
   portrait?: ReactNode;
   status?: ReactNode;
   suggestedReplies?: ReactNode;
@@ -18,6 +19,7 @@ export function MessagesLayout({
   messages,
   portrait,
   status,
+  onInterview,
   suggestedReplies,
   questionInput,
 }: MessagesLayoutProps) {
@@ -31,7 +33,10 @@ export function MessagesLayout({
           <p className={styles.dateline}>NEW YORK &nbsp; / &nbsp; 1964</p>
           <p className={styles.headline}>AT THE PUBLISHER’S DESK</p>
         </div>
-        <span className={styles.mode}>Messages</span>
+        <nav aria-label="Conversation view">
+          {onInterview && <button type="button" onClick={onInterview}>Interview</button>}
+          <span className={styles.mode} aria-current="page">Messages</span>
+        </nav>
       </header>
 
       {portrait && <div className={styles.portrait}>{portrait}</div>}
