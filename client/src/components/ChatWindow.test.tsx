@@ -64,6 +64,7 @@ describe("ChatWindow", () => {
     expect(sendChoice).toHaveBeenCalledWith("a");
 
     // History now has three messages: the opening, the user's choice and the reply
+    await user.click(screen.getByRole("button", { name: "Messages" }));
     expect(screen.getAllByRole("listitem")).toHaveLength(3);
 
     // The old choices are replaced by the reply's choices
@@ -79,6 +80,7 @@ describe("ChatWindow", () => {
     render(<ChatWindow />);
     await screen.findByText(mockStart.node.text);
 
+    await user.click(screen.getByRole("button", { name: "Ask your own question" }));
     await user.type(screen.getByLabelText("Ask your own question"), "Tell me about the cavalry{Enter}");
 
     expect(sendQuestion).toHaveBeenCalledWith("Tell me about the cavalry");
