@@ -48,9 +48,13 @@
   { "intent": "ask_shooting_cold", "keywords": ["shot", "shooting", "bullet", "wounded"], "target": "military_shooting_deflect", "conditions": { "maxRapport": 59 } },
   { "intent": "ask_resign", "keywords": ["resign", "resigned", "left the army", "leave the army"], "target": "military_resigned" },
 
-  { "intent": "ask_pulps", "keywords": ["pulp", "pulps", "argosy", "adventure magazine", "writer", "writing"], "target": "pulps_01" },
+  { "intent": "ask_pulps", "keywords": ["pulp", "pulps", "writer", "writing"], "target": "pulps_start" },
 
-  { "intent": "ask_pulp_pay", "keywords": ["per word", "paid per word", "penny a word", "how much were you paid"], "target": "pulps_03" },
+  { "intent": "ask_magazines", "keywords": ["magazines", "magazine", "argosy", "adventure magazine", "which magazines"], "target": "pulps_magazines" },
+  { "intent": "ask_modern_cavalry", "keywords": ["modern cavalry", "macmillan", "your book", "wrote a book", "military theory"], "target": "pulps_modern_cavalry" },
+  { "intent": "ask_pulp_pay", "keywords": ["per word", "paid per word", "penny a word", "how much were you paid", "money", "pay", "paid", "earn", "income"], "target": "pulps_pay" },
+  { "intent": "ask_syndicate", "keywords": ["syndicate", "newspaper", "newspapers", "comic strip", "1925", "own company"], "target": "pulps_syndicate" },
+  { "intent": "ask_treasure_island", "keywords": ["treasure island", "stevenson", "long john silver"], "target": "pulps_treasure_island" },
   { "intent": "ask_pulp_stories", "keywords": ["stories", "yarns", "fiction"], "target": "pulps_05" },
   { "intent": "ask_deadlines", "keywords": ["deadline", "deadlines", "typewriter"], "target": "pulps_06" },
   { "intent": "ask_rejections", "keywords": ["rejected", "rejection", "turned down"], "target": "pulps_06b" },

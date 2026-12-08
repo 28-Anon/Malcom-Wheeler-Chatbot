@@ -1,64 +1,72 @@
 [
   {
-    "id": "pulps_01",
+    "id": "pulps_start",
     "topic": "pulps",
     "type": "line",
     "text": "The pulp editors wanted adventure, and I had lived some. Most fellows writing about cavalry charges had never sat on a horse.",
     "mood": "amused",
     "choices": [
-      { "id": "a", "text": "Which magazines did you write for?", "next": "pulps_02" },
-      { "id": "b", "text": "Did it pay well?", "next": "pulps_03" },
-      {
-        "id": "c",
-        "text": "Weren't the pulps just cheap trash?",
-        "next": "pulps_08b",
-        "effects": { "rapport": -10, "setFlags": ["challengedPulps"] }
-      }
+      { "id": "a", "text": "Which magazines did you write for?", "next": "pulps_magazines" },
+      { "id": "b", "text": "Did it pay well?", "next": "pulps_pay" },
+      { "id": "c", "text": "Weren't the pulps just cheap trash?", "next": "pulps_08b", "effects": { "rapport": -10 } }
     ]
   },
   {
-    "id": "pulps_02",
+    "id": "pulps_magazines",
     "topic": "pulps",
     "type": "line",
-    "text": "Adventure and Argosy, mostly. Soldiering yarns and history, the kind of thing a boy reads under the covers with a flashlight.",
+    "text": "Adventure and Argosy, mostly. The kind of thing a boy reads under the covers with a flashlight.",
     "mood": "warm",
     "choices": [
-      { "id": "a", "text": "Had you written anything before the pulps?", "next": "pulps_02b", "effects": { "rapport": 5 } },
-      { "id": "b", "text": "Did it pay well?", "next": "pulps_03" },
+      { "id": "a", "text": "Had you written anything before the pulps?", "next": "pulps_modern_cavalry", "effects": { "rapport": 5 } },
+      { "id": "b", "text": "Did it pay well?", "next": "pulps_pay" },
       { "id": "c", "text": "What kind of stories did you write?", "next": "pulps_05" }
     ]
   },
   {
-    "id": "pulps_02b",
+    "id": "pulps_modern_cavalry",
     "topic": "pulps",
     "type": "line",
     "text": "A book, Modern Cavalry, published by Macmillan in 1922. Serious stuff for serious officers. The pulps paid better than military theory, I'll say that.",
     "mood": "proud",
     "choices": [
-      { "id": "a", "text": "How much did the pulps pay?", "next": "pulps_03" }
+      { "id": "a", "text": "How much did the pulps pay?", "next": "pulps_pay" },
+      { "id": "b", "text": "How did you find the time to write so much?", "next": "pulps_06" }
     ]
   },
   {
-    "id": "pulps_03",
+    "id": "pulps_pay",
     "topic": "pulps",
     "type": "line",
     "text": "A penny or two a word. You learn to make every word earn its keep.",
     "mood": "amused",
     "choices": [
-      { "id": "a", "text": "Did you do anything besides magazines?", "next": "pulps_04" },
-      { "id": "b", "text": "How did you write so much?", "next": "pulps_06" }
+      { "id": "a", "text": "Did you do anything besides magazines?", "next": "pulps_syndicate" },
+      { "id": "b", "text": "Was it enough to keep a family?", "next": "pulps_09" }
     ]
   },
   {
-    "id": "pulps_04",
+    "id": "pulps_syndicate",
     "topic": "pulps",
     "type": "line",
-    "text": "In 1925 I started my own outfit to sell my work to the newspapers. We even ran Treasure Island as a comic strip.",
+    "text": "In 1925 I started my own outfit to sell my work to the newspapers. A penny a word only goes so far, and I fancied a little extra in my pocket. We even ran Treasure Island as a comic strip.",
     "mood": "proud",
     "choices": [
       { "id": "a", "text": "Is that how you got into comics?", "next": "founding_01" },
       { "id": "b", "text": "Why pictures rather than words?", "next": "pulps_10" },
-      { "id": "c", "text": "Let's talk about something else.", "next": "intro_hub" }
+      { "id": "c", "text": "Why Treasure Island?", "next": "pulps_treasure_island" },
+      { "id": "d", "text": "Let's talk about something else.", "next": "intro_hub" }
+    ]
+  },
+    {
+    "id": "pulps_treasure_island",
+    "topic": "pulps",
+    "type": "line",
+    "text": "Every boy in America knew the story, and Stevenson had been dead thirty years, so nobody could send me a bill. A good lesson, that. Original material or free material, nothing in between.",
+    "mood": "amused",
+    "choices": [
+      { "id": "a", "text": "Is that how you got into comics?", "next": "founding_01" },
+      { "id": "b", "text": "Why pictures rather than words?", "next": "pulps_10" }
     ]
   },
   {
@@ -76,7 +84,7 @@
     "id": "pulps_06",
     "topic": "pulps",
     "type": "line",
-    "text": "A typewriter, a pot of coffee and a deadline. Treat a deadline like an enemy patrol, friend. You don't argue with it. You beat it.",
+    "text": "A pot of coffee and a deadline. Treat a deadline like an enemy patrol, friend. You don't argue with it. You beat it.",
     "mood": "amused",
     "choices": [
       { "id": "a", "text": "Did editors ever turn you down?", "next": "pulps_06b" },
@@ -141,7 +149,7 @@
     "mood": "angry",
     "choices": [
       { "id": "a", "text": "I didn't mean to offend you.", "next": "pulps_05", "effects": { "rapport": 5 } },
-      { "id": "b", "text": "Which magazines did you write for?", "next": "pulps_02" }
+      { "id": "b", "text": "Which magazines did you write for?", "next": "pulps_magazines" }
     ]
   },
   {
@@ -151,7 +159,7 @@
     "text": "Some months. Five children eat a great deal, and a penny a word does not stretch far in a Depression. I was always looking for a bigger idea.",
     "mood": "guarded",
     "choices": [
-      { "id": "a", "text": "What was the bigger idea?", "next": "pulps_04" },
+      { "id": "a", "text": "What was the bigger idea?", "next": "pulps_syndicate" },
       { "id": "b", "text": "Let's talk about something else.", "next": "intro_hub" }
     ]
   },

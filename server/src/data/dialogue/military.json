@@ -221,7 +221,7 @@
     "text": "I resigned my commission in 1923. A man needs to eat, and I had a typewriter and a head full of stories.",
     "mood": "neutral",
     "choices": [
-      { "id": "a", "text": "So you turned to writing?", "next": "pulps_01" },
+      { "id": "a", "text": "So you turned to writing?", "next": "pulps_start" },
       { "id": "b", "text": "Let's talk about something else.", "next": "intro_hub" }
     ]
   }
