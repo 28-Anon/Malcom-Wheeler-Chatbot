@@ -65,6 +65,7 @@ describe("ChatWindow", () => {
     expect(sendChoice).toHaveBeenCalledExactlyOnceWith("a");
 
     // History now has three messages: the opening, the user's choice and the reply
+    await user.click(screen.getByRole("button", { name: "Messages" }));
     expect(screen.getAllByRole("listitem")).toHaveLength(3);
 
     // The old choices are replaced by the reply's choices
@@ -80,6 +81,7 @@ describe("ChatWindow", () => {
     render(<ChatWindow />);
     await screen.findByText(mockStart.node.text);
 
+    await user.click(screen.getByRole("button", { name: "Ask your own question" }));
     await user.type(screen.getByLabelText("Your question"), "Tell me about the cavalry{Enter}");
 
     expect(sendQuestion).toHaveBeenCalledExactlyOnceWith("Tell me about the cavalry");
@@ -128,6 +130,7 @@ describe("ChatWindow", () => {
 
   it("mounts one Messages page and opens only one session under StrictMode", async () => {
     render(<StrictMode><ChatWindow /></StrictMode>);
+    await userEvent.click(screen.getByRole("button", { name: "Messages" }));
     const page = within(screen.getByRole("main"));
     expect(page.getByText("The Major’s Desk")).toBeVisible();
     expect(page.getByText("Messages")).toBeVisible();
@@ -146,6 +149,7 @@ describe("ChatWindow", () => {
     vi.mocked(sendChoice).mockReturnValue(promise);
     vi.mocked(sendQuestion).mockReturnValue(promise);
     render(<ChatWindow />);
+    await user.click(screen.getByRole("button", { name: "Messages" }));
     const choice = await screen.findByRole("button", { name: mockStart.choices[0].text });
     const log = screen.getByRole("log");
     const input = screen.getByRole("textbox");
@@ -193,6 +197,7 @@ describe("ChatWindow", () => {
     expect(await screen.findByRole("alert")).toHaveTextContent(/could not reach the server/i);
     await user.click(screen.getByRole("button", { name: "Try again" }));
     expect(await screen.findByText(mockStart.node.text)).toBeVisible();
+    await user.click(screen.getByRole("button", { name: "Messages" }));
     expect(screen.getAllByRole("listitem")).toHaveLength(1);
   });
 });

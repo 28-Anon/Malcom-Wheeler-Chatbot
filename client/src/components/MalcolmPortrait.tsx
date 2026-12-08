@@ -27,7 +27,7 @@ interface PortraitProps {
 
 export function MalcolmPortrait({ mood, thinking = false, nodeId }: PortraitProps) {
   const scene = nodeId && !thinking ? scenes[nodeId] : undefined;
-  const expression = scene?.image ?? (thinking ? "expressive-pondering" : expressionByMood[mood]);
+  const expression = scene?.image ?? (thinking ? "expressive-pondering" : expressionByMood[mood] ?? expressionByMood.neutral);
   const still = new URL(`../../../docs/design/animations/${expression}.webp`, import.meta.url).href;
   const animation = new URL(`../../../docs/design/animations/${expression}.gif`, import.meta.url).href;
 
