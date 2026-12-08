@@ -4,8 +4,6 @@ import { sendChoice, sendQuestion, startConversation } from "../api/client";
 import { ChoiceButtons } from "./ChoiceButtons";
 import { EndingScreen } from "./EndingScreen";
 import { MalcolmPortrait } from "./MalcolmPortrait";
-import { MessagesLayout } from "./MessagesLayout";
-import styles from "./Messages.module.css";
 import { QuestionInput } from "./QuestionInput";
 
 import flashbackArt from "../assets/publisher-flashback.jpg";
@@ -114,7 +112,7 @@ export function ChatWindow() {
 
   if (current?.state.ended) {
     return (
-      <main className={styles.ending} ref={main}>
+      <main className="interview-shell" ref={main}>
         <EndingScreen ending={current.node} state={current.state} onRestart={() => void begin()} />
       </main>
     );
@@ -140,7 +138,7 @@ export function ChatWindow() {
   </>;
 
   return (
-    <main className="interview-shell" style={{colorScheme: scheme, fontSize: `${fontSize}em`}}>
+    <main ref={main} className="interview-shell" style={{ colorScheme: scheme, fontSize: `${fontSize}em` }}>
       <header>
         <div className="desk-bar">
           <span className="desk-brand"><b aria-hidden="true">W</b> The Major’s Desk</span>
@@ -180,49 +178,16 @@ export function ChatWindow() {
       </section>}
       <footer className="desk-footer">THE MAJOR’S DESK　/　{mode.toUpperCase()}</footer>
     </main>
+  );
+}
+
+function MessageList({ messages }: { messages: ChatMessage[] }) {
+  if (messages.length === 0) return null;
   return (
-    <MessagesLayout
-      ref={main}
-      messages={messages}
-      portrait={
-        <MalcolmPortrait
-          nodeId={current?.transientReply ? undefined : current?.node.id}
-          mood={current?.node.mood ?? "neutral"}
-          thinking={loading}
-        />
-      }
-      status={
-        loading ? (
-          <p role="status" className={styles.typing}>The Major is typing…</p>
-        ) : error && (
-          <div role="alert" className={styles.error}>
-            <p>{error}</p>
-            {!current && (
-              <button type="button" onClick={() => void begin()}>Try again</button>
-            )}
-          </div>
-        )
-      }
-      suggestedReplies={
-        current && (
-          <ChoiceButtons
-            choices={current.choices}
-            onChoose={(choiceId) => {
-              const choice = current.choices.find((option) => option.id === choiceId);
-              if (choice) void respond(choice.text, () => sendChoice(choiceId));
-            }}
-            disabled={loading}
-          />
-        )
-      }
-      questionInput={
-        current && (
-          <QuestionInput
-            onSubmit={(question) => void respond(question, () => sendQuestion(question))}
-            disabled={loading}
-          />
-        )
-      }
-    />
+    <div aria-live="polite">
+      {messages.map((message) => (
+        <p key={message.id}><b>{message.speaker === "mwn" ? "Wheeler-Nicholson" : "You"}:</b> {message.text}</p>
+      ))}
+    </div>
   );
 }
