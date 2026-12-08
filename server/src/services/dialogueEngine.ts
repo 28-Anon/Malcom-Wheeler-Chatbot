@@ -27,13 +27,15 @@ export interface SessionState {
   flags: string[];
   topicsUnlocked: TopicId[];
   topicsVisited: TopicId[];
+  /** Choices already picked, as "nodeId:choiceId", so each choice's rapport only counts once. */
+  choicesTaken: string[];
   ended: boolean;
 }
 
 /** What the frontend receives: the current line, the choices it may show, and safe parts of the state. */
 export interface ClientView {
   node: { id: string; text: string; mood: Mood; type: DialogueNode["type"] };
-  choices: { id: string; text: string }[];
+  choices: { id: string; text: string, asked: boolean}[];
   state: { rapport: number; topicsVisited: TopicId[]; topicsUnlocked: TopicId[]; ended: boolean };
 }
 
@@ -63,6 +65,11 @@ function getNode(graph: DialogueGraph, nodeId: string): DialogueNode {
     throw new DialogueError("UNKNOWN_NODE", `No dialogue node with id "${nodeId}".`);
   }
   return node;
+}
+
+/** The key used to remember a choice, e.g. "military_letter:a". */
+function choiceKey(nodeId: string, choiceId: string): string {
+  return `${nodeId}:${choiceId}`;
 }
 
 /**
@@ -143,6 +150,7 @@ export function startSession(graph: DialogueGraph, sessionId: string): SessionSt
     flags: [],
     topicsUnlocked: [...STARTING_TOPICS],
     topicsVisited: [],
+    choicesTaken: [],
     ended: false,
   };
   return enterNode(graph, initial, START_NODE_ID);
@@ -178,7 +186,11 @@ export function chooseOption(graph: DialogueGraph, state: SessionState, choiceId
     throw new DialogueError("INVALID_CHOICE", `Choice "${choiceId}" is not available here.`);
   }
 
-  const afterChoice = applyEffects(state, choice.effects);
+  const key = choiceKey(state.currentNodeId, choice.id);
+  // Rapport only counts the first time a choice is picked, so repeating a choice can't farm rapport.
+  // Flags and topics still apply every time.
+  const effects = state.choicesTaken.includes(key) ? { ...choice.effects, rapport: 0 } : choice.effects;
+  const afterChoice = applyEffects({ ...state, choicesTaken: addUnique(state.choicesTaken, [key]) }, effects);
 
   if (afterChoice.rapport < DOOR_CLOSED_BELOW) {
     return enterNode(graph, afterChoice, DOOR_CLOSED_NODE_ID);
@@ -199,7 +211,11 @@ export function toClientView(graph: DialogueGraph, state: SessionState): ClientV
 
   return {
     node: { id: node.id, text: node.text, mood: node.mood, type: node.type },
-    choices: visibleChoices(graph, state).map(({ id, text }) => ({ id, text })),
+      choices: visibleChoices(graph, state).map(({ id, text }) => ({
+      id,
+      text,
+      asked: state.choicesTaken.includes(choiceKey(node.id, id)),
+    })),
     state: {
       rapport: state.rapport,
       topicsVisited: state.topicsVisited,

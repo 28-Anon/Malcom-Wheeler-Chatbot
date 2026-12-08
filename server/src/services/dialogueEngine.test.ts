@@ -254,9 +254,9 @@ describe("toClientView", () => {
   it("never sends next links, effects or conditions to the frontend", () => {
     const view = toClientView(graph, newSession());
 
-    // Each choice has only its id and text
+    // Each choice has only its id, text and whether this user has already picked it
     for (const choice of view.choices) {
-      expect(Object.keys(choice).sort()).toEqual(["id", "text"]);
+      expect(Object.keys(choice).sort()).toEqual(["asked", "id", "text"]);
     }
     expect(Object.keys(view.node).sort()).toEqual(["id", "mood", "text", "type"]);
   });
