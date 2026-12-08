@@ -35,7 +35,7 @@ export function QuestionInput({ onSubmit, disabled = false }: QuestionInputProps
   return (
     <form className={styles.form} onSubmit={handleSubmit}>
       <div className={styles.heading}>
-        <label htmlFor={inputId}>Ask your own question</label>
+        <label htmlFor={inputId}>Your question</label>
         <span id={`${inputId}-count`}>{trimmed.length}/{MAX_QUESTION_LENGTH}</span>
       </div>
       <div className={styles.controls}>

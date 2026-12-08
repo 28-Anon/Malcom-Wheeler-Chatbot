@@ -1,10 +1,11 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { ChatMessage, DialogueResponse } from "../types/dialogue";
 import { sendChoice, sendQuestion, startConversation } from "../api/client";
 import { ChoiceButtons } from "./ChoiceButtons";
 import { EndingScreen } from "./EndingScreen";
 import { MalcolmPortrait } from "./MalcolmPortrait";
-import { MessageList } from "./MessageList";
+import { MessagesLayout } from "./MessagesLayout";
+import styles from "./Messages.module.css";
 import { QuestionInput } from "./QuestionInput";
 
 /** Creates a chat message with a unique id. */
@@ -22,8 +23,24 @@ export function ChatWindow() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
+  const main = useRef<HTMLElement>(null);
+  const opening = useRef<Promise<DialogueResponse> | null>(null);
+  const restoreFocus = useRef(false);
+
+  // Disabling the controls during a request leaves keyboard focus on the body.
+  useEffect(() => {
+    if (loading || !restoreFocus.current) return;
+    restoreFocus.current = false;
+    if (document.activeElement === document.body) {
+      main.current?.querySelector<HTMLElement>("button:enabled, input:enabled")?.focus();
+    }
+  }, [loading]);
+
   /** Starts a fresh conversation and shows the opening line. */
   async function begin() {
+    restoreFocus.current = true;
+    setCurrent(null);
+    setMessages([]);
     setLoading(true);
     setError(null);
     try {
@@ -45,6 +62,7 @@ export function ChatWindow() {
   async function respond(userText: string, request: () => Promise<DialogueResponse>) {
     setLoading(true);
     setError(null);
+    restoreFocus.current = true;
     setMessages((previous) => [...previous, createMessage("user", userText)]);
     try {
       const response = await request();
@@ -57,10 +75,12 @@ export function ChatWindow() {
     }
   }
 
-    useEffect(() => {
+  useEffect(() => {
     let cancelled = false;
 
-    startConversation()
+    // React StrictMode replays the effect. Both subscriptions must use one session.
+    opening.current ??= startConversation();
+    opening.current
       .then((response) => {
         if (cancelled) return;
         setCurrent(response);
@@ -79,31 +99,38 @@ export function ChatWindow() {
   }, []);
 
   if (current?.state.ended) {
-    return <EndingScreen ending={current.node} state={current.state} onRestart={() => void begin()} />;
+    return (
+      <main className={styles.ending} ref={main}>
+        <EndingScreen ending={current.node} state={current.state} onRestart={() => void begin()} />
+      </main>
+    );
   }
 
   return (
-    <main className="chat-window">
-      <h1>Major Malcolm Wheeler-Nicholson</h1>
-
-      <MalcolmPortrait nodeId={current?.transientReply ? undefined : current?.node.id} mood={current?.node.mood ?? "neutral"} thinking={loading} />
-      <MessageList messages={messages} />
-
-      {loading && <p className="chat-window__loading">Wheeler-Nicholson is thinking…</p>}
-
-      {error && (
-        <div role="alert" className="chat-window__error">
-          <p>{error}</p>
-          {!current && (
-            <button type="button" onClick={() => void begin()}>
-              Try again
-            </button>
-          )}
-        </div>
-      )}
-
-      {current && (
-        <>
+    <MessagesLayout
+      ref={main}
+      messages={messages}
+      portrait={
+        <MalcolmPortrait
+          nodeId={current?.transientReply ? undefined : current?.node.id}
+          mood={current?.node.mood ?? "neutral"}
+          thinking={loading}
+        />
+      }
+      status={
+        loading ? (
+          <p role="status" className={styles.typing}>The Major is typing…</p>
+        ) : error && (
+          <div role="alert" className={styles.error}>
+            <p>{error}</p>
+            {!current && (
+              <button type="button" onClick={() => void begin()}>Try again</button>
+            )}
+          </div>
+        )
+      }
+      suggestedReplies={
+        current && (
           <ChoiceButtons
             choices={current.choices}
             onChoose={(choiceId) => {
@@ -112,12 +139,16 @@ export function ChatWindow() {
             }}
             disabled={loading}
           />
+        )
+      }
+      questionInput={
+        current && (
           <QuestionInput
             onSubmit={(question) => void respond(question, () => sendQuestion(question))}
             disabled={loading}
           />
-        </>
-      )}
-    </main>
+        )
+      }
+    />
   );
 }
