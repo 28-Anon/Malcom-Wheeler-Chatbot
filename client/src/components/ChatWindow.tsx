@@ -57,7 +57,7 @@ export function ChatWindow() {
     }
   }
 
-    useEffect(() => {
+  useEffect(() => {
     let cancelled = false;
 
     startConversation()
@@ -86,38 +86,48 @@ export function ChatWindow() {
     <main className="chat-window">
       <h1>Major Malcolm Wheeler-Nicholson</h1>
 
-      <MalcolmPortrait nodeId={current?.transientReply ? undefined : current?.node.id} mood={current?.node.mood ?? "neutral"} thinking={loading} />
-      <MessageList messages={messages} />
+      <div className="chat-window__layout">
+        <div className="chat-window__portrait">
+          <MalcolmPortrait
+            nodeId={current?.transientReply ? undefined : current?.node.id}
+            mood={current?.node.mood ?? "neutral"}
+            thinking={loading}
+          />
+        </div>
+        <div className="chat-window__conversation">
+          <MessageList messages={messages} />
 
-      {loading && <p className="chat-window__loading">Wheeler-Nicholson is thinking…</p>}
+          {loading && <p className="chat-window__loading">Wheeler-Nicholson is thinking…</p>}
 
-      {error && (
-        <div role="alert" className="chat-window__error">
-          <p>{error}</p>
-          {!current && (
-            <button type="button" onClick={() => void begin()}>
-              Try again
-            </button>
+          {error && (
+            <div role="alert" className="chat-window__error">
+              <p>{error}</p>
+              {!current && (
+                <button type="button" onClick={() => void begin()}>
+                  Try again
+                </button>
+              )}
+            </div>
+          )}
+
+          {current && (
+            <>
+              <ChoiceButtons
+                choices={current.choices}
+                onChoose={(choiceId) => {
+                  const choice = current.choices.find((option) => option.id === choiceId);
+                  if (choice) void respond(choice.text, () => sendChoice(choiceId));
+                }}
+                disabled={loading}
+              />
+              <QuestionInput
+                onSubmit={(question) => void respond(question, () => sendQuestion(question))}
+                disabled={loading}
+              />
+            </>
           )}
         </div>
-      )}
-
-      {current && (
-        <>
-          <ChoiceButtons
-            choices={current.choices}
-            onChoose={(choiceId) => {
-              const choice = current.choices.find((option) => option.id === choiceId);
-              if (choice) void respond(choice.text, () => sendChoice(choiceId));
-            }}
-            disabled={loading}
-          />
-          <QuestionInput
-            onSubmit={(question) => void respond(question, () => sendQuestion(question))}
-            disabled={loading}
-          />
-        </>
-      )}
+      </div>
     </main>
   );
 }

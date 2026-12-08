@@ -146,3 +146,38 @@ code {
   max-width: 100%;
   height: auto;
 }
+
+/* Keep the portrait beside the whole conversation, without overlaying the chat. */
+.chat-window__layout {
+  display: grid;
+  gap: 1.5rem;
+  padding-inline: clamp(0.75rem, 3vw, 2rem);
+}
+
+.chat-window__conversation {
+  min-width: 0;
+}
+
+.chat-window__portrait .malcolm-portrait {
+  display: block;
+  width: min(100%, 220px);
+  margin-inline: auto;
+}
+
+@media (min-width: 48rem) {
+  .chat-window__layout {
+    grid-template-columns: clamp(240px, 30vw, 320px) minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .chat-window__portrait .malcolm-portrait {
+    width: 100%;
+  }
+}
+
+@media (min-width: 48rem) and (min-height: 25rem) {
+  .chat-window__portrait {
+    position: sticky;
+    top: 1rem;
+  }
+}
