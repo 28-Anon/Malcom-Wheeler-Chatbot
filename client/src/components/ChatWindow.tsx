@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from "react";
 import type { ChatMessage, DialogueResponse } from "../types/dialogue";
 import { sendChoice, sendQuestion, startConversation } from "../api/client";
 import { thinkingTime, waitToThink } from "../thinking";
+import { describeError, type ErrorNotice } from "../api/errors";
+import messagesStyles from "./Messages.module.css";
 import { ChoiceButtons } from "./ChoiceButtons";
 import { EndingScreen } from "./EndingScreen";
 import { MalcolmPortrait } from "./MalcolmPortrait";
@@ -35,7 +37,7 @@ export function ChatWindow() {
   const [current, setCurrent] = useState<DialogueResponse | null>(null);
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<ErrorNotice | null>(null);
 
   const main = useRef<HTMLElement>(null);
   const opening = useRef<Promise<DialogueResponse> | null>(null);
@@ -62,8 +64,8 @@ export function ChatWindow() {
       const response = await startConversation();
       setCurrent(response);
       setMessages([createMessage("mwn", response.node.text)]);
-    } catch {
-      setError("Could not reach the server. Please try again.");
+    } catch (failure) {
+      setError(describeError(failure, false));
     } finally {
       setLoading(false);
     }
@@ -78,7 +80,8 @@ export function ChatWindow() {
     setLoading(true);
     setError(null);
     restoreFocus.current = true;
-    setMessages((previous) => [...previous, createMessage("user", userText)]);
+    const sent = createMessage("user", userText);
+    setMessages((previous) => [...previous, sent]);
     const started = Date.now();
     try {
       const response = await request();
@@ -86,8 +89,10 @@ export function ChatWindow() {
       await waitToThink(thinkingTime(response.node.text), Date.now() - started);
       setCurrent(response);
       setMessages((previous) => [...previous, createMessage("mwn", response.node.text)]);
-    } catch {
-      setError("Could not reach the server. Please try again.");
+    } catch (failure) {
+      // Take the unsent message back out, so sending it again doesn't show it twice
+      setMessages((previous) => previous.filter((message) => message.id !== sent.id));
+      setError(describeError(failure, true));
     } finally {
       setLoading(false);
     }
@@ -104,8 +109,8 @@ export function ChatWindow() {
         setCurrent(response);
         setMessages([createMessage("mwn", response.node.text)]);
       })
-      .catch(() => {
-        if (!cancelled) setError("Could not reach the server. Please try again.");
+      .catch((failure: unknown) => {
+        if (!cancelled) setError(describeError(failure, false));
       })
       .finally(() => {
         if (!cancelled) setLoading(false);
@@ -145,7 +150,16 @@ export function ChatWindow() {
   const tracker = <TopicsTracker visited={current?.state.topicsVisited ?? []} />;
   const status = <>
     {loading && <p role="status">The Major is typing…</p>}
-    {error && <div role="alert">{error} {!current && <button onClick={() => void begin()}>Try again</button>}</div>}
+    {error && <div role="alert" className={mode === "Messages" ? messagesStyles.error : undefined}>
+      <p>{error.message}</p>
+      {error.action === "retry" && <button type="button" onClick={() => void begin()}>Try again</button>}
+      {error.action === "restart" && <button type="button" onClick={() => void begin()}>Start a new conversation</button>}
+    </div>}
+    {/* Short instruction before the first reply (#97) */}
+    {!error && !loading && messages.length === 1 && <p className="start-hint">
+      {mode === "Interview" ? "Choose a question below, or press “Ask your own question” to type one."
+        : "Choose a reply below, or type your own question in the box."}
+    </p>}
   </>;
 
   if (mode === "Messages") {

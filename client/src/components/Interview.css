@@ -52,3 +52,9 @@
 .interview-grid figcaption { position:absolute; bottom:.65rem; left:.65rem; background:#19263a; color:#fffcf5; padding:.4rem .7rem; font-weight:700; font-size:1rem; }
 .interview-copy h1 { margin:.6rem 0; }
 @media(max-width:720px) { .interview-grid figure { position:relative; top:0; } }
+
+/* Error notice and start instruction (#67, #97) */
+.interview-shell [role="alert"] { margin-block:.75rem; padding:.75rem 1rem; border:2px solid var(--accent); background:var(--incoming); }
+.interview-shell [role="alert"] p { margin:0 0 .5rem; }
+.interview-shell [role="alert"] button { background:var(--ink); color:var(--incoming); border:1px solid var(--ink); padding:.65rem 1rem; font:700 1rem/1.5 "Desk Sans",sans-serif; cursor:pointer; }
+.interview-shell .start-hint { margin:.5rem 0 0; color:var(--muted, inherit); }

@@ -83,4 +83,9 @@ describe("API client", () => {
     await expect(api.sendChoice("a")).rejects.toThrow("No conversation has been started.");
     expect(fetchMock).not.toHaveBeenCalled();
   });
+
+  it("marks an error without our server's JSON body as not having reached the server (#67)", async () => {
+    fetchMock.mockResolvedValueOnce({ ok: false, status: 502, json: async () => { throw new SyntaxError("not JSON"); } } as unknown as Response);
+    await expect(api.startConversation()).rejects.toMatchObject({ name: "ApiError", status: 502, reachedServer: false });
+  });
 });
