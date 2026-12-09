@@ -9,7 +9,7 @@
 }
 
 .about details {
-  max-inline-size: 70ch;
+  max-inline-size: 60ch;
   margin-inline: auto;
   padding: 1rem 1.25rem;
   border: 1px solid currentColor;

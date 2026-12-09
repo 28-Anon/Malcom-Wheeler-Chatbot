@@ -182,7 +182,7 @@ describe("ChatWindow", () => {
     const page = within(screen.getByRole("main"));
     expect(page.getByText("The Major’s Desk")).toBeVisible();
     expect(page.getByText("Messages")).toBeVisible();
-    expect(page.getByText("AT THE PUBLISHER’S DESK")).toBeVisible();
+    expect(page.getByText("At the Publisher’s Desk")).toBeVisible();
     expect(page.getByRole("heading", { name: "Malcolm Wheeler-Nicholson" })).toBeVisible();
     expect(await page.findByText(mockStart.node.text)).toBeVisible();
     expect(startConversation).toHaveBeenCalledTimes(1);

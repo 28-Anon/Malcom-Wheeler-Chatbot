@@ -24,8 +24,8 @@ export function IllustratedCover({ ref, onStart }: IllustratedCoverProps) {
           alt="Illustrated newsstand scene with a newsboy holding up a comic"
         />
         <div className={styles.copy}>
-          <p className={styles.kicker}>AN INTERACTIVE COMICS HISTORY</p>
-          <h1 id="cover-title">DC BEFORE<br /> THE CAPES.</h1>
+          <p className={styles.kicker}>An interactive comics history</p>
+          <h1 id="cover-title">DC before<br /> the capes.</h1>
           <p className={styles.intro}>
             Interview Malcolm Wheeler-Nicholson, the publisher who helped build the company that became DC Comics.
           </p>
@@ -36,7 +36,7 @@ export function IllustratedCover({ ref, onStart }: IllustratedCoverProps) {
       </div>
 
       <footer className={styles.colophon}>
-        THE MAJOR’S DESK<span> / HISTORICAL DRAMATISATION</span>
+        The Major’s Desk<span> / Historical dramatisation</span>
       </footer>
     </main>
   );

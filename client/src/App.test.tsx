@@ -20,7 +20,7 @@ it("opens Interview with Enter, and does not start another session after going B
   const user = userEvent.setup();
   render(<App />);
   const start = screen.getByRole("button", { name: "Begin the interview" });
-  expect(screen.getByRole("heading", { name: "DC BEFORE THE CAPES." })).toBeVisible();
+  expect(screen.getByRole("heading", { name: "DC before the capes." })).toBeVisible();
   expect(startConversation).not.toHaveBeenCalled();
 
   await user.tab();
