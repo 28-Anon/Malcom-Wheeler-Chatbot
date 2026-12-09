@@ -66,7 +66,7 @@ describe("ChatWindow", () => {
 
     // History now has three messages: the opening, the user's choice and the reply
     await user.click(screen.getByRole("button", { name: "Messages" }));
-    expect(screen.getAllByRole("listitem")).toHaveLength(3);
+    expect(within(screen.getByRole("log", { name: "Conversation" })).getAllByRole("listitem")).toHaveLength(3);
 
     // The old choices are replaced by the reply's choices
     expect(screen.getByRole("button", { name: "What happened next?" })).toBeInTheDocument();
@@ -135,6 +135,21 @@ describe("ChatWindow", () => {
 
     await user.click(await screen.findByRole("button", { name: "Thank you for your time, Major." }));
     expect(await screen.findByRole("heading", { name: "The interview is over" })).toBeInTheDocument();
+  });
+
+  // ---------------------------------------------------------------
+  // Topics tracker updates as topics are visited (3.2, issue #66)
+  // ---------------------------------------------------------------
+  it("3.2: the topics tracker updates when a new topic is reached", async () => {
+    const user = userEvent.setup();
+    vi.mocked(sendChoice).mockResolvedValue(mockReply);
+    render(<ChatWindow />);
+    expect(await screen.findByRole("heading", { name: /Topics discovered\s*0 of 5/ })).toBeInTheDocument();
+
+    await user.click(screen.getByRole("button", { name: mockStart.choices[0].text }));
+
+    expect(await screen.findByRole("heading", { name: /1 of 5/ })).toBeInTheDocument();
+    expect(screen.getByText("Army career")).toBeInTheDocument();
   });
 
   it("shows an error when the server cannot be reached, and can try again", async () => {
@@ -224,6 +239,6 @@ describe("ChatWindow", () => {
     await user.click(screen.getByRole("button", { name: "Try again" }));
     expect(await screen.findByText(mockStart.node.text)).toBeVisible();
     await user.click(screen.getByRole("button", { name: "Messages" }));
-    expect(screen.getAllByRole("listitem")).toHaveLength(1);
+    expect(within(screen.getByRole("log", { name: "Conversation" })).getAllByRole("listitem")).toHaveLength(1);
   });
 });

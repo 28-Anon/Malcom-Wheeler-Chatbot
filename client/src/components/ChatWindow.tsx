@@ -6,6 +6,7 @@ import { EndingScreen } from "./EndingScreen";
 import { MalcolmPortrait } from "./MalcolmPortrait";
 import { MessagesLayout } from "./MessagesLayout";
 import { QuestionInput } from "./QuestionInput";
+import { TopicsTracker } from "./TopicsTracker";
 
 import flashbackArt from "../assets/publisher-flashback.jpg";
 import titleArt from "../assets/publishers-desk.webp";
@@ -136,13 +137,15 @@ export function ChatWindow() {
   // End button (FR 3.1 / issue #41). Saying goodbye reaches the goodbye ending from any point.
   const endButton = current && <button type="button" className="end-interview" disabled={loading}
     onClick={() => void respond("End conversation", () => sendQuestion("goodbye"))}>End conversation</button>;
+  // Topics discovered so far (req 3.2, issue #66)
+  const tracker = <TopicsTracker visited={current?.state.topicsVisited ?? []} />;
   const status = <>
     {loading && <p role="status">The Major is typing…</p>}
     {error && <div role="alert">{error} {!current && <button onClick={() => void begin()}>Try again</button>}</div>}
   </>;
 
   if (mode === "Messages") {
-    return <MessagesLayout ref={main} messages={messages} portrait={portrait}
+    return <MessagesLayout ref={main} messages={messages} portrait={<>{tracker}{portrait}</>}
       status={status} suggestedReplies={choices} questionInput={current && <>{question}{endButton}</>}
       onInterview={() => setMode("Interview")} />;
   }
@@ -173,6 +176,7 @@ export function ChatWindow() {
         <div className="interview-copy">
           <h1>Malcolm Wheeler-Nicholson</h1>
           <p className="desk-mood">☺ Mood · {moodLabel}</p>
+          {tracker}
           <div aria-live="polite">{current && <blockquote>{current.node.text}</blockquote>}</div>
           {status}{choices}
           {current && <>
