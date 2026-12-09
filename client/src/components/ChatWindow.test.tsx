@@ -111,6 +111,32 @@ describe("ChatWindow", () => {
   // ---------------------------------------------------------------
   // Test 5: Server unreachable, then retrying
   // ---------------------------------------------------------------
+  // ---------------------------------------------------------------
+  // End button (3.1, issue #41): Malcolm asks to confirm, then the ending is shown
+  // ---------------------------------------------------------------
+  it.each(["Interview", "Messages"])("3.1: the End button in the %s view ends the conversation", async (view) => {
+    const user = userEvent.setup();
+    const goodbye: DialogueResponse = {
+      node: { id: "ending_goodbye", text: "Is that everything, then?", mood: "neutral", type: "line" },
+      choices: [
+        { id: "a", text: "Thank you for your time, Major." },
+        { id: "d", text: "Actually, I have more questions." },
+      ],
+      state: mockStart.state,
+    };
+    vi.mocked(sendQuestion).mockResolvedValue(goodbye);
+    vi.mocked(sendChoice).mockResolvedValue(mockEnding);
+    render(<ChatWindow />);
+    await screen.findByRole("button", { name: "End conversation" });
+    if (view === "Messages") await user.click(screen.getByRole("button", { name: "Messages" }));
+
+    await user.click(screen.getByRole("button", { name: "End conversation" }));
+    expect(sendQuestion).toHaveBeenCalledWith("goodbye");
+
+    await user.click(await screen.findByRole("button", { name: "Thank you for your time, Major." }));
+    expect(await screen.findByRole("heading", { name: "The interview is over" })).toBeInTheDocument();
+  });
+
   it("shows an error when the server cannot be reached, and can try again", async () => {
     // The first call fails as if the network were down. Later calls use the default from beforeEach.
     vi.mocked(startConversation).mockRejectedValueOnce(new Error("Network down"));

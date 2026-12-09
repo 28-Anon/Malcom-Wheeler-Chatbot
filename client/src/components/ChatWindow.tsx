@@ -133,6 +133,9 @@ export function ChatWindow() {
     }} />;
   const question = <QuestionInput disabled={loading}
     onSubmit={(text) => void respond(text, () => sendQuestion(text))} />;
+  // End button (FR 3.1 / issue #41). Saying goodbye reaches the goodbye ending from any point.
+  const endButton = current && <button type="button" className="end-interview" disabled={loading}
+    onClick={() => void respond("End conversation", () => sendQuestion("goodbye"))}>End conversation</button>;
   const status = <>
     {loading && <p role="status">The Major is typing…</p>}
     {error && <div role="alert">{error} {!current && <button onClick={() => void begin()}>Try again</button>}</div>}
@@ -140,7 +143,7 @@ export function ChatWindow() {
 
   if (mode === "Messages") {
     return <MessagesLayout ref={main} messages={messages} portrait={portrait}
-      status={status} suggestedReplies={choices} questionInput={current && question}
+      status={status} suggestedReplies={choices} questionInput={current && <>{question}{endButton}</>}
       onInterview={() => setMode("Interview")} />;
   }
 
@@ -175,8 +178,7 @@ export function ChatWindow() {
           {current && <>
             <button className="ask-own" aria-expanded={ask} onClick={() => setAsk(!ask)}>Ask your own question</button>
             {ask && <div ref={editor}>{question}</div>}
-            <button className="end-interview" disabled={loading}
-              onClick={() => void respond("End conversation", () => sendQuestion("goodbye"))}>End conversation</button>
+            {endButton}
           </>}
         </div>
       </section>
