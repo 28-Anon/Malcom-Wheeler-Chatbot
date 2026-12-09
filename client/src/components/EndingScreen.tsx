@@ -1,16 +1,7 @@
 import { MalcolmPortrait } from "./MalcolmPortrait";
-import type { ClientState, NodeView, TopicId } from "../types/dialogue";
+import type { ClientState, NodeView } from "../types/dialogue";
+import { TOPIC_NAMES } from "../topics";
 
-/** Readable names for each topic, shown in the ending summary. */
-const TOPIC_NAMES: Record<TopicId, string> = {
-  intro: "Introduction",
-  military: "Army career",
-  pulps: "Pulp writing",
-  founding: "Founding National Allied",
-  downfall: "Losing the company",
-  legacy: "Legacy",
-  ending: "Ending",
-};
 
 interface EndingScreenProps {
   ending: NodeView;
