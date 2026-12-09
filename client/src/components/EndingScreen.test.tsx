@@ -58,4 +58,30 @@ describe("EndingScreen", () => {
     // Clicking once calls onRestart exactly once
     expect(onRestart).toHaveBeenCalledTimes(1);
   });
+
+  // ---------------------------------------------------------------
+  // Keeping the conversation visible above the summary (issue #64)
+  // ---------------------------------------------------------------
+  it("keeps the conversation visible above the summary, without repeating the closing line", () => {
+    const messages = [
+      { id: "1", speaker: "mwn" as const, text: "Come in, come in." },
+      { id: "2", speaker: "user" as const, text: "Goodbye, Major." },
+      { id: "3", speaker: "mwn" as const, text: mockEnding.node.text },
+    ];
+    render(<EndingScreen ending={mockEnding.node} state={mockEnding.state} messages={messages} onRestart={() => {}} />);
+
+    const history = screen.getByRole("log", { name: "Conversation" });
+    expect(history).toHaveTextContent("Come in, come in.");
+    expect(history).toHaveTextContent("Goodbye, Major.");
+    expect(history).not.toHaveTextContent(mockEnding.node.text);
+
+    // History comes before the summary heading in the page
+    const summary = screen.getByRole("heading", { name: "The interview is over" });
+    expect(history.compareDocumentPosition(summary) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+
+  it("shows no history section when there are no messages", () => {
+    render(<EndingScreen ending={mockEnding.node} state={mockEnding.state} onRestart={() => {}} />);
+    expect(screen.queryByRole("heading", { name: "Your conversation" })).not.toBeInTheDocument();
+  });
 });
