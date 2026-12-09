@@ -167,7 +167,7 @@ export function ChatWindow() {
           </div>
         </div>
         <div className="desk-edition">
-          <div className="desk-title"><p>NEW YORK　/　1964</p><img src={titleArt} alt="At the Publisher’s Desk" /></div>
+          <div className="desk-title"><p>New York　/　1964</p><img src={titleArt} alt="At the Publisher’s Desk" /></div>
           <nav aria-label="Conversation view">{(["Interview", "Messages"] as const).map(view =>
             <button key={view} aria-pressed={mode === view} onClick={() => setMode(view)}>{view}</button>)}</nav>
         </div>
@@ -175,7 +175,7 @@ export function ChatWindow() {
       <section className="interview-grid">
         <figure>{flashback ? <>
           <img src={flashbackArt} alt="Illustration of the publisher at his desk" />
-          <figcaption>FLASHBACK　/　1935</figcaption>
+          <figcaption>Flashback　/　1935</figcaption>
         </> : portrait}</figure>
         <div className="interview-copy">
           <h1>Malcolm Wheeler-Nicholson</h1>
@@ -190,7 +190,7 @@ export function ChatWindow() {
           </>}
         </div>
       </section>
-      <footer className="desk-footer">THE MAJOR’S DESK　/　{mode.toUpperCase()}</footer>
+      <footer className="desk-footer">The Major’s Desk　/　{mode}</footer>
     </main>
   );
 }

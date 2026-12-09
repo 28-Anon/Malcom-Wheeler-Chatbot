@@ -42,7 +42,7 @@
   --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
   --mono: ui-monospace, Consolas, monospace;
 
-  font: 18px/145% var(--sans);
+  font: 18px/1.5 var(--sans);
   letter-spacing: 0.18px;
   color-scheme: light dark;
   color: var(--text);
@@ -51,10 +51,6 @@
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-
-  @media (max-width: 1024px) {
-    font-size: 16px;
-  }
 }
 
 @media (prefers-color-scheme: dark) {
@@ -81,7 +77,7 @@
   width: 1126px;
   max-width: 100%;
   margin: 0 auto;
-  text-align: center;
+  text-align: start;
   border-inline: 1px solid var(--border);
   min-height: 100svh;
   display: flex;
@@ -145,4 +141,24 @@ code {
   box-shadow: 3px 3px 0 #765741;
   max-width: 100%;
   height: auto;
+}
+
+/* Readable text defaults (#89): form controls use the page font and size, not the browser's smaller default */
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+/* Reduced motion (#95): turn off animations, transitions and smooth scrolling when the user asks for less motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

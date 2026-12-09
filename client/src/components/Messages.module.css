@@ -103,7 +103,7 @@
 
 .dateline {
   color: var(--accent);
-  font-size: 0.875rem;
+  font-size: 1rem;
   font-weight: 700;
 }
 
@@ -141,7 +141,7 @@
 
 .contact {
   margin-bottom: 0.4rem;
-  font-size: 0.9rem;
+  font-size: 1rem;
   color: var(--muted);
 }
 
@@ -216,7 +216,7 @@
 .speaker {
   display: block;
   margin-bottom: 0.375rem;
-  font-size: max(16px, 0.9rem);
+  font-size: 1rem;
   font-weight: 700;
 }
 
@@ -228,6 +228,7 @@
   background: var(--incoming);
   text-align: start;
   font-size: max(18px, 1rem);
+  line-height: 1.5;
   white-space: pre-wrap;
 }
 

@@ -30,8 +30,8 @@ export function MessagesLayout({
       </div>
       <header className={styles.edition}>
         <div>
-          <p className={styles.dateline}>NEW YORK &nbsp; / &nbsp; 1964</p>
-          <p className={styles.headline}>AT THE PUBLISHER’S DESK</p>
+          <p className={styles.dateline}>New York &nbsp; / &nbsp; 1964</p>
+          <p className={styles.headline}>At the Publisher’s Desk</p>
         </div>
         <nav aria-label="Conversation view">
           {onInterview && <button type="button" onClick={onInterview}>Interview</button>}
