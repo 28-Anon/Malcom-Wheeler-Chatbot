@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 import type { ChatMessage, DialogueResponse } from "../types/dialogue";
 import { sendChoice, sendQuestion, startConversation } from "../api/client";
+import { thinkingTime, waitToThink } from "../thinking";
 import { ChoiceButtons } from "./ChoiceButtons";
-import { EndingScreen } from "../components/EndingScreen";
+import { EndingScreen } from "./EndingScreen";
 import { MalcolmPortrait } from "./MalcolmPortrait";
 import { MessagesLayout } from "./MessagesLayout";
 import { QuestionInput } from "./QuestionInput";
@@ -78,8 +79,11 @@ export function ChatWindow() {
     setError(null);
     restoreFocus.current = true;
     setMessages((previous) => [...previous, createMessage("user", userText)]);
+    const started = Date.now();
     try {
       const response = await request();
+      // Malcolm "types" for a moment based on reply length, so replies don't appear instantly (#151)
+      await waitToThink(thinkingTime(response.node.text), Date.now() - started);
       setCurrent(response);
       setMessages((previous) => [...previous, createMessage("mwn", response.node.text)]);
     } catch {

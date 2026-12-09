@@ -9,6 +9,8 @@ import { ChatWindow } from "./ChatWindow";
 
 // Replace the real API functions with fakes, so each test controls what the "server" returns
 vi.mock("../api/client");
+// Skip Malcolm's thinking delay so tests don't wait (the delay has its own tests in thinking.test.ts)
+vi.mock("../thinking", () => ({ thinkingTime: () => 0, waitToThink: () => Promise.resolve() }));
 
 /** A normal reply that is not the ending, used to check the conversation carries on. */
 const mockReply: DialogueResponse = {
