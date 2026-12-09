@@ -100,6 +100,11 @@ describe("ChatWindow", () => {
     await user.click(await screen.findByRole("button", { name: "Tell me about your time in the Army." }));
     expect(await screen.findByRole("heading", { name: "The interview is over" })).toBeInTheDocument();
 
+    // The conversation stays visible above the summary (issue #64)
+    const history = screen.getByRole("log", { name: "Conversation" });
+    expect(history).toHaveTextContent(mockStart.node.text);
+    expect(history).toHaveTextContent("Tell me about your time in the Army.");
+
     // Restarting goes back to the opening line
     await user.click(screen.getByRole("button", { name: "Start a new conversation" }));
     expect(await screen.findByText(mockStart.node.text)).toBeInTheDocument();

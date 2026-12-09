@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import type { ChatMessage, DialogueResponse } from "../types/dialogue";
 import { sendChoice, sendQuestion, startConversation } from "../api/client";
 import { ChoiceButtons } from "./ChoiceButtons";
-import { EndingScreen } from "./EndingScreen";
+import { EndingScreen } from "../components/EndingScreen";
 import { MalcolmPortrait } from "./MalcolmPortrait";
 import { MessagesLayout } from "./MessagesLayout";
 import { QuestionInput } from "./QuestionInput";
@@ -115,7 +115,7 @@ export function ChatWindow() {
   if (current?.state.ended) {
     return (
       <main className="interview-shell" ref={main}>
-        <EndingScreen ending={current.node} state={current.state} onRestart={() => void begin()} />
+        <EndingScreen ending={current.node} state={current.state} messages={messages} onRestart={() => void begin()} />
       </main>
     );
   }
