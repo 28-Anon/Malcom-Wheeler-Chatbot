@@ -6,6 +6,7 @@ import { sendChoice, sendQuestion, startConversation } from "../api/client";
 import { mockEnding, mockStart } from "../test/fixtures";
 import type { DialogueResponse } from "../types/dialogue";
 import { ChatWindow } from "./ChatWindow";
+import { ApiError } from "../api/errors";
 
 // Replace the real API functions with fakes, so each test controls what the "server" returns
 vi.mock("../api/client");
@@ -174,6 +175,51 @@ describe("ChatWindow", () => {
 
     // The error message has gone
     expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+  });
+
+  // ---------------------------------------------------------------
+  // Clear errors and a start instruction (#67, #97)
+  // ---------------------------------------------------------------
+  it("#67: offers a new conversation when the server no longer has this one (404)", async () => {
+    const user = userEvent.setup();
+    vi.mocked(sendChoice).mockRejectedValueOnce(new ApiError(404, "Conversation not found. Please start a new one."));
+    render(<ChatWindow />);
+    await user.click(await screen.findByRole("button", { name: mockStart.choices[0].text }));
+
+    expect(await screen.findByRole("alert")).toHaveTextContent("This conversation has expired.");
+    expect(screen.queryByText(/could not reach the server/i)).not.toBeInTheDocument();
+
+    await user.click(screen.getByRole("button", { name: "Start a new conversation" }));
+    expect(startConversation).toHaveBeenCalledTimes(2);
+    expect(await screen.findByText(mockStart.node.text)).toBeInTheDocument();
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+  });
+
+  it("#67: when a reply can't be sent, says so and takes the unsent message back out", async () => {
+    const user = userEvent.setup();
+    vi.mocked(sendChoice).mockRejectedValueOnce(new TypeError("Failed to fetch"));
+    render(<ChatWindow />);
+    await user.click(await screen.findByRole("button", { name: "Messages" }));
+    await user.click(await screen.findByRole("button", { name: mockStart.choices[0].text }));
+
+    expect(await screen.findByRole("alert")).toHaveTextContent(
+      "Could not reach the server. Check your internet connection, then send your reply again.",
+    );
+    const log = screen.getByRole("log", { name: "Conversation" });
+    expect(within(log).getAllByRole("listitem")).toHaveLength(1);
+    // The choices are still there, so the user can simply send again
+    expect(screen.getByRole("button", { name: mockStart.choices[0].text })).toBeEnabled();
+  });
+
+  it("#97: shows a short instruction before the first reply, then hides it", async () => {
+    const user = userEvent.setup();
+    vi.mocked(sendChoice).mockResolvedValue(mockReply);
+    render(<ChatWindow />);
+    expect(await screen.findByText(/Choose a question below, or press “Ask your own question”/)).toBeInTheDocument();
+
+    await user.click(screen.getByRole("button", { name: mockStart.choices[0].text }));
+    await screen.findByText(mockReply.node.text);
+    expect(screen.queryByText(/Choose a question below/)).not.toBeInTheDocument();
   });
 
   it("mounts one Messages page and opens only one session under StrictMode", async () => {

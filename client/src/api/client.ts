@@ -1,4 +1,7 @@
 import type { DialogueResponse } from "../types/dialogue";
+import { ApiError } from "./errors";
+
+export { ApiError } from "./errors";
 
 /*
  * API functions the frontend uses to talk to the Express server.
@@ -7,17 +10,6 @@ import type { DialogueResponse } from "../types/dialogue";
 
 /** The current conversation's id, set when a conversation starts and sent with every request after that. */
 let sessionId: string | null = null;
-
-/** An error response from the server, with its HTTP status. */
-export class ApiError extends Error {
-  readonly status: number;
-
-  constructor(status: number, message: string) {
-    super(message);
-    this.name = "ApiError";
-    this.status = status;
-  }
-}
 
 /**
  * Sends a POST request to the server and returns the response body.
@@ -34,9 +26,11 @@ async function post<T>(path: string, body: unknown = {}): Promise<T> {
   });
 
   if (!response.ok) {
-    // The server sends { error: "..." } for every failure. Fall back to the status if the body can't be read.
+    // Our server sends { error: "..." } for every failure. A response without one didn't come from our server
+    // (for example, the dev proxy couldn't reach it), so it's treated as "could not reach the server".
     const data = (await response.json().catch(() => ({}))) as { error?: string };
-    throw new ApiError(response.status, data.error ?? `Request failed with status ${response.status}`);
+    if (!data.error) throw new ApiError(response.status, `Request failed with status ${response.status}`, false);
+    throw new ApiError(response.status, data.error);
   }
 
   return (await response.json()) as T;
