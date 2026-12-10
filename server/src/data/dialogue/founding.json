@@ -52,51 +52,69 @@
     "text": "New Fun. February 1935. Big as a newspaper page and every strip in it brand new. Nobody had done that before, whatever anyone tells you.",
     "mood": "proud",
     "choices": [
-      { "id": "a", "text": "What else was different about it?", "next": "founding_04b" },
-      { "id": "b", "text": "Who drew for you?", "next": "founding_05" }
+      { "id": "a", "text": "What else was different about it?", "next": "founding_advertising" },
+      { "id": "b", "text": "Who drew for you?", "next": "founding_siegel_shuster" }
     ]
   },
   {
-    "id": "founding_04b",
+    "id": "founding_advertising",
     "topic": "founding",
     "type": "line",
-    "text": "We sold advertising in it, which no comic book had done before. A magazine has to pay its own way somehow.",
+    "text": "We sold advertising in it. I don't believe any comic book had done that before. A magazine has to pay its own way somehow.",
     "mood": "neutral",
     "choices": [
-      { "id": "a", "text": "Who drew the strips?", "next": "founding_05" }
+      { "id": "a", "text": "Who drew the strips?", "next": "founding_siegel_shuster" },
+      { "id": "b", "text": "Did it sell well?", "next": "founding_sales" }
     ]
   },
   {
-    "id": "founding_05",
+    "id": "founding_sales",
+    "topic": "founding",
+    "type": "line",
+    "text": "Not as well as I'd hoped. Too many copies came back unsold, and the newsstand dealers were in no hurry to give us a better spot.",
+    "mood": "guarded",
+    "choices": [
+      { "id": "a", "text": "Who drew the strips?", "next": "founding_siegel_shuster" },
+      { "id": "b", "text": "How did you keep going?", "next": "founding_07" }
+    ]
+  },
+  {
+    "id": "founding_siegel_shuster",
     "topic": "founding",
     "type": "line",
     "text": "Two boys from Cleveland sent me pages. Rough, but full of energy. Siegel and Shuster. I bought their work when nobody else would.",
     "mood": "proud",
     "choices": [
-      { "id": "a", "text": "What did they create for you?", "next": "founding_06", "effects": { "rapport": 5 } },
-      {
-        "id": "b",
-        "text": "Did you pay them properly?",
-        "next": "founding_05b",
-        "effects": { "rapport": -5, "setFlags": ["askedAboutPay"] }
-      }
+      { "id": "a", "text": "What did they create for you?", "next": "founding_first_pages", "effects": { "rapport": 5 } },
+      { "id": "b", "text": "Did you pay them properly?", "next": "founding_pay_artists", "effects": { "rapport": -5 } }
     ]
   },
   {
-    "id": "founding_05b",
+    "id": "founding_pay_artists",
     "topic": "founding",
     "type": "line",
     "text": "I paid them. Not always on time, I grant you. Money came in slower than it went out, and every publisher in a Depression knows that arithmetic.",
     "mood": "guarded",
     "choices": [
-      { "id": "a", "text": "What did they create for you?", "next": "founding_06" }
+      { "id": "a", "text": "What did they create for you?", "next": "founding_first_pages" },
+      { "id": "b", "text": "That must have been hard on them.", "next": "founding_pay_regret" }
     ]
   },
   {
-    "id": "founding_06",
+    "id": "founding_pay_regret",
     "topic": "founding",
     "type": "line",
-    "text": "Their first comic pages ran in New Fun that October. Henri Duval, a swordsman, and Doctor Occult, a detective of the supernatural.",
+    "text": "Hard on everyone. But I gave those boys their first pages in print, and nobody else would. I'd like that remembered alongside the rest.",
+    "mood": "guarded",
+    "choices": [
+      { "id": "a", "text": "What did they create for you?", "next": "founding_first_pages" }
+    ]
+  },
+  {
+    "id": "founding_first_pages",
+    "topic": "founding",
+    "type": "line",
+        "text": "Two strips to start with. Henri Duval, a swordsman, and Doctor Occult, a detective of the supernatural. Both ran in New Fun in October 1935.",
     "mood": "proud",
     "choices": [
       { "id": "a", "text": "Tell me about Henri Duval.", "next": "founding_char_duval" },
