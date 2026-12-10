@@ -52,7 +52,7 @@
     "text": "In 1925 I started my own outfit to sell my work to the newspapers. A penny a word only goes so far, and I fancied a little extra in my pocket. We even ran Treasure Island as a comic strip.",
     "mood": "proud",
     "choices": [
-      { "id": "a", "text": "Is that how you got into comics?", "next": "founding_01" },
+      { "id": "a", "text": "Is that how you got into comics?", "next": "founding_start" },
       { "id": "b", "text": "Why pictures rather than words?", "next": "pulps_pictures" },
       { "id": "c", "text": "Why Treasure Island?", "next": "pulps_treasure_island" },
       { "id": "d", "text": "Let's talk about something else.", "next": "intro_hub" }
@@ -65,7 +65,7 @@
     "text": "Every boy in America knew the story, and Stevenson had been dead thirty years, so nobody could send me a bill. A good lesson, that. Original material or free material, nothing in between.",
     "mood": "amused",
     "choices": [
-      { "id": "a", "text": "Is that how you got into comics?", "next": "founding_01" },
+      { "id": "a", "text": "Is that how you got into comics?", "next": "founding_start" },
       { "id": "b", "text": "Why pictures rather than words?", "next": "pulps_pictures" }
     ]
   },
@@ -172,7 +172,7 @@
     "text": "Some months. Five children eat a great deal, and a penny a word does not stretch far in a Depression. I was always looking for a bigger idea.",
     "mood": "guarded",
     "choices": [
-      { "id": "a", "text": "What was the bigger idea?", "next": "founding_01" },
+      { "id": "a", "text": "What was the bigger idea?", "next": "founding_start" },
       { "id": "b", "text": "Let's talk about something else.", "next": "intro_hub" }
     ]
   },
@@ -183,7 +183,7 @@
     "text": "A boy who reads the pulps will read pictures even faster. Draw a cavalry charge and you don't need a thousand words to describe the dust.",
     "mood": "proud",
     "choices": [
-      { "id": "a", "text": "So you turned to comics?", "next": "founding_01" },
+      { "id": "a", "text": "So you turned to comics?", "next": "founding_start" },
       { "id": "b", "text": "Let's talk about something else.", "next": "intro_hub" }
     ]
   }
