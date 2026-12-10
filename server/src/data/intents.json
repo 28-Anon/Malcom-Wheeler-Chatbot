@@ -66,7 +66,7 @@
   { "intent": "ask_pay_artists", "keywords": ["pay the artists", "paid the artists", "pay them", "paid late", "late payment"], "target": "founding_pay_artists" },
   { "intent": "ask_new_fun", "keywords": ["new fun", "first comic"], "target": "founding_new_fun" },
   { "intent": "ask_advertising", "keywords": ["advert", "adverts", "advertising"], "target": "founding_advertising" },
-  { "intent": "ask_titles", "keywords": ["new comics", "detective comics"], "target": "founding_07" },
+  { "intent": "ask_titles", "keywords": ["new comics", "detective comics"], "target": "founding_more_titles" },
   { "intent": "ask_founding", "keywords": ["dc comics", "publishing", "publisher", "founded", "founding", "comic company", "start a comic", "started publishing"], "target": "founding_start" },
   { "intent": "ask_company", "keywords": ["national allied", "company name", "what was your company called", "1934"], "target": "founding_company" },
   { "intent": "ask_risk", "keywords": ["risk", "risky", "gamble", "dealers"], "target": "founding_risk" },

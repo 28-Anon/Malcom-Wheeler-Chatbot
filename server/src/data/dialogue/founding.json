@@ -17,6 +17,7 @@
     "type": "line",
     "text": "Comic books, friend. Every newspaper strip worth reprinting was already spoken for, so I made my own. New stories and new characters, all in one magazine.",
     "mood": "proud",
+    "onEnter": { "unlockTopics": ["downfall"] },
     "choices": [
       { "id": "a", "text": "What did you call your company?", "next": "founding_company" },
       { "id": "b", "text": "Wasn't that a risk?", "next": "founding_risk" }
@@ -75,7 +76,7 @@
     "mood": "guarded",
     "choices": [
       { "id": "a", "text": "Who drew the strips?", "next": "founding_siegel_shuster" },
-      { "id": "b", "text": "How did you keep going?", "next": "founding_07" }
+      { "id": "b", "text": "How did you keep going?", "next": "founding_more_titles" }
     ]
   },
   {
@@ -114,12 +115,12 @@
     "id": "founding_first_pages",
     "topic": "founding",
     "type": "line",
-        "text": "Two strips to start with. Henri Duval, a swordsman, and Doctor Occult, a detective of the supernatural. Both ran in New Fun in October 1935.",
+    "text": "Two strips to start with. Henri Duval, a swordsman, and Doctor Occult, a detective of the supernatural. Both ran in New Fun in October 1935.",
     "mood": "proud",
     "choices": [
       { "id": "a", "text": "Tell me about Henri Duval.", "next": "founding_char_duval" },
       { "id": "b", "text": "Tell me about Doctor Occult.", "next": "founding_char_occult" },
-      { "id": "c", "text": "What came after New Fun?", "next": "founding_07" }
+      { "id": "c", "text": "What came after New Fun?", "next": "founding_more_titles" }
     ]
   },
   {
@@ -130,7 +131,7 @@
     "mood": "proud",
     "choices": [
       { "id": "a", "text": "And Doctor Occult?", "next": "founding_char_occult" },
-      { "id": "b", "text": "What came after New Fun?", "next": "founding_07" }
+      { "id": "b", "text": "What came after New Fun?", "next": "founding_more_titles" }
     ]
   },
   {
@@ -141,14 +142,14 @@
     "mood": "amused",
     "choices": [
       { "id": "a", "text": "And Henri Duval?", "next": "founding_char_duval" },
-      { "id": "b", "text": "What came after New Fun?", "next": "founding_07" }
+      { "id": "b", "text": "What came after New Fun?", "next": "founding_more_titles" }
     ]
   },
   {
-    "id": "founding_07",
+    "id": "founding_more_titles",
     "topic": "founding",
     "type": "line",
-    "text": "New Comics followed that December, and Detective Comics in 1937. Each one cost more than the last.",
+    "text": "I kept putting more out. New Comics in December 1935, then Detective Comics in 1937. Each one cost more than the last.",
     "mood": "neutral",
     "choices": [
       { "id": "a", "text": "Who was in Detective Comics?", "next": "founding_char_slam" },
