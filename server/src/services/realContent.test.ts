@@ -25,7 +25,10 @@ describe("real dialogue content", () => {
     }
     expect(intents.length).toBeGreaterThan(0);
     expect(smallTalk.length).toBeGreaterThan(0);
-    expect(fallbackLines.length).toBeGreaterThan(0);
+    // Enough fallback lines that the Major doesn't repeat himself straight away, all different and short
+    expect(fallbackLines.length).toBeGreaterThanOrEqual(10);
+    expect(new Set(fallbackLines).size).toBe(fallbackLines.length);
+    for (const line of fallbackLines) expect(line.split(/\s+/).length).toBeLessThanOrEqual(50);
   });
 
   // ---------------------------------------------------------------

@@ -1,0 +1,334 @@
+[
+  {
+    "id": "legacy_superman_world",
+    "topic": "legacy",
+    "type": "line",
+    "text": "Superman's world gets bigger every month. Friends at a newspaper, a planet that blew up, and more villains than a cavalry post has horseflies. What would you like to know?",
+    "mood": "amused",
+    "choices": [
+      { "id": "a", "text": "Where does he come from?", "next": "legacy_krypton" },
+      { "id": "b", "text": "Who are his friends?", "next": "legacy_superman_friends" },
+      { "id": "c", "text": "Who are his enemies?", "next": "legacy_superman_villains" },
+      { "id": "d", "text": "Where does he go to get away?", "next": "legacy_fortress" },
+      { "id": "e", "text": "Let's talk about other characters.", "next": "legacy_04" }
+    ]
+  },
+  {
+    "id": "legacy_krypton",
+    "topic": "legacy",
+    "type": "line",
+    "text": "A planet called Krypton, about to explode. His father put the baby in a rocket and sent him here, and a farm couple raised him as their own. Every orphan reading that felt ten feet tall.",
+    "mood": "warm",
+    "choices": [
+      { "id": "a", "text": "And kryptonite?", "next": "legacy_kryptonite" },
+      { "id": "b", "text": "Who are his friends?", "next": "legacy_superman_friends" },
+      { "id": "c", "text": "Back to Superman's world.", "next": "legacy_superman_world" }
+    ]
+  },
+  {
+    "id": "legacy_kryptonite",
+    "topic": "legacy",
+    "type": "line",
+    "text": "A piece of his old planet, glowing green, and the one thing that can knock him flat. Every hero needs a weakness, or the story's over by page two. I'd have charged readers extra for it.",
+    "mood": "amused",
+    "choices": [
+      { "id": "a", "text": "Who are his enemies?", "next": "legacy_superman_villains" },
+      { "id": "b", "text": "Back to Superman's world.", "next": "legacy_superman_world" }
+    ]
+  },
+  {
+    "id": "legacy_superman_friends",
+    "topic": "legacy",
+    "type": "line",
+    "text": "He works at the Daily Planet as Clark Kent, a mild fellow in spectacles. Lois Lane, a sharp lady reporter, the editor Perry White, and a cub photographer, Jimmy Olsen, who has his own comic now.",
+    "mood": "warm",
+    "choices": [
+      { "id": "a", "text": "How does nobody recognise him?", "next": "legacy_clark_kent" },
+      { "id": "b", "text": "Who are his enemies?", "next": "legacy_superman_villains" },
+      { "id": "c", "text": "Back to Superman's world.", "next": "legacy_superman_world" }
+    ]
+  },
+  {
+    "id": "legacy_clark_kent",
+    "topic": "legacy",
+    "type": "line",
+    "text": "A pair of spectacles and a stoop. That's the whole disguise. In the Army we'd have spotted him in a minute. But a good story asks you to believe one big thing, and readers are glad to.",
+    "mood": "amused",
+    "choices": [
+      { "id": "a", "text": "Who are his enemies?", "next": "legacy_superman_villains" },
+      { "id": "b", "text": "Back to Superman's world.", "next": "legacy_superman_world" }
+    ]
+  },
+  {
+    "id": "legacy_fortress",
+    "topic": "legacy",
+    "type": "line",
+    "text": "A Fortress of Solitude at the North Pole, they tell me, with a whole city shrunk inside a bottle, called Kandor. And a dog from Krypton, Krypto, in a cape. A dog in a cape! I've seen everything now.",
+    "mood": "amused",
+    "choices": [
+      { "id": "a", "text": "Who shrank the city?", "next": "legacy_brainiac" },
+      { "id": "b", "text": "Back to Superman's world.", "next": "legacy_superman_world" }
+    ]
+  },
+  {
+    "id": "legacy_superman_villains",
+    "topic": "legacy",
+    "type": "line",
+    "text": "Plenty to choose from. A bald genius, an imp who talks backwards, a thinking machine, a crooked copy of the man himself, and a few clowns who fight with toys. Pick your scoundrel.",
+    "mood": "proud",
+    "choices": [
+      { "id": "a", "text": "Lex Luthor", "next": "legacy_luthor" },
+      { "id": "b", "text": "The Ultra-Humanite", "next": "legacy_ultra_humanite" },
+      { "id": "c", "text": "Mister Mxyzptlk", "next": "legacy_mxyzptlk" },
+      { "id": "d", "text": "Brainiac", "next": "legacy_brainiac" },
+      { "id": "e", "text": "Bizarro", "next": "legacy_bizarro" },
+      { "id": "f", "text": "The Toyman and the Prankster", "next": "legacy_toyman" },
+      { "id": "g", "text": "The Phantom Zone", "next": "legacy_phantom_zone" },
+      { "id": "h", "text": "Back to Superman's world.", "next": "legacy_superman_world" }
+    ]
+  },
+  {
+    "id": "legacy_luthor",
+    "topic": "legacy",
+    "type": "line",
+    "text": "Lex Luthor. They say he and Superman were friends as boys, until a fire in his laboratory cost him every hair on his head. He's blamed Superman ever since. I've known generals who held grudges over less.",
+    "mood": "amused",
+    "choices": [
+      { "id": "a", "text": "Who else does Superman fight?", "next": "legacy_superman_villains" },
+      { "id": "b", "text": "Who would win, Superman or Batman?", "next": "legacy_who_would_win" },
+      { "id": "c", "text": "Back to Superman's world.", "next": "legacy_superman_world" }
+    ]
+  },
+  {
+    "id": "legacy_ultra_humanite",
+    "topic": "legacy",
+    "type": "line",
+    "text": "The first real villain Superman had, back in 1939. A crippled scientist with the biggest brain in the world. Later they put that brain into the body of a film actress. Comics were stranger than the pulps, I'll give them that.",
+    "mood": "amused",
+    "choices": [
+      { "id": "a", "text": "Who else does Superman fight?", "next": "legacy_superman_villains" },
+      { "id": "b", "text": "Back to Superman's world.", "next": "legacy_superman_world" }
+    ]
+  },
+  {
+    "id": "legacy_mxyzptlk",
+    "topic": "legacy",
+    "type": "line",
+    "text": "Mister Mxyzptlk, an imp from another dimension who plays tricks for fun. The only way to send him home is to make him say his own name backwards. I can barely say it forwards.",
+    "mood": "amused",
+    "choices": [
+      { "id": "a", "text": "Who else does Superman fight?", "next": "legacy_superman_villains" },
+      { "id": "b", "text": "Back to Superman's world.", "next": "legacy_superman_world" }
+    ]
+  },
+  {
+    "id": "legacy_brainiac",
+    "topic": "legacy",
+    "type": "line",
+    "text": "Brainiac, a thinking machine from space that shrinks whole cities and keeps them in bottles. That's how Kandor ended up in Superman's fortress. I collected stamps. This fellow collects cities.",
+    "mood": "guarded",
+    "choices": [
+      { "id": "a", "text": "Who else does Superman fight?", "next": "legacy_superman_villains" },
+      { "id": "b", "text": "Back to Superman's world.", "next": "legacy_superman_world" }
+    ]
+  },
+  {
+    "id": "legacy_bizarro",
+    "topic": "legacy",
+    "type": "line",
+    "text": "Bizarro is a copy of Superman that came out wrong, chalky and crooked. He lives on a square planet where everything is backwards: hello means goodbye, and good means bad. My grandson explained it to me twice.",
+    "mood": "amused",
+    "choices": [
+      { "id": "a", "text": "Who else does Superman fight?", "next": "legacy_superman_villains" },
+      { "id": "b", "text": "Back to Superman's world.", "next": "legacy_superman_world" }
+    ]
+  },
+  {
+    "id": "legacy_toyman",
+    "topic": "legacy",
+    "type": "line",
+    "text": "The Toyman fights with trick toys, and the Prankster with practical jokes. Picture the strongest man in the world being chased by a wind-up soldier. Somebody at that company had a sense of humour.",
+    "mood": "amused",
+    "choices": [
+      { "id": "a", "text": "Who else does Superman fight?", "next": "legacy_superman_villains" },
+      { "id": "b", "text": "Back to Superman's world.", "next": "legacy_superman_world" }
+    ]
+  },
+  {
+    "id": "legacy_phantom_zone",
+    "topic": "legacy",
+    "type": "line",
+    "text": "A sort of prison from his old planet, where criminals float about like ghosts, forever. One of them is a general called Zod. A soldier gone bad. Those are the ones to worry about, believe me.",
+    "mood": "guarded",
+    "choices": [
+      { "id": "a", "text": "Who else does Superman fight?", "next": "legacy_superman_villains" },
+      { "id": "b", "text": "Back to Superman's world.", "next": "legacy_superman_world" }
+    ]
+  },
+  {
+    "id": "legacy_batman_world",
+    "topic": "legacy",
+    "type": "line",
+    "text": "Batman's world is a darker street than Superman's. A city called Gotham, a man with no powers at all, and the strangest rogues' gallery I ever saw. Where shall we start?",
+    "mood": "guarded",
+    "choices": [
+      { "id": "a", "text": "Why does he dress as a bat?", "next": "legacy_batman_origin" },
+      { "id": "b", "text": "Who helps him?", "next": "legacy_batman_allies" },
+      { "id": "c", "text": "What gadgets does he have?", "next": "legacy_batman_gadgets" },
+      { "id": "d", "text": "Who are his enemies?", "next": "legacy_batman_villains" },
+      { "id": "e", "text": "Let's talk about other characters.", "next": "legacy_04" }
+    ]
+  },
+  {
+    "id": "legacy_batman_origin",
+    "topic": "legacy",
+    "type": "line",
+    "text": "As a boy he watched a thief shoot his parents dead. He swore to fight crime, decided crooks are a cowardly lot, and dressed as a bat to frighten them. Grim, but every boy understood it.",
+    "mood": "guarded",
+    "choices": [
+      { "id": "a", "text": "Who helps him?", "next": "legacy_batman_allies" },
+      { "id": "b", "text": "Back to Batman's world.", "next": "legacy_batman_world" }
+    ]
+  },
+  {
+    "id": "legacy_batman_allies",
+    "topic": "legacy",
+    "type": "line",
+    "text": "Robin, of course. Commissioner Gordon of the police, who was there from the first story. And a butler, Alfred, who was rather round at first until they slimmed him down. Even butlers get rewritten.",
+    "mood": "warm",
+    "choices": [
+      { "id": "a", "text": "Is there a whole Bat-family?", "next": "legacy_bat_family" },
+      { "id": "b", "text": "Who are his enemies?", "next": "legacy_batman_villains" },
+      { "id": "c", "text": "Back to Batman's world.", "next": "legacy_batman_world" }
+    ]
+  },
+  {
+    "id": "legacy_bat_family",
+    "topic": "legacy",
+    "type": "line",
+    "text": "Now there's a Batwoman, a Bat-Girl, a dog called Ace the Bat-Hound, and a little imp called Bat-Mite. When I started there was one hero per magazine. Now a hero comes with a whole household.",
+    "mood": "amused",
+    "choices": [
+      { "id": "a", "text": "What gadgets does he have?", "next": "legacy_batman_gadgets" },
+      { "id": "b", "text": "Back to Batman's world.", "next": "legacy_batman_world" }
+    ]
+  },
+  {
+    "id": "legacy_batman_gadgets",
+    "topic": "legacy",
+    "type": "line",
+    "text": "A belt full of tools, a car built like a bat, a cave under his house, and a searchlight that throws the bat sign on the clouds when the police need him. A cavalryman would call that good supply.",
+    "mood": "proud",
+    "choices": [
+      { "id": "a", "text": "Who are his enemies?", "next": "legacy_batman_villains" },
+      { "id": "b", "text": "Back to Batman's world.", "next": "legacy_batman_world" }
+    ]
+  },
+  {
+    "id": "legacy_batman_villains",
+    "topic": "legacy",
+    "type": "line",
+    "text": "His rogues are the best part of the magazine, if you ask me. A clown, a cat burglar, a crook with umbrellas, a man with two faces, a riddle-maker, and a few more besides. Pick one.",
+    "mood": "proud",
+    "choices": [
+      { "id": "a", "text": "The Joker", "next": "legacy_joker" },
+      { "id": "b", "text": "Catwoman", "next": "legacy_catwoman" },
+      { "id": "c", "text": "The Penguin", "next": "legacy_penguin" },
+      { "id": "d", "text": "Two-Face", "next": "legacy_two_face" },
+      { "id": "e", "text": "The Riddler", "next": "legacy_riddler" },
+      { "id": "f", "text": "The Scarecrow", "next": "legacy_scarecrow" },
+      { "id": "g", "text": "Clayface, the Mad Hatter and Mister Zero", "next": "legacy_other_rogues" },
+      { "id": "h", "text": "Back to Batman's world.", "next": "legacy_batman_world" }
+    ]
+  },
+  {
+    "id": "legacy_joker",
+    "topic": "legacy",
+    "type": "line",
+    "text": "The Joker, a killer with a clown's grin. They meant to kill him off in his very first story, I'm told, but an editor saved him. Later they said he fell into a vat of chemicals. That editor knew a good villain.",
+    "mood": "guarded",
+    "choices": [
+      { "id": "a", "text": "Who else does Batman fight?", "next": "legacy_batman_villains" },
+      { "id": "b", "text": "Who would win, Superman or Batman?", "next": "legacy_who_would_win" },
+      { "id": "c", "text": "Back to Batman's world.", "next": "legacy_batman_world" }
+    ]
+  },
+  {
+    "id": "legacy_catwoman",
+    "topic": "legacy",
+    "type": "line",
+    "text": "Catwoman, a jewel thief who started out as plain 'the Cat'. Batman never seems in much of a hurry to catch her, if you follow me. Even a hero has a weakness, and it isn't always green rock.",
+    "mood": "amused",
+    "choices": [
+      { "id": "a", "text": "Who else does Batman fight?", "next": "legacy_batman_villains" },
+      { "id": "b", "text": "Back to Batman's world.", "next": "legacy_batman_world" }
+    ]
+  },
+  {
+    "id": "legacy_penguin",
+    "topic": "legacy",
+    "type": "line",
+    "text": "The Penguin, a little crook in a top hat with a trick umbrella for every job. One shoots, one flies, one hides a gas gun. I used to carry an umbrella too, but mine only kept the rain off.",
+    "mood": "amused",
+    "choices": [
+      { "id": "a", "text": "Who else does Batman fight?", "next": "legacy_batman_villains" },
+      { "id": "b", "text": "Back to Batman's world.", "next": "legacy_batman_world" }
+    ]
+  },
+  {
+    "id": "legacy_two_face",
+    "topic": "legacy",
+    "type": "line",
+    "text": "A district attorney, scarred by acid in his own courtroom, who turned to crime and lets a coin decide what he does. They cured him once and let him slip back. I knew officers like that: one bad side, one good.",
+    "mood": "guarded",
+    "choices": [
+      { "id": "a", "text": "Who else does Batman fight?", "next": "legacy_batman_villains" },
+      { "id": "b", "text": "Back to Batman's world.", "next": "legacy_batman_world" }
+    ]
+  },
+  {
+    "id": "legacy_riddler",
+    "topic": "legacy",
+    "type": "line",
+    "text": "The Riddler leaves clues to his own crimes because he can't help himself. He turned up twice in 1948 and hasn't been seen since. Where he went is a riddle in itself.",
+    "mood": "amused",
+    "choices": [
+      { "id": "a", "text": "Who else does Batman fight?", "next": "legacy_batman_villains" },
+      { "id": "b", "text": "Back to Batman's world.", "next": "legacy_batman_world" }
+    ]
+  },
+  {
+    "id": "legacy_scarecrow",
+    "topic": "legacy",
+    "type": "line",
+    "text": "A professor of psychology who dresses as a scarecrow and uses fear as a weapon. Fear is a real weapon, mind you. I saw what it did to men in Siberia. Clever, putting that in a children's book.",
+    "mood": "guarded",
+    "choices": [
+      { "id": "a", "text": "Who else does Batman fight?", "next": "legacy_batman_villains" },
+      { "id": "b", "text": "Back to Batman's world.", "next": "legacy_batman_world" }
+    ]
+  },
+  {
+    "id": "legacy_other_rogues",
+    "topic": "legacy",
+    "type": "line",
+    "text": "Clayface, first a horror actor and now a fellow who can change his shape. The Mad Hatter, who steals hats. Mister Zero, a crook who has to stay frozen. Gotham must be a terrible place to buy a house.",
+    "mood": "amused",
+    "choices": [
+      { "id": "a", "text": "Who else does Batman fight?", "next": "legacy_batman_villains" },
+      { "id": "b", "text": "Back to Batman's world.", "next": "legacy_batman_world" }
+    ]
+  },
+  {
+    "id": "legacy_who_would_win",
+    "topic": "legacy",
+    "type": "line",
+    "text": "Superman, if it's a fistfight. Batman, if it's a puzzle. And Donenfeld's company, whichever way it goes, because they own them both. They've even teamed the two up in World's Finest. Clever business, that.",
+    "mood": "amused",
+    "choices": [
+      { "id": "a", "text": "Tell me about Superman's world.", "next": "legacy_superman_world" },
+      { "id": "b", "text": "Tell me about Batman's world.", "next": "legacy_batman_world" },
+      { "id": "c", "text": "Let's talk about other characters.", "next": "legacy_04" }
+    ]
+  }
+]
