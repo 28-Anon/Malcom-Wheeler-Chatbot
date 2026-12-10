@@ -134,6 +134,20 @@ The legacy topic is the app's main exploration area. `legacy_04` is a gallery me
 
 Dates are first appearances; check them against the sources in section 11 before quoting them in the report.
 
+### 7.3b Superman's and Batman's worlds (characters.json)
+
+`server/src/data/dialogue/characters.json` goes deeper into the two biggest heroes. Each world has a menu (`legacy_superman_world`, `legacy_batman_world`) and a villains menu, and every character can also be reached by typing their name. Everything he knows stops at 1964, and he never takes credit.
+
+| World | Characters and ideas (first appearance) |
+|---|---|
+| Superman's origin and friends | Krypton and the rocket (1938); kryptonite (radio 1943, comics 1949); Clark Kent, Lois Lane (1938), Perry White (1940), Jimmy Olsen (1941, own comic 1954); Fortress of Solitude and Kandor (1958); Krypto (1955) |
+| Superman's villains | Ultra-Humanite (1939, brain moved into an actress's body in 1940); Lex Luthor (1940; the lab-fire grudge from 1960); Prankster (1942) and Toyman (1943); Mr. Mxyzptlk (1944, sent home by saying his name backwards); Brainiac (1958); Bizarro (1958, Bizarro World 1960); Phantom Zone and General Zod (1961) |
+| Batman's origin and allies | Parents killed, dresses as a bat to frighten criminals (1939); Commissioner Gordon (1939); Alfred (1943, slimmed down the same year); utility belt (1939), Batmobile (1941), Bat-Signal (1942); Batwoman (1956), Bat-Girl (1961), Ace the Bat-Hound (1955), Bat-Mite (1959) |
+| Batman's villains | Joker (1940, nearly killed off in his first story; chemical-vat origin 1951); Catwoman, first "the Cat" (1940); Clayface (1940, shape-changer 1961); Penguin (1941); Scarecrow (1941); Two-Face (1942); Mad Hatter and the Riddler (1948; the Riddler not seen again before 1965); Mr. Zero (1959) |
+| Both | "Who would win?" (Superman and Batman teamed up from 1952, regularly in World's Finest from 1954) |
+
+Check these dates against the sources in section 11 before quoting them in the report.
+
 ### 7.4 Tier 4: after 1964 (out of his knowledge)
 
 Any later character, film or TV show gets an in-character anachronism line (sample line 26), and the user stays on the current node.
@@ -199,6 +213,8 @@ Original writing in his voice, not historical quotes.
 24. "I'm not sure I follow you, friend. Ask me about the Army, the pulps, or the comics business."
 25. "That's a new one on me. In my day we kept our questions plainer."
 26. *(anachronism)* "I'm afraid I don't know what that is. I'm an old soldier in 1964, not a fortune teller."
+
+There are 12 fallback lines in `server/src/data/fallbacks.json`. Most of them steer the user back to a topic he can talk about (the Army, the pulps, New Fun, Siegel and Shuster, Superman, Donenfeld), so a typed question that isn't understood still moves the conversation on.
 
 **Endings**
 27. *Reconciled:* "You've let an old man tell his story properly. Not many have. Perhaps I did start something after all. Good day, friend."
