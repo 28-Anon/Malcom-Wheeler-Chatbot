@@ -8,7 +8,7 @@
     "onEnter": { "unlockTopics": ["legacy"] },
     "choices": [
       { "id": "a", "text": "Who did you owe?", "next": "downfall_donenfeld" },
-      { "id": "b", "text": "What do you mean by returns?", "next": "downfall_05" },
+      { "id": "b", "text": "What do you mean by returns?", "next": "downfall_returns" },
       { "id": "c", "text": "Let's talk about something else.", "next": "intro_hub" }
     ]
   },
@@ -20,8 +20,8 @@
     "mood": "guarded",
         "choices": [
       { "id": "a", "text": "That sounds like you had no real choice.", "next": "downfall_partnership", "effects": { "rapport": 10 } },
-      { "id": "b", "text": "So you made a bad business deal?", "next": "downfall_03b", "effects": { "rapport": -10 } },
-      { "id": "c", "text": "How did it end?", "next": "downfall_04", "conditions": { "minRapport": 60 } },
+      { "id": "b", "text": "So you made a bad business deal?", "next": "downfall_bad_deal", "effects": { "rapport": -10 } },
+      { "id": "c", "text": "How did it end?", "next": "downfall_lockout", "conditions": { "minRapport": 60 } },
       { "id": "d", "text": "Was Donenfeld a crook?", "next": "downfall_donenfeld_deflect", "effects": { "rapport": -15 } }
     ]
   },
@@ -33,7 +33,7 @@
     "mood": "guarded",
     "choices": [
       { "id": "a", "text": "Sorry, that was out of line.", "next": "downfall_donenfeld_forgiven", "effects": { "rapport": 5 } },
-      { "id": "b", "text": "Then how did it end?", "next": "downfall_03c" },
+      { "id": "b", "text": "Then how did it end?", "next": "downfall_lost_company" },
       { "id": "c", "text": "Let's talk about something else.", "next": "intro_hub" }
     ]
   },
@@ -44,7 +44,7 @@
     "text": "Apology accepted. Just don't expect me to call him a saint either.",
     "mood": "guarded",
     "choices": [
-      { "id": "a", "text": "So how did it end?", "next": "downfall_03c" },
+      { "id": "a", "text": "So how did it end?", "next": "downfall_lost_company" },
       { "id": "b", "text": "Let's talk about something else.", "next": "intro_hub" }
     ]
   },
@@ -55,28 +55,29 @@
     "text": "Not much of one. Detective Comics, Inc. had three partners on paper: me, Donenfeld and his accountant, Jack Liebowitz. I had the ideas. They had the ledgers.",
     "mood": "guarded",
     "choices": [
-      { "id": "a", "text": "What happened in the end?", "next": "downfall_03c" },
+      { "id": "a", "text": "What happened in the end?", "next": "downfall_lost_company" },
       {
         "id": "b",
         "text": "Did they treat you fairly?",
-        "next": "downfall_04",
+        "next": "downfall_lockout",
         "conditions": { "minRapport": 60 }
       },
-      { "id": "c", "text": "What was Liebowitz like?", "next": "downfall_03d" }
+      { "id": "c", "text": "What was Liebowitz like?", "next": "downfall_liebowitz" }
     ]
   },
   {
-    "id": "downfall_03b",
+    "id": "downfall_bad_deal",
     "topic": "downfall",
     "type": "line",
     "text": "A bad deal? Perhaps. You try haggling with a man who holds every one of your debts. I dare say you would have signed too.",
     "mood": "angry",
     "choices": [
-      { "id": "a", "text": "How did it end?", "next": "downfall_03c" }
+      { "id": "a", "text": "You're right. You didn't have much choice.", "next": "downfall_partnership", "effects": { "rapport": 5 } },
+      { "id": "b", "text": "How did it end?", "next": "downfall_lost_company" }
     ]
   },
   {
-    "id": "downfall_03c",
+    "id": "downfall_lost_company",
     "topic": "downfall",
     "type": "line",
     "text": "By 1938 I was out. Sued, bankrupt, and the company sold to Donenfeld's outfit. That is the short of it.",
@@ -85,7 +86,7 @@
       {
         "id": "a",
         "text": "Is there more to the story?",
-        "next": "downfall_04",
+        "next": "downfall_lockout",
         "conditions": { "minRapport": 60 }
       },
       { "id": "b", "text": "What became of the company after you?", "next": "legacy_01" },
@@ -94,32 +95,33 @@
     ]
   },
   {
-    "id": "downfall_03d",
+    "id": "downfall_liebowitz",
     "topic": "downfall",
     "type": "line",
     "text": "A careful man with a pencil. He counted every dime that came in and every one that went out. I was busy making magazines. He was busy counting.",
     "mood": "guarded",
     "choices": [
-      { "id": "a", "text": "What happened in the end?", "next": "downfall_03c" }
+      { "id": "a", "text": "What happened in the end?", "next": "downfall_lost_company" },
+      { "id": "b", "text": "Did they treat you fairly?", "next": "downfall_lockout", "conditions": { "minRapport": 60 } }
     ]
   },
   {
-    "id": "downfall_04",
+    "id": "downfall_lockout",
     "topic": "downfall",
     "type": "line",
-    "text": "He paid for a cruise. Go to Cuba, rest, come back with new ideas, he said. I came home to a locked office and a stack of lawyers' papers. I have been shot at, and that still stung worse.",
+    "text": "Donenfeld paid for a cruise. Go to Cuba, rest, come back with new ideas, he said. I came home to a locked office and a stack of lawyers' papers. I have been shot at, and that still stung worse.",
     "mood": "bitter",
     "conditions": { "minRapport": 60 },
     "onEnter": { "unlockTopics": ["legacy"], "setFlags": ["heardLockout"] },
     "choices": [
-      { "id": "a", "text": "Did you ever see Superman's success coming?", "next": "legacy_01" },
+      { "id": "a", "text": "Did you ever see Superman's success coming?", "next": "legacy_char_superman" },
       { "id": "b", "text": "Do you blame Donenfeld?", "next": "downfall_09" },
       { "id": "c", "text": "What did you do afterwards?", "next": "downfall_08" },
       { "id": "d", "text": "Let's talk about something else.", "next": "intro_hub" }
     ]
   },
   {
-    "id": "downfall_05",
+    "id": "downfall_returns",
     "topic": "downfall",
     "type": "line",
     "text": "A newsstand sends back every copy it can't sell, and the publisher pays for those too. Some months the returns came back by the truckload.",
