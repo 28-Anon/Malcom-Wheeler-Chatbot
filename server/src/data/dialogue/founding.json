@@ -1,14 +1,14 @@
 [
   {
-    "id": "founding_01",
+    "id": "founding_start",
     "topic": "founding",
     "type": "line",
     "text": "Every newspaper strip worth reprinting was already spoken for. So I thought, why not make our own? New stories, new characters, made for the magazine.",
     "mood": "proud",
     "onEnter": { "unlockTopics": ["downfall"] },
     "choices": [
-      { "id": "a", "text": "What did you call your company?", "next": "founding_02" },
-      { "id": "b", "text": "Wasn't that a risk?", "next": "founding_03" }
+      { "id": "a", "text": "What did you call your company?", "next": "founding_company" },
+      { "id": "b", "text": "Wasn't that a risk?", "next": "founding_risk" }
     ]
   },
     {
@@ -18,32 +18,35 @@
     "text": "Comic books, friend. Every newspaper strip worth reprinting was already spoken for, so I made my own. New stories and new characters, all in one magazine.",
     "mood": "proud",
     "choices": [
-      { "id": "a", "text": "What did you call your company?", "next": "founding_02" },
-      { "id": "b", "text": "Wasn't that a risk?", "next": "founding_03" }
+      { "id": "a", "text": "What did you call your company?", "next": "founding_company" },
+      { "id": "b", "text": "Wasn't that a risk?", "next": "founding_risk" }
     ]
   },
   {
-    "id": "founding_02",
+    "id": "founding_company",
     "topic": "founding",
     "type": "line",
     "text": "National Allied Publications. I started it in 1934 with more ambition than money, which turned out to be a habit of mine.",
     "mood": "amused",
+    "onEnter": { "setFlags": ["heardCompanyName"] },
     "choices": [
-      { "id": "a", "text": "What was your first comic?", "next": "founding_04" }
+      { "id": "a", "text": "What was your first comic?", "next": "founding_new_fun" },
+      { "id": "b", "text": "Wasn't that a risk?", "next": "founding_risk" }
     ]
   },
   {
-    "id": "founding_03",
+    "id": "founding_risk",
     "topic": "founding",
     "type": "line",
     "text": "Every newsstand dealer thought so. An unknown publisher with unknown characters. They looked at our books like I'd handed them a dead fish.",
     "mood": "amused",
     "choices": [
-      { "id": "a", "text": "So what did you publish?", "next": "founding_04" }
+      { "id": "a", "text": "So what did you publish?", "next": "founding_new_fun" },
+      { "id": "b", "text": "What did you call your company?", "next": "founding_company", "conditions": { "blockedByFlags": ["heardCompanyName"] } }
     ]
   },
   {
-    "id": "founding_04",
+    "id": "founding_new_fun",
     "topic": "founding",
     "type": "line",
     "text": "New Fun. February 1935. Big as a newspaper page and every strip in it brand new. Nobody had done that before, whatever anyone tells you.",

@@ -64,10 +64,12 @@
 
   { "intent": "ask_siegel_shuster", "keywords": ["siegel", "shuster", "cleveland"], "target": "founding_05" },
   { "intent": "ask_pay_artists", "keywords": ["pay the artists", "paid the artists", "pay them", "paid late", "late payment"], "target": "founding_05b" },
-  { "intent": "ask_new_fun", "keywords": ["new fun", "first comic", "comic book"], "target": "founding_04" },
+  { "intent": "ask_new_fun", "keywords": ["new fun", "first comic"], "target": "founding_new_fun" },
   { "intent": "ask_advertising", "keywords": ["advert", "adverts", "advertising"], "target": "founding_04b" },
   { "intent": "ask_titles", "keywords": ["new comics", "detective comics"], "target": "founding_07" },
-  { "intent": "ask_founding", "keywords": ["national allied", "dc comics", "publishing", "publisher", "founded", "founding", "comic company", "start a comic", "started publishing"], "target": "founding_01" },
+  { "intent": "ask_founding", "keywords": ["dc comics", "publishing", "publisher", "founded", "founding", "comic company", "start a comic", "started publishing"], "target": "founding_start" },
+  { "intent": "ask_company", "keywords": ["national allied", "company name", "what was your company called", "1934"], "target": "founding_company" },
+  { "intent": "ask_risk", "keywords": ["risk", "risky", "gamble", "dealers"], "target": "founding_risk" },
 
   { "intent": "ask_debts", "keywords": ["debt", "debts", "owe", "money", "bankrupt", "bankruptcy"], "target": "downfall_01" },
 
