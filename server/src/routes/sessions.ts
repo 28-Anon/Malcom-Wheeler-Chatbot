@@ -37,6 +37,7 @@ function sendSessionNotFound(res: Response): void {
 /**
  * The conversation API.
  * - POST /           starts a conversation
+ * - GET  /:id         the current state, so the client can restore a conversation after a refresh
  * - POST /:id/choice  the user picks a choice
  * - POST /:id/message the user types a question
  * @param content - The dialogue graph, intents and fallback lines.
@@ -52,6 +53,21 @@ export function createSessionsRouter(content: DialogueContent, store: SessionSto
     const state = startSession(graph, randomUUID());
     store.save(state);
     res.status(201).json({ sessionId: state.sessionId, ...toClientView(graph, state) });
+  });
+
+    router.get("/:id", (req, res) => {
+    const state = store.get(typeof req.params.id === "string" ? req.params.id : "");
+    if (!state) {
+      sendSessionNotFound(res);
+      return;
+    }
+
+  // Read only: nothing is saved, so refreshing the page can't change rapport or move the conversation
+    try {
+      res.json({ sessionId: state.sessionId, ...toClientView(graph, state) });
+    } catch (error) {
+      sendDialogueError(res, error);
+    }
   });
 
   router.post("/:id/choice", validateBody(choiceRequestSchema), (req, res) => {

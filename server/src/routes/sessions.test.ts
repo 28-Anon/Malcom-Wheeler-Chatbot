@@ -260,3 +260,38 @@ describe("security and robustness", () => {
     expect(response.body.error).toBeDefined();
   });
 });
+
+describe("GET /api/sessions/:id", () => {
+  // ---------------------------------------------------------------
+  // Test 14: Restoring a conversation after a refresh (#110)
+  // ---------------------------------------------------------------
+  it("returns the current state without changing it", async () => {
+    const { app, sessionId } = await startConversation();
+    await request(app).post(`/api/sessions/${sessionId}/choice`).send({ choiceId: "polite" });
+
+    const first = await request(app).get(`/api/sessions/${sessionId}`);
+    const second = await request(app).get(`/api/sessions/${sessionId}`);
+
+    expect(first.status).toBe(200);
+    expect(first.body.sessionId).toBe(sessionId);
+    expect(first.body.node.id).toBe("army_01");
+    expect(first.body.state.rapport).toBe(60);
+    // Reading it again changes nothing, so a refresh can't affect rapport or move the user on
+    expect(second.body).toEqual(first.body);
+    // Like every other response, no logic is sent to the browser
+    expect(JSON.stringify(first.body)).not.toContain('"next"');
+  });
+
+  // ---------------------------------------------------------------
+  // Test 15: A conversation the server no longer has
+  // ---------------------------------------------------------------
+  it("returns 404 for a conversation that doesn't exist", async () => {
+    const { app } = await startConversation();
+
+    const response = await request(app).get("/api/sessions/not-a-real-id");
+
+    // The client uses this 404 to know it must start a new conversation
+    expect(response.status).toBe(404);
+    expect(response.body.error).toBeDefined();
+  });
+});
