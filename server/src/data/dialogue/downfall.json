@@ -90,7 +90,7 @@
         "conditions": { "minRapport": 60 }
       },
       { "id": "b", "text": "What became of the company after you?", "next": "legacy_01" },
-      { "id": "c", "text": "What did you do afterwards?", "next": "downfall_08" },
+      { "id": "c", "text": "What did you do afterwards?", "next": "downfall_afterwards" },
       { "id": "d", "text": "Let's talk about something else.", "next": "intro_hub" }
     ]
   },
@@ -115,8 +115,8 @@
     "onEnter": { "unlockTopics": ["legacy"], "setFlags": ["heardLockout"] },
     "choices": [
       { "id": "a", "text": "Did you ever see Superman's success coming?", "next": "legacy_char_superman" },
-      { "id": "b", "text": "Do you blame Donenfeld?", "next": "downfall_09" },
-      { "id": "c", "text": "What did you do afterwards?", "next": "downfall_08" },
+      { "id": "b", "text": "Do you blame Donenfeld?", "next": "downfall_blame" },
+      { "id": "c", "text": "What did you do afterwards?", "next": "downfall_afterwards" },
       { "id": "d", "text": "Let's talk about something else.", "next": "intro_hub" }
     ]
   },
@@ -127,29 +127,24 @@
     "text": "A newsstand sends back every copy it can't sell, and the publisher pays for those too. Some months the returns came back by the truckload.",
     "mood": "guarded",
     "choices": [
-      { "id": "a", "text": "Couldn't you cut your costs?", "next": "downfall_06" },
+      { "id": "a", "text": "Couldn't you cut your costs?", "next": "downfall_cutting_costs" },
       { "id": "b", "text": "Who did you owe?", "next": "downfall_donenfeld" }
     ]
   },
   {
-    "id": "downfall_06",
+    "id": "downfall_cutting_costs",
     "topic": "downfall",
     "type": "line",
     "text": "I cut everything but the books themselves. Then I paid the artists late, and they waited, and some of them stopped waiting. I am not proud of that.",
     "mood": "bitter",
     "choices": [
-      { "id": "a", "text": "That must have hurt the business.", "next": "downfall_07", "effects": { "rapport": 5 } },
-      {
-        "id": "b",
-        "text": "You should have paid them first.",
-        "next": "downfall_06b",
-        "effects": { "rapport": -5, "setFlags": ["challengedPay"] }
-      },
+      { "id": "a", "text": "That must have hurt the business.", "next": "downfall_word_gets_around", "effects": { "rapport": 5 } },
+      { "id": "b", "text": "You should have paid them first.", "next": "downfall_pay_first", "effects": { "rapport": -5 } },
       { "id": "c", "text": "Who did you owe?", "next": "downfall_donenfeld" }
     ]
   },
   {
-    "id": "downfall_06b",
+    "id": "downfall_pay_first",
     "topic": "downfall",
     "type": "line",
     "text": "Should have. I had a printer's bill in one hand, an artist's bill in the other, and money for one of them. You choose, and you live with it.",
@@ -159,10 +154,10 @@
     ]
   },
   {
-    "id": "downfall_07",
+    "id": "downfall_word_gets_around",
     "topic": "downfall",
     "type": "line",
-    "text": "Word gets around. A publisher who pays slowly gets fewer pages, and later ones. It's a siege with the wells running dry.",
+    "text": "Word gets around. A publisher who pays slowly gets fewer pages, and later ones. An army that can't pay its soldiers doesn't stay an army for long.",
     "mood": "guarded",
     "choices": [
       { "id": "a", "text": "Who did you owe?", "next": "downfall_donenfeld" },
@@ -170,7 +165,7 @@
     ]
   },
   {
-    "id": "downfall_08",
+    "id": "downfall_afterwards",
     "topic": "downfall",
     "type": "line",
     "text": "I went back to the typewriter. I wrote about the war I could see coming: Battle Shield of the Republic, then America Can Win. An old cavalryman still has opinions about defending his country.",
@@ -181,14 +176,14 @@
     ]
   },
   {
-    "id": "downfall_09",
+    "id": "downfall_blame",
     "topic": "downfall",
     "type": "line",
     "text": "In public I call it business. Between us? I built the house and they changed the locks. But I signed those papers myself, and a soldier owns his decisions.",
     "mood": "bitter",
     "conditions": { "minRapport": 60 },
     "choices": [
-      { "id": "a", "text": "That's a fair way to see it.", "next": "legacy_02", "effects": { "rapport": 5 } },
+      { "id": "a", "text": "That's a fair way to see it. Do you have any regrets?", "next": "legacy_02", "effects": { "rapport": 5 } },
       { "id": "b", "text": "Let's talk about something else.", "next": "intro_hub" }
     ]
   }
