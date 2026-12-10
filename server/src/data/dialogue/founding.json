@@ -153,7 +153,7 @@
     "mood": "neutral",
     "choices": [
       { "id": "a", "text": "Who was in Detective Comics?", "next": "founding_char_slam" },
-      { "id": "b", "text": "How did you pay for it all?", "next": "downfall_01" },
+      { "id": "b", "text": "How did you pay for it all?", "next": "downfall_start" },
       { "id": "c", "text": "Let's talk about something else.", "next": "intro_hub" }
     ]
   },
@@ -164,7 +164,7 @@
     "text": "Slam Bradley, a hard-fisted private eye. The idea was mine, or so I have always said, and the Cleveland boys brought him to life. I was prouder of him than I let on.",
     "mood": "proud",
     "choices": [
-      { "id": "a", "text": "How did you pay for it all?", "next": "downfall_01" },
+      { "id": "a", "text": "How did you pay for it all?", "next": "downfall_start" },
       { "id": "b", "text": "Let's talk about something else.", "next": "intro_hub" }
     ]
   }
