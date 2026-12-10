@@ -1,61 +1,58 @@
 [
   {
-    "id": "downfall_01",
+    "id": "downfall_start",
     "topic": "downfall",
     "type": "line",
-    "text": "By 1936 the books were selling, but the returns and the printing bills ran ahead of us. A debt is a siege, friend. It only tightens.",
+    "text": "Debt, mostly. By 1936 the books were selling, but the returns and the printing bills ran ahead of us. A debt is a siege, friend. It only tightens.",
     "mood": "guarded",
     "onEnter": { "unlockTopics": ["legacy"] },
     "choices": [
-      { "id": "a", "text": "Who did you owe?", "next": "downfall_02" },
+      { "id": "a", "text": "Who did you owe?", "next": "downfall_donenfeld" },
       { "id": "b", "text": "What do you mean by returns?", "next": "downfall_05" },
       { "id": "c", "text": "Let's talk about something else.", "next": "intro_hub" }
     ]
   },
   {
-    "id": "downfall_02",
+    "id": "downfall_donenfeld",
     "topic": "downfall",
     "type": "line",
     "text": "Donenfeld printed my books and carried my debts. When I needed money for Detective Comics, he offered it, at the price of a partnership. I signed. A man with creditors at the door does not haggle long.",
     "mood": "guarded",
-    "choices": [
-      { "id": "a", "text": "That sounds like you had no real choice.", "next": "downfall_03", "effects": { "rapport": 10 } },
-      {
-        "id": "b",
-        "text": "So you made a bad business deal?",
-        "next": "downfall_03b",
-        "effects": { "rapport": -10, "setFlags": ["challengedBusiness"] }
-      },
-      {
-        "id": "c",
-        "text": "How did it end?",
-        "next": "downfall_04",
-        "conditions": { "minRapport": 60 }
-      },
-      {
-        "id": "d",
-        "text": "Was Donenfeld a crook?",
-        "next": "downfall_02c",
-        "effects": { "rapport": -15, "setFlags": ["accusedDonenfeld"] }
-      }
+        "choices": [
+      { "id": "a", "text": "That sounds like you had no real choice.", "next": "downfall_partnership", "effects": { "rapport": 10 } },
+      { "id": "b", "text": "So you made a bad business deal?", "next": "downfall_03b", "effects": { "rapport": -10 } },
+      { "id": "c", "text": "How did it end?", "next": "downfall_04", "conditions": { "minRapport": 60 } },
+      { "id": "d", "text": "Was Donenfeld a crook?", "next": "downfall_donenfeld_deflect", "effects": { "rapport": -15 } }
     ]
   },
   {
-    "id": "downfall_02c",
+    "id": "downfall_donenfeld_deflect",
     "topic": "downfall",
     "type": "line",
     "text": "I don't care to discuss Mr. Donenfeld with strangers. Ask me something else.",
     "mood": "guarded",
     "choices": [
-      { "id": "a", "text": "Then how did it end?", "next": "downfall_03c" },
+      { "id": "a", "text": "Sorry, that was out of line.", "next": "downfall_donenfeld_forgiven", "effects": { "rapport": 5 } },
+      { "id": "b", "text": "Then how did it end?", "next": "downfall_03c" },
+      { "id": "c", "text": "Let's talk about something else.", "next": "intro_hub" }
+    ]
+  },
+  {
+    "id": "downfall_donenfeld_forgiven",
+    "topic": "downfall",
+    "type": "line",
+    "text": "Apology accepted. Just don't expect me to call him a saint either.",
+    "mood": "guarded",
+    "choices": [
+      { "id": "a", "text": "So how did it end?", "next": "downfall_03c" },
       { "id": "b", "text": "Let's talk about something else.", "next": "intro_hub" }
     ]
   },
   {
-    "id": "downfall_03",
+    "id": "downfall_partnership",
     "topic": "downfall",
     "type": "line",
-    "text": "So Detective Comics, Inc. was born, with Donenfeld and his accountant, Jack Liebowitz, as my partners. I had the ideas. They had the ledgers.",
+    "text": "Not much of one. Detective Comics, Inc. had three partners on paper: me, Donenfeld and his accountant, Jack Liebowitz. I had the ideas. They had the ledgers.",
     "mood": "guarded",
     "choices": [
       { "id": "a", "text": "What happened in the end?", "next": "downfall_03c" },
@@ -129,7 +126,7 @@
     "mood": "guarded",
     "choices": [
       { "id": "a", "text": "Couldn't you cut your costs?", "next": "downfall_06" },
-      { "id": "b", "text": "Who did you owe?", "next": "downfall_02" }
+      { "id": "b", "text": "Who did you owe?", "next": "downfall_donenfeld" }
     ]
   },
   {
@@ -146,7 +143,7 @@
         "next": "downfall_06b",
         "effects": { "rapport": -5, "setFlags": ["challengedPay"] }
       },
-      { "id": "c", "text": "Who did you owe?", "next": "downfall_02" }
+      { "id": "c", "text": "Who did you owe?", "next": "downfall_donenfeld" }
     ]
   },
   {
@@ -156,7 +153,7 @@
     "text": "Should have. I had a printer's bill in one hand, an artist's bill in the other, and money for one of them. You choose, and you live with it.",
     "mood": "angry",
     "choices": [
-      { "id": "a", "text": "Who held the printer's bill?", "next": "downfall_02" }
+      { "id": "a", "text": "Who held the printer's bill?", "next": "downfall_donenfeld" }
     ]
   },
   {
@@ -166,7 +163,7 @@
     "text": "Word gets around. A publisher who pays slowly gets fewer pages, and later ones. It's a siege with the wells running dry.",
     "mood": "guarded",
     "choices": [
-      { "id": "a", "text": "Who did you owe?", "next": "downfall_02" },
+      { "id": "a", "text": "Who did you owe?", "next": "downfall_donenfeld" },
       { "id": "b", "text": "Let's talk about something else.", "next": "intro_hub" }
     ]
   },

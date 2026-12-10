@@ -71,13 +71,13 @@
   { "intent": "ask_company", "keywords": ["national allied", "company name", "what was your company called", "1934"], "target": "founding_company" },
   { "intent": "ask_risk", "keywords": ["risk", "risky", "gamble", "dealers"], "target": "founding_risk" },
 
-  { "intent": "ask_debts", "keywords": ["debt", "debts", "owe", "money", "bankrupt", "bankruptcy"], "target": "downfall_01" },
+  { "intent": "ask_debts", "keywords": ["debt", "debts", "owe", "bankrupt", "bankruptcy"], "target": "downfall_start" },
 
   { "intent": "ask_lost_company", "keywords": ["lose your company", "lost your company", "lost the company", "forced out", "locked out"], "target": "downfall_03c" },
   { "intent": "ask_returns", "keywords": ["returns", "unsold", "newsstand", "sales"], "target": "downfall_05" },
   { "intent": "ask_liebowitz", "keywords": ["liebowitz", "accountant"], "target": "downfall_03d" },
   { "intent": "ask_afterwards", "keywords": ["afterwards", "battle shield", "america can win", "later life"], "target": "downfall_08" },
-  { "intent": "ask_donenfeld", "keywords": ["donenfeld", "liebowitz", "partner", "partnership"], "target": "downfall_02" },
+    { "intent": "ask_donenfeld", "keywords": ["donenfeld", "partner", "partnership"], "target": "downfall_donenfeld" },
   { "intent": "ask_lockout_warm", "keywords": ["cuba", "cruise", "locked", "lockout", "lawyers"], "target": "downfall_04", "conditions": { "minRapport": 60 } },
   { "intent": "ask_lockout_cold", "keywords": ["cuba", "cruise", "locked", "lockout", "lawyers"], "target": "downfall_03c", "conditions": { "maxRapport": 59 } },
 
