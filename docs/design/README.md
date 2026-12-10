@@ -4,7 +4,7 @@
 
 [Original wireframes and mockups (PDF)](The_Majors_Desk_Complete_Designs.pdf) · [Original Penpot design](The_Majors_Desk.penpot)
 
-See also the [persona](persona.md) and [conversation schema](schema.md).
+See also the [persona](persona.md), [conversation schema](schema.md) and [system architecture diagram](architecture.png) ([SVG](architecture.svg)).
 
 ## Animated artwork
 
