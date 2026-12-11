@@ -3,7 +3,7 @@
     "id": "characters_menu",
     "topic": "legacy",
     "type": "line",
-    "text": "Heroes and scoundrels, whole clubs of them. My grandchildren keep me up to date, and I still look over the newsstand when nobody's watching. What would you like to hear about?",
+    "text": "There's no shortage of them, heroes and scoundrels both. Which shall it be?",
     "mood": "amused",
     "choices": [
       { "id": "a", "text": "The heroes.", "next": "characters_heroes_menu" },
@@ -45,22 +45,24 @@
     "mood": "bitter",
     "conditions": { "minRapport": 60 },
     "choices": [
-      { "id": "a", "text": "What about Batman?", "next": "characters_batman" },
-      { "id": "b", "text": "Do you have any regrets?", "next": "legacy_regrets", "effects": { "rapport": 5 } },
-      { "id": "c", "text": "Tell me more about Superman's world.", "next": "characters_superman_world" }
+      { "id": "a", "text": "Tell me more about Superman's world.", "next": "characters_superman_world" },
+      { "id": "b", "text": "What about Batman?", "next": "characters_batman" },
+      { "id": "c", "text": "Let's talk about other characters.", "next": "characters_menu" },
+      { "id": "d", "text": "I've heard enough about heroes.", "next": "legacy_moving_on" }
     ]
   },
   {
     "id": "characters_superman_deflect",
     "topic": "legacy",
     "type": "line",
-    "text": "Superman is a sore subject, friend. Perhaps when I know you a little better.",
+    "text": "Superman? A fine character, and a sore subject. How he came to make somebody else's fortune is a story I keep for friends.",
     "mood": "guarded",
     "conditions": { "maxRapport": 59 },
     "choices": [
-      { "id": "a", "text": "What about Batman?", "next": "characters_batman" },
-      { "id": "b", "text": "Do you have any regrets?", "next": "legacy_regrets" },
-      { "id": "c", "text": "Tell me about the other heroes instead.", "next": "characters_heroes_menu" }
+      { "id": "a", "text": "Tell me about Superman's world, then.", "next": "characters_superman_world" },
+      { "id": "b", "text": "What about Batman?", "next": "characters_batman" },
+      { "id": "c", "text": "Let's talk about other characters.", "next": "characters_menu" },
+      { "id": "d", "text": "I've heard enough about heroes.", "next": "legacy_moving_on" }
     ]
   },
   {
@@ -73,32 +75,33 @@
       { "id": "a", "text": "Where does he come from?", "next": "characters_krypton" },
       { "id": "b", "text": "Who are his friends?", "next": "characters_superman_friends" },
       { "id": "c", "text": "Who are his enemies?", "next": "characters_superman_villains" },
-      { "id": "d", "text": "Where does he go to get away?", "next": "characters_fortress" },
-      { "id": "e", "text": "Let's talk about other characters.", "next": "characters_menu" }
+      { "id": "d", "text": "Where does he go to get away?", "next": "characters_fortress" }
     ]
   },
   {
     "id": "characters_krypton",
     "topic": "legacy",
     "type": "line",
-    "text": "A planet called Krypton, about to explode. His father put the baby in a rocket and sent him here, and a farm couple raised him as their own. Every orphan reading that felt ten feet tall.",
+    "text": "Superman comes from a planet called Krypton, about to explode. His father put the baby in a rocket and sent him here, and a farm couple raised him as their own. Every orphan reading that felt ten feet tall.",
     "mood": "warm",
     "choices": [
       { "id": "a", "text": "And kryptonite?", "next": "characters_kryptonite" },
-      { "id": "b", "text": "Who are his friends?", "next": "characters_superman_friends" },
-      { "id": "c", "text": "Back to Superman's world.", "next": "characters_superman_world" },
-      { "id": "d", "text": "Does he have any family?", "next": "characters_supergirl" }
+      { "id": "b", "text": "Does he have any family?", "next": "characters_supergirl" },
+      { "id": "c", "text": "Let's talk about other characters.", "next": "characters_menu" },
+      { "id": "d", "text": "I've heard enough about heroes.", "next": "legacy_moving_on" }
     ]
   },
   {
     "id": "characters_kryptonite",
     "topic": "legacy",
     "type": "line",
-    "text": "A piece of his old planet, glowing green, and the one thing that can knock him flat. Every hero needs a weakness, or the story's over by page two. I'd have charged readers extra for it.",
+    "text": "A piece of Superman's old planet, glowing green, and the one thing that can knock him flat. Every hero needs a weakness, or the story's over by page two. I'd have charged readers extra for it.",
     "mood": "amused",
     "choices": [
       { "id": "a", "text": "Who are his enemies?", "next": "characters_superman_villains" },
-      { "id": "b", "text": "Back to Superman's world.", "next": "characters_superman_world" }
+      { "id": "b", "text": "Tell me more about Superman's world.", "next": "characters_superman_world" },
+      { "id": "c", "text": "Let's talk about other characters.", "next": "characters_menu" },
+      { "id": "d", "text": "I've heard enough about heroes.", "next": "legacy_moving_on" }
     ]
   },
   {
