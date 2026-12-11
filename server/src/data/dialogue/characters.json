@@ -99,7 +99,7 @@
     "mood": "amused",
     "choices": [
       { "id": "a", "text": "Who are his enemies?", "next": "characters_superman_villains" },
-      { "id": "b", "text": "Tell me more about Superman's world.", "next": "characters_superman_world" },
+      { "id": "b", "text": "Who are his friends?", "next": "characters_superman_friends" },
       { "id": "c", "text": "Let's talk about other characters.", "next": "characters_menu" },
       { "id": "d", "text": "I've heard enough about heroes.", "next": "legacy_moving_on" }
     ]
@@ -108,73 +108,90 @@
     "id": "characters_superman_friends",
     "topic": "legacy",
     "type": "line",
-    "text": "He works at the Daily Planet as Clark Kent, a mild fellow in spectacles. Lois Lane, a sharp lady reporter, the editor Perry White, and a cub photographer, Jimmy Olsen, who has his own comic now.",
+    "text": "Superman works at the Daily Planet as Clark Kent, a mild fellow in spectacles. His friends there are Lois Lane, a sharp lady reporter, the editor Perry White, and a cub photographer, Jimmy Olsen, who has his own comic now.",
     "mood": "warm",
     "choices": [
       { "id": "a", "text": "How does nobody recognise him?", "next": "characters_clark_kent" },
       { "id": "b", "text": "Who are his enemies?", "next": "characters_superman_villains" },
-      { "id": "c", "text": "Back to Superman's world.", "next": "characters_superman_world" }
+      { "id": "c", "text": "Let's talk about other characters.", "next": "characters_menu" },
+      { "id": "d", "text": "I've heard enough about heroes.", "next": "legacy_moving_on" }
     ]
   },
   {
     "id": "characters_clark_kent",
     "topic": "legacy",
     "type": "line",
-    "text": "A pair of spectacles and a stoop. That's the whole disguise. In the Army we'd have spotted him in a minute. But a good story asks you to believe one big thing, and readers are glad to.",
+    "text": "Clark Kent is Superman with a pair of spectacles and a stoop. In the Army we'd have spotted him in a minute. But a good story asks you to believe one big thing, and readers are glad to.",
     "mood": "amused",
     "choices": [
-      { "id": "a", "text": "Who are his enemies?", "next": "characters_superman_villains" },
-      { "id": "b", "text": "Back to Superman's world.", "next": "characters_superman_world" }
+      { "id": "a", "text": "Where does Superman go to get away?", "next": "characters_fortress" },
+      { "id": "b", "text": "Who are his enemies?", "next": "characters_superman_villains" },
+      { "id": "c", "text": "Let's talk about other characters.", "next": "characters_menu" },
+      { "id": "d", "text": "I've heard enough about heroes.", "next": "legacy_moving_on" }
     ]
   },
   {
     "id": "characters_fortress",
     "topic": "legacy",
     "type": "line",
-    "text": "A Fortress of Solitude at the North Pole, they tell me, with a whole city shrunk inside a bottle, called Kandor. And a dog from Krypton, Krypto, in a cape. A dog in a cape! I've seen everything now.",
+    "text": "Superman has a Fortress of Solitude at the North Pole, they tell me, with a whole city shrunk inside a bottle, called Kandor, and a dog from Krypton in a cape, called Krypto. A dog in a cape! I've seen everything now.",
     "mood": "amused",
     "choices": [
       { "id": "a", "text": "Who shrank the city?", "next": "characters_brainiac" },
-      { "id": "b", "text": "Back to Superman's world.", "next": "characters_superman_world" }
+      { "id": "b", "text": "Where does he come from?", "next": "characters_krypton" },
+      { "id": "c", "text": "Let's talk about other characters.", "next": "characters_menu" },
+      { "id": "d", "text": "I've heard enough about heroes.", "next": "legacy_moving_on" }
     ]
   },
   {
     "id": "characters_supergirl",
     "topic": "legacy",
     "type": "line",
-    "text": "A cousin, Supergirl, arrived around 1959, and there was a Superboy before her. They breed heroes on that planet the way we bred cavalry horses.",
+    "text": "Superman has a cousin, Supergirl, who arrived in 1959. They breed heroes on that planet the way we bred cavalry horses.",
     "mood": "amused",
     "choices": [
-      { "id": "a", "text": "Who are Superman's enemies?", "next": "characters_luthor" },
-      { "id": "b", "text": "Let's talk about other characters.", "next": "characters_menu" }
+      { "id": "a", "text": "So who is Superboy?", "next": "characters_superboy" },
+      { "id": "b", "text": "Who are his enemies?", "next": "characters_superman_villains" },
+      { "id": "c", "text": "Let's talk about other characters.", "next": "characters_menu" },
+      { "id": "d", "text": "I've heard enough about heroes.", "next": "legacy_moving_on" }
     ]
   },
   {
     "id": "characters_superboy",
     "topic": "legacy",
     "type": "line",
-    "text": "Superman as a boy, in More Fun, 1945. My magazine, the Cleveland boys' hero, and not a dime of it mine.",
-    "mood": "bitter",
+    "text": "Superboy is Superman himself, as a boy growing up in Smallville. He started in More Fun, one of my old magazines, in 1945, and moved over to Adventure Comics a year later. He's been the star there ever since.",
+    "mood": "warm",
     "choices": [
-      { "id": "a", "text": "What about Adventure Comics?", "next": "characters_sandman" },
-      { "id": "b", "text": "Let's talk about other characters.", "next": "characters_menu" }
+      { "id": "a", "text": "What else was in Adventure Comics?", "next": "characters_sandman" },
+      { "id": "b", "text": "Let's talk about other characters.", "next": "characters_menu" },
+      { "id": "c", "text": "I've heard enough about heroes.", "next": "legacy_moving_on" }
     ]
   },
   {
     "id": "characters_superman_villains",
     "topic": "legacy",
     "type": "line",
-    "text": "Plenty to choose from. A bald genius, an imp who talks backwards, a thinking machine, a crooked copy of the man himself, and a few clowns who fight with toys. Pick your scoundrel.",
+    "text": "Plenty to choose from. A bald genius, a thinking machine, and a crooked copy of the man himself. Pick your scoundrel.",
     "mood": "proud",
     "choices": [
-      { "id": "a", "text": "Lex Luthor", "next": "characters_luthor" },
+       { "id": "a", "text": "Lex Luthor", "next": "characters_luthor" },
+      { "id": "b", "text": "Brainiac", "next": "characters_brainiac" },
+      { "id": "c", "text": "Bizarro", "next": "characters_bizarro" },
+      { "id": "d", "text": "Are there any more?", "next": "characters_superman_villains_more" }
+    ]
+  },
+  {
+    "id": "characters_superman_villains_more",
+    "topic": "legacy",
+    "type": "line",
+    "text": "The odder ones. An imp from another dimension, the very first villain Superman ever had, a pair of clowns with trick toys, and a prison full of crooks from his old planet.",
+    "mood": "amused",
+    "choices": [
+      { "id": "a", "text": "Mister Mxyzptlk", "next": "characters_mxyzptlk" },
       { "id": "b", "text": "The Ultra-Humanite", "next": "characters_ultra_humanite" },
-      { "id": "c", "text": "Mister Mxyzptlk", "next": "characters_mxyzptlk" },
-      { "id": "d", "text": "Brainiac", "next": "characters_brainiac" },
-      { "id": "e", "text": "Bizarro", "next": "characters_bizarro" },
-      { "id": "f", "text": "The Toyman and the Prankster", "next": "characters_toyman" },
-      { "id": "g", "text": "The Phantom Zone", "next": "characters_phantom_zone" },
-      { "id": "h", "text": "Back to Superman's world.", "next": "characters_superman_world" }
+      { "id": "c", "text": "The Toyman and the Prankster", "next": "characters_toyman" },
+      { "id": "d", "text": "General Zod and the Phantom Zone", "next": "characters_phantom_zone" }
     ]
   },
   {
