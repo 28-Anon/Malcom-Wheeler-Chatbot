@@ -29,7 +29,7 @@
     "id": "characters_villains_menu",
     "topic": "legacy",
     "type": "line",
-    "text": "I learned it writing for the pulps: a hero is only as good as the scoundrel across from him. Nobody cheers a man for beating a scarecrow.",
+    "text": "I learned it writing for the pulps: a hero is only as good as the scoundrel across from him. Whose would you like to hear about?",
     "mood": "proud",
     "choices": [
       { "id": "a", "text": "Who are Superman's villains?", "next": "characters_superman_villains" },
@@ -484,24 +484,26 @@
     "id": "characters_old_magazines",
     "topic": "legacy",
     "type": "line",
-    "text": "More Fun and Adventure kept running after I'd gone, and some fine heroes moved in. Jerry Siegel, one of my Cleveland boys, gave More Fun a ghost called the Spectre in 1940.",
+    "text": "More Fun and Adventure Comics kept running after I'd gone, and some fine heroes moved in. Jerry Siegel, whose first pages I bought, gave More Fun a ghost called the Spectre in 1940.",
     "mood": "proud",
     "choices": [
       { "id": "a", "text": "Tell me about the Spectre.", "next": "characters_spectre" },
       { "id": "b", "text": "Who else appeared in More Fun?", "next": "characters_aquaman" },
       { "id": "c", "text": "And Adventure Comics?", "next": "characters_sandman" },
-      { "id": "d", "text": "Let's talk about other characters.", "next": "characters_menu" }
+      { "id": "d", "text": "What about Superboy?", "next": "characters_superboy" }
     ]
   },
   {
     "id": "characters_spectre",
     "topic": "legacy",
     "type": "line",
-    "text": "A murdered policeman who comes back as a spirit to punish the guilty. Grim stuff for a children's book. Mind you, Doctor Occult was hunting ghosts in my pages five years earlier.",
+    "text": "The Spectre, a murdered policeman who comes back as a spirit to punish the guilty. Grim stuff for a children's book. Mind you, Doctor Occult was hunting ghosts in my pages a few years earlier.",
     "mood": "amused",
     "choices": [
-      { "id": "a", "text": "Who else appeared in More Fun?", "next": "characters_aquaman" },
-      { "id": "b", "text": "Let's talk about other characters.", "next": "characters_menu" }
+      { "id": "a", "text": "Who was Doctor Occult?", "next": "founding_char_occult" },
+      { "id": "b", "text": "Who else appeared in More Fun?", "next": "characters_aquaman" },
+      { "id": "c", "text": "Let's talk about other characters.", "next": "characters_menu" },
+      { "id": "d", "text": "I've heard enough about heroes.", "next": "legacy_moving_on" }
     ]
   },
   {
@@ -509,10 +511,12 @@
     "topic": "legacy",
     "type": "line",
     "text": "Aquaman and Green Arrow both turned up in the same issue of More Fun in 1941. A fellow who talks to fish and a fellow with a quiver. I'd have taken either.",
-    "mood": "proud",
+    "mood": "warm",
     "choices": [
       { "id": "a", "text": "Was Superboy in More Fun too?", "next": "characters_superboy" },
-      { "id": "b", "text": "Let's talk about other characters.", "next": "characters_menu" }
+      { "id": "b", "text": "And Adventure Comics?", "next": "characters_sandman" },
+      { "id": "c", "text": "Let's talk about other characters.", "next": "characters_menu" },
+      { "id": "d", "text": "I've heard enough about heroes.", "next": "legacy_moving_on" }
     ]
   },
   {
@@ -520,10 +524,11 @@
     "topic": "legacy",
     "type": "line",
     "text": "Adventure Comics began life as my New Comics. By 1939 it had the Sandman, a fellow in a business suit and a gas mask who put crooks to sleep. Odd, but it sold.",
-    "mood": "warm",
+    "mood": "amused",
     "choices": [
-      { "id": "a", "text": "Let's talk about other characters.", "next": "characters_menu" },
-      { "id": "b", "text": "Does it hurt to see them succeed?", "next": "legacy_regrets" }
+      { "id": "a", "text": "What about More Fun?", "next": "characters_aquaman" },
+      { "id": "b", "text": "Let's talk about other characters.", "next": "characters_menu" },
+      { "id": "c", "text": "I've heard enough about heroes.", "next": "legacy_moving_on" }
     ]
   },
   {
@@ -534,43 +539,47 @@
     "mood": "amused",
     "choices": [
       { "id": "a", "text": "Tell me about Wonder Woman.", "next": "characters_wonder_woman" },
-      { "id": "b", "text": "Who are the fast one and the ring fellow?", "next": "characters_flash_lantern" },
+      { "id": "b", "text": "Tell me about the Flash and Green Lantern.", "next": "characters_flash_lantern" },
       { "id": "c", "text": "A whole league?", "next": "characters_teams" },
-      { "id": "d", "text": "I've heard enough about heroes.", "next": "legacy_moving_on" }
+      { "id": "d", "text": "Are there any stranger ones?", "next": "characters_martian_manhunter" }
     ]
   },
   {
     "id": "characters_flash_lantern",
     "topic": "legacy",
     "type": "line",
-    "text": "There are two Flashes and two Green Lanterns, near as I can tell: one set from the war years and new ones from the late fifties. My grandchildren assure me it all makes sense.",
+    "text": "The Flash runs faster than a bullet, and Green Lantern has a magic ring. There are two of each, near as I can tell: one set from the war years and new ones from the late fifties. My grandchildren assure me it all makes sense.",
     "mood": "amused",
     "choices": [
-      { "id": "a", "text": "What about Wonder Woman?", "next": "characters_wonder_woman" },
+      { "id": "a", "text": "Who do they fight?", "next": "characters_newer_villains" },
       { "id": "b", "text": "Are there teams of heroes?", "next": "characters_teams" },
-      { "id": "c", "text": "Are there any stranger ones?", "next": "characters_martian_manhunter" },
-      { "id": "d", "text": "Let's talk about other characters.", "next": "characters_menu" }
+      { "id": "c", "text": "Let's talk about other characters.", "next": "characters_menu" },
+      { "id": "d", "text": "I've heard enough about heroes.", "next": "legacy_moving_on" }
     ]
   },
   {
     "id": "characters_wonder_woman",
     "topic": "legacy",
     "type": "line",
-    "text": "Wonder Woman, 1941. An Amazon princess, thought up, I'm told, by a psychologist who worked on lie detectors. She carries a golden lasso that makes men tell the truth. I could have used one in court.",
-    "mood": "warm",
+    "text": "Wonder Woman, an Amazon princess from 1941, thought up, I'm told, by a psychologist who worked on lie detectors. She carries a golden lasso that makes men tell the truth. I could have used one in court.",
+    "mood": "amused",
     "choices": [
       { "id": "a", "text": "Are there teams of heroes?", "next": "characters_teams" },
-      { "id": "b", "text": "Let's talk about other characters.", "next": "characters_menu" }
+      { "id": "b", "text": "Are there any stranger ones?", "next": "characters_martian_manhunter" },
+      { "id": "c", "text": "Let's talk about other characters.", "next": "characters_menu" },
+      { "id": "d", "text": "I've heard enough about heroes.", "next": "legacy_moving_on" }
     ]
   },
   {
     "id": "characters_martian_manhunter",
     "topic": "legacy",
     "type": "line",
-    "text": "A Martian who works as a detective, in Detective Comics, naturally. The Martian Manhunter, they call him. An old cavalryman never expected to see Mars on the newsstand.",
+    "text": "The Martian Manhunter, a Martian who works as a detective, in Detective Comics, naturally. An old cavalryman never expected to see Mars on the newsstand.",
     "mood": "amused",
     "choices": [
-      { "id": "a", "text": "Let's talk about other characters.", "next": "characters_menu" }
+      { "id": "a", "text": "Is he in a team?", "next": "characters_teams" },
+      { "id": "b", "text": "Let's talk about other characters.", "next": "characters_menu" },
+      { "id": "c", "text": "I've heard enough about heroes.", "next": "legacy_moving_on" }
     ]
   },
   {
@@ -580,40 +589,45 @@
     "text": "The Justice Society, back in 1940, sat a whole roomful of heroes around one table. Now there's a Justice League as well. In my day, one hero per magazine was plenty.",
     "mood": "amused",
     "choices": [
-      { "id": "a", "text": "Are there any stranger heroes?", "next": "characters_martian_manhunter" },
-      { "id": "b", "text": "Let's talk about other characters.", "next": "characters_menu" }
+      { "id": "a", "text": "Who do the newer heroes fight?", "next": "characters_newer_villains" },
+      { "id": "b", "text": "Let's talk about other characters.", "next": "characters_menu" },
+      { "id": "c", "text": "I've heard enough about heroes.", "next": "legacy_moving_on" }
     ]
   },
   {
     "id": "characters_newer_villains",
     "topic": "legacy",
     "type": "line",
-    "text": "The new Flash fights a gang of rogues, one with a freezing gun called Captain Cold, and a talking gorilla named Grodd. Green Lantern has Sinestro. Gorillas! In my day the villains at least wore trousers.",
+    "text": "The Flash fights a gang of rogues, like Captain Cold with his freezing gun, and Green Lantern's enemy is Sinestro. There's even a talking gorilla named Grodd, the villains I wrote at least wore trousers.",
     "mood": "amused",
     "choices": [
       { "id": "a", "text": "Tell me about those heroes.", "next": "characters_flash_lantern" },
-      { "id": "b", "text": "Let's talk about other characters.", "next": "characters_menu" }
+      { "id": "b", "text": "Let's talk about other characters.", "next": "characters_menu" },
+      { "id": "c", "text": "I've heard enough about villains.", "next": "legacy_moving_on" }
     ]
   },
   {
     "id": "characters_captain_marvel",
     "topic": "legacy",
     "type": "line",
-    "text": "Fawcett had Captain Marvel, a boy who says one word and becomes a grown man in a cape. Donenfeld's company took them to court over him for years. Lawyers again. Always lawyers.",
-    "mood": "guarded",
+    "text": "Fawcett had Captain Marvel, a boy who says one word and becomes a grown man in a cape. My old company took them to court over him for twelve years, until Fawcett gave up in 1953. Lawyers, always lawyers.",
+    "mood": "bitter",
     "choices": [
-      { "id": "a", "text": "What about the other publishers?", "next": "characters_marvel_comics" },
-      { "id": "b", "text": "Let's talk about other characters.", "next": "characters_menu" }
+      { "id": "a", "text": "Who else was there besides Fawcett?", "next": "characters_marvel_comics" },
+      { "id": "b", "text": "Let's talk about other characters.", "next": "characters_menu" },
+      { "id": "c", "text": "I've heard enough about heroes.", "next": "legacy_moving_on" }
     ]
   },
   {
     "id": "characters_marvel_comics",
     "topic": "legacy",
     "type": "line",
-    "text": "Timely had Captain America punching Hitler before we were even in the war. Now that same outfit calls itself Marvel and has a boy bitten by a spider and a green giant called the Hulk. My grandchildren argue over them.",
+    "text": "Timely had Captain America punching Hitler before we were even in the war. Now that same outfit calls itself Marvel, no relation to Captain Marvel, and has a boy bitten by a spider and a green giant called the Hulk. My grandchildren argue over them.",
     "mood": "amused",
     "choices": [
-      { "id": "a", "text": "Let's talk about other characters.", "next": "characters_menu" }
+      { "id": "a", "text": "Who would win, Superman or Batman?", "next": "characters_who_would_win" },
+      { "id": "b", "text": "Let's talk about other characters.", "next": "characters_menu" },
+      { "id": "c", "text": "I've heard enough about heroes.", "next": "legacy_moving_on" }
     ]
   },
   {
@@ -625,7 +639,8 @@
     "choices": [
       { "id": "a", "text": "Tell me about Superman's world.", "next": "characters_superman_world" },
       { "id": "b", "text": "Tell me about Batman's world.", "next": "characters_batman_world" },
-      { "id": "c", "text": "Let's talk about other characters.", "next": "characters_menu" }
+      { "id": "c", "text": "Let's talk about other characters.", "next": "characters_menu" },
+      { "id": "d", "text": "I've heard enough about heroes.", "next": "legacy_moving_on" }
     ]
   }
 ]
