@@ -32,7 +32,7 @@
       { "id": "b", "text": "What do you make of Superman?", "next": "legacy_char_superman_deflect", "conditions": { "maxRapport": 59 } },
       { "id": "c", "text": "What about Batman?", "next": "legacy_char_batman" },
       { "id": "d", "text": "Do you have any regrets?", "next": "legacy_02" },
-      { "id": "e", "text": "Tell me about the other heroes and villains.", "next": "legacy_04" }
+      { "id": "e", "text": "Tell me about the other heroes and villains.", "next": "legacy_heroes_menu" }
     ]
   },
   {
@@ -58,7 +58,7 @@
     "choices": [
       { "id": "a", "text": "What about Batman?", "next": "legacy_char_batman" },
       { "id": "b", "text": "Do you have any regrets?", "next": "legacy_02" },
-      { "id": "c", "text": "Tell me about the other heroes instead.", "next": "legacy_04" }
+      { "id": "c", "text": "Tell me about the other heroes instead.", "next": "legacy_heroes_menu" }
     ]
   },
   {
@@ -68,39 +68,49 @@
     "text": "Batman turned up in Detective Comics in 1939. My title, a year after I'd lost it.",
     "mood": "bitter",
     "choices": [
-      { "id": "a", "text": "What about the newer heroes?", "next": "legacy_char_later" },
-      { "id": "b", "text": "Do you have any regrets?", "next": "legacy_02" },
-      { "id": "c", "text": "Who is Robin?", "next": "legacy_08" },
-      { "id": "d", "text": "Who does Batman fight?", "next": "legacy_09" },
-      { "id": "e", "text": "Tell me about Batman's world.", "next": "legacy_batman_world" }
+      { "id": "a", "text": "Who does Batman fight?", "next": "legacy_batman_villains" },
+      { "id": "b", "text": "Who helps him?", "next": "legacy_batman_allies" },
+      { "id": "c", "text": "Where did he come from?", "next": "legacy_batman_origin" },
+      { "id": "d", "text": "What about the newer heroes?", "next": "legacy_char_later" }
     ]
   },
   {
     "id": "legacy_char_later",
     "topic": "legacy",
     "type": "line",
-    "text": "Wonder Woman? I know the name. My grandchildren tell me there's a whole league of them now. Back in my day, one hero per magazine was plenty.",
+    "text": "There's a whole league of them now. Wonder Woman, a fellow who runs faster than a bullet, another with a magic ring. I can barely keep the names straight.",
     "mood": "amused",
     "choices": [
-      { "id": "a", "text": "Tell me about the newer heroes.", "next": "legacy_12" },
-      { "id": "b", "text": "Tell me about Wonder Woman.", "next": "legacy_char_wonder" },
-      { "id": "c", "text": "Do you have any regrets?", "next": "legacy_02" }
+      { "id": "a", "text": "Tell me about Wonder Woman.", "next": "legacy_char_wonder" },
+      { "id": "b", "text": "Who are the fast one and the ring fellow?", "next": "legacy_12" },
+      { "id": "c", "text": "A whole league?", "next": "legacy_12b" },
+      { "id": "d", "text": "I've heard enough about heroes.", "next": "legacy_moving_on" }
     ]
   },
   {
-    "id": "legacy_04",
+    "id": "legacy_heroes_menu",
     "topic": "legacy",
     "type": "line",
     "text": "My grandchildren keep me well informed, and I still look over the newsstand when nobody's watching. Heroes, scoundrels, whole clubs of them. Where shall we start?",
     "mood": "amused",
     "choices": [
-      { "id": "a", "text": "The heroes who started in your magazines.", "next": "legacy_05" },
-      { "id": "b", "text": "Superman's world.", "next": "legacy_06" },
-      { "id": "c", "text": "Batman's world.", "next": "legacy_08" },
-      { "id": "d", "text": "The villains.", "next": "legacy_10" },
-      { "id": "e", "text": "The newer heroes and teams.", "next": "legacy_12" },
-      { "id": "f", "text": "Heroes from other publishers.", "next": "legacy_13" },
-      { "id": "g", "text": "That's enough about heroes.", "next": "legacy_14" }
+      { "id": "a", "text": "The heroes from your old magazines.", "next": "legacy_05" },
+      { "id": "b", "text": "Superman's world.", "next": "legacy_superman_world" },
+      { "id": "c", "text": "Batman's world.", "next": "legacy_batman_world" },
+      { "id": "d", "text": "The newer heroes.", "next": "legacy_char_later" }
+    ]
+  },
+  {
+    "id": "legacy_moving_on",
+    "topic": "legacy",
+    "type": "line",
+    "text": "Fair enough. I could talk about those fellows all day, and my grandchildren would tell you I do. What would you like instead?",
+    "mood": "amused",
+    "choices": [
+      { "id": "a", "text": "What about the villains?", "next": "legacy_villains_menu" },
+      { "id": "b", "text": "Are you proud of what they've become?", "next": "legacy_14" },
+      { "id": "c", "text": "Do you have any regrets?", "next": "legacy_02" },
+      { "id": "d", "text": "Let's talk about your life instead.", "next": "intro_hub" }
     ]
   },
   {
@@ -113,7 +123,7 @@
       { "id": "a", "text": "Tell me about the Spectre.", "next": "legacy_char_spectre" },
       { "id": "b", "text": "Who else appeared in More Fun?", "next": "legacy_char_aquaman" },
       { "id": "c", "text": "And Adventure Comics?", "next": "legacy_char_sandman" },
-      { "id": "d", "text": "Let's talk about other characters.", "next": "legacy_04" }
+      { "id": "d", "text": "Let's talk about other characters.", "next": "legacy_heroes_menu" }
     ]
   },
   {
@@ -124,7 +134,7 @@
     "mood": "amused",
     "choices": [
       { "id": "a", "text": "Who else appeared in More Fun?", "next": "legacy_char_aquaman" },
-      { "id": "b", "text": "Let's talk about other characters.", "next": "legacy_04" }
+      { "id": "b", "text": "Let's talk about other characters.", "next": "legacy_heroes_menu" }
     ]
   },
   {
@@ -135,7 +145,7 @@
     "mood": "proud",
     "choices": [
       { "id": "a", "text": "Was Superboy in More Fun too?", "next": "legacy_char_superboy" },
-      { "id": "b", "text": "Let's talk about other characters.", "next": "legacy_04" }
+      { "id": "b", "text": "Let's talk about other characters.", "next": "legacy_heroes_menu" }
     ]
   },
   {
@@ -146,7 +156,7 @@
     "mood": "bitter",
     "choices": [
       { "id": "a", "text": "What about Adventure Comics?", "next": "legacy_char_sandman" },
-      { "id": "b", "text": "Let's talk about other characters.", "next": "legacy_04" }
+      { "id": "b", "text": "Let's talk about other characters.", "next": "legacy_heroes_menu" }
     ]
   },
   {
@@ -156,7 +166,7 @@
     "text": "Adventure Comics began life as my New Comics. By 1939 it had the Sandman, a fellow in a business suit and a gas mask who put crooks to sleep. Odd, but it sold.",
     "mood": "warm",
     "choices": [
-      { "id": "a", "text": "Let's talk about other characters.", "next": "legacy_04" },
+      { "id": "a", "text": "Let's talk about other characters.", "next": "legacy_heroes_menu" },
       { "id": "b", "text": "Does it hurt to see them succeed?", "next": "legacy_02" }
     ]
   },
@@ -169,7 +179,7 @@
     "choices": [
       { "id": "a", "text": "Does he have any family?", "next": "legacy_char_supergirl" },
       { "id": "b", "text": "Who are his enemies?", "next": "legacy_07" },
-      { "id": "c", "text": "Let's talk about other characters.", "next": "legacy_04" },
+      { "id": "c", "text": "Let's talk about other characters.", "next": "legacy_heroes_menu" },
       { "id": "d", "text": "Tell me everything about Superman's world.", "next": "legacy_superman_world" }
     ]
   },
@@ -181,7 +191,7 @@
     "mood": "amused",
     "choices": [
       { "id": "a", "text": "Who are Superman's enemies?", "next": "legacy_07" },
-      { "id": "b", "text": "Let's talk about other characters.", "next": "legacy_04" }
+      { "id": "b", "text": "Let's talk about other characters.", "next": "legacy_heroes_menu" }
     ]
   },
   {
@@ -192,8 +202,8 @@
     "mood": "amused",
     "choices": [
       { "id": "a", "text": "Does he have any other enemies?", "next": "legacy_char_mxyzptlk" },
-      { "id": "b", "text": "What makes a good villain?", "next": "legacy_10" },
-      { "id": "c", "text": "Let's talk about other characters.", "next": "legacy_04" },
+      { "id": "b", "text": "What makes a good villain?", "next": "legacy_villains_menu" },
+      { "id": "c", "text": "Let's talk about other characters.", "next": "legacy_heroes_menu" },
       { "id": "d", "text": "Tell me about all his villains.", "next": "legacy_superman_villains" }
     ]
   },
@@ -204,8 +214,8 @@
     "text": "An imp from another dimension called Mister Mxyzptlk, which I still can't pronounce. Then Brainiac, a thinking machine, and Bizarro, a backwards Superman. My grandson explained Bizarro to me twice.",
     "mood": "amused",
     "choices": [
-      { "id": "a", "text": "Let's talk about other characters.", "next": "legacy_04" },
-      { "id": "b", "text": "What makes a good villain?", "next": "legacy_10" }
+      { "id": "a", "text": "Let's talk about other characters.", "next": "legacy_heroes_menu" },
+      { "id": "b", "text": "What makes a good villain?", "next": "legacy_villains_menu" }
     ]
   },
   {
@@ -216,7 +226,7 @@
     "mood": "proud",
     "choices": [
       { "id": "a", "text": "Who does Batman fight?", "next": "legacy_09" },
-      { "id": "b", "text": "Let's talk about other characters.", "next": "legacy_04" },
+      { "id": "b", "text": "Let's talk about other characters.", "next": "legacy_heroes_menu" },
       { "id": "c", "text": "Tell me everything about Batman's world.", "next": "legacy_batman_world" }
     ]
   },
@@ -228,7 +238,7 @@
     "mood": "guarded",
     "choices": [
       { "id": "a", "text": "Are there any more?", "next": "legacy_09b" },
-      { "id": "b", "text": "Let's talk about other characters.", "next": "legacy_04" },
+      { "id": "b", "text": "Let's talk about other characters.", "next": "legacy_heroes_menu" },
       { "id": "c", "text": "Tell me about all of Batman's rogues.", "next": "legacy_batman_villains" }
     ]
   },
@@ -239,22 +249,21 @@
     "text": "Two-Face, a district attorney with half his face scarred, who flips a coin to decide his crimes. And the Riddler, who leaves clues because he can't help himself. A real crook would keep quiet.",
     "mood": "amused",
     "choices": [
-      { "id": "a", "text": "What makes a good villain?", "next": "legacy_10" },
-      { "id": "b", "text": "Let's talk about other characters.", "next": "legacy_04" }
+      { "id": "a", "text": "What makes a good villain?", "next": "legacy_villains_menu" },
+      { "id": "b", "text": "Let's talk about other characters.", "next": "legacy_heroes_menu" }
     ]
   },
   {
-    "id": "legacy_10",
+    "id": "legacy_villains_menu",
     "topic": "legacy",
     "type": "line",
     "text": "I learned it writing for the pulps: a hero is only as good as the scoundrel across from him. Nobody cheers a man for beating a scarecrow.",
     "mood": "proud",
     "choices": [
-      { "id": "a", "text": "Who are Superman's villains?", "next": "legacy_07" },
-      { "id": "b", "text": "Who are Batman's villains?", "next": "legacy_09" },
+      { "id": "a", "text": "Who are Superman's villains?", "next": "legacy_superman_villains" },
+      { "id": "b", "text": "Who are Batman's villains?", "next": "legacy_batman_villains" },
       { "id": "c", "text": "What about the newer heroes' villains?", "next": "legacy_10b" },
-      { "id": "d", "text": "Let's talk about other characters.", "next": "legacy_04" },
-      { "id": "e", "text": "Who would win, Superman or Batman?", "next": "legacy_who_would_win" }
+      { "id": "d", "text": "Who would win, Superman or Batman?", "next": "legacy_who_would_win" }
     ]
   },
   {
@@ -265,7 +274,7 @@
     "mood": "amused",
     "choices": [
       { "id": "a", "text": "Tell me about those heroes.", "next": "legacy_12" },
-      { "id": "b", "text": "Let's talk about other characters.", "next": "legacy_04" }
+      { "id": "b", "text": "Let's talk about other characters.", "next": "legacy_heroes_menu" }
     ]
   },
   {
@@ -278,7 +287,7 @@
       { "id": "a", "text": "What about Wonder Woman?", "next": "legacy_char_wonder" },
       { "id": "b", "text": "Are there teams of heroes?", "next": "legacy_12b" },
       { "id": "c", "text": "Are there any stranger ones?", "next": "legacy_char_manhunter" },
-      { "id": "d", "text": "Let's talk about other characters.", "next": "legacy_04" }
+      { "id": "d", "text": "Let's talk about other characters.", "next": "legacy_heroes_menu" }
     ]
   },
   {
@@ -289,7 +298,7 @@
     "mood": "warm",
     "choices": [
       { "id": "a", "text": "Are there teams of heroes?", "next": "legacy_12b" },
-      { "id": "b", "text": "Let's talk about other characters.", "next": "legacy_04" }
+      { "id": "b", "text": "Let's talk about other characters.", "next": "legacy_heroes_menu" }
     ]
   },
   {
@@ -300,7 +309,7 @@
     "mood": "amused",
     "choices": [
       { "id": "a", "text": "Are there any stranger heroes?", "next": "legacy_char_manhunter" },
-      { "id": "b", "text": "Let's talk about other characters.", "next": "legacy_04" }
+      { "id": "b", "text": "Let's talk about other characters.", "next": "legacy_heroes_menu" }
     ]
   },
   {
@@ -310,7 +319,7 @@
     "text": "A Martian who works as a detective, in Detective Comics, naturally. The Martian Manhunter, they call him. An old cavalryman never expected to see Mars on the newsstand.",
     "mood": "amused",
     "choices": [
-      { "id": "a", "text": "Let's talk about other characters.", "next": "legacy_04" }
+      { "id": "a", "text": "Let's talk about other characters.", "next": "legacy_heroes_menu" }
     ]
   },
   {
@@ -321,7 +330,7 @@
     "mood": "guarded",
     "choices": [
       { "id": "a", "text": "What about the other publishers?", "next": "legacy_13b" },
-      { "id": "b", "text": "Let's talk about other characters.", "next": "legacy_04" }
+      { "id": "b", "text": "Let's talk about other characters.", "next": "legacy_heroes_menu" }
     ]
   },
   {
@@ -331,7 +340,7 @@
     "text": "Timely had Captain America punching Hitler before we were even in the war. Now that same outfit calls itself Marvel and has a boy bitten by a spider and a green giant called the Hulk. My grandchildren argue over them.",
     "mood": "amused",
     "choices": [
-      { "id": "a", "text": "Let's talk about other characters.", "next": "legacy_04" }
+      { "id": "a", "text": "Let's talk about other characters.", "next": "legacy_heroes_menu" }
     ]
   },
   {
@@ -355,7 +364,7 @@
     "choices": [
       { "id": "a", "text": "What would you tell someone starting a company?", "next": "legacy_03" },
       { "id": "b", "text": "Let's talk about something else.", "next": "intro_hub" },
-      { "id": "c", "text": "Tell me about the heroes and villains.", "next": "legacy_04" }
+      { "id": "c", "text": "Tell me about the heroes and villains.", "next": "legacy_heroes_menu" }
     ]
   },
   {

@@ -10,7 +10,7 @@
       { "id": "b", "text": "Who are his friends?", "next": "legacy_superman_friends" },
       { "id": "c", "text": "Who are his enemies?", "next": "legacy_superman_villains" },
       { "id": "d", "text": "Where does he go to get away?", "next": "legacy_fortress" },
-      { "id": "e", "text": "Let's talk about other characters.", "next": "legacy_04" }
+      { "id": "e", "text": "Let's talk about other characters.", "next": "legacy_heroes_menu" }
     ]
   },
   {
@@ -176,7 +176,7 @@
       { "id": "b", "text": "Who helps him?", "next": "legacy_batman_allies" },
       { "id": "c", "text": "What gadgets does he have?", "next": "legacy_batman_gadgets" },
       { "id": "d", "text": "Who are his enemies?", "next": "legacy_batman_villains" },
-      { "id": "e", "text": "Let's talk about other characters.", "next": "legacy_04" }
+      { "id": "e", "text": "Let's talk about other characters.", "next": "legacy_heroes_menu" }
     ]
   },
   {
@@ -328,7 +328,7 @@
     "choices": [
       { "id": "a", "text": "Tell me about Superman's world.", "next": "legacy_superman_world" },
       { "id": "b", "text": "Tell me about Batman's world.", "next": "legacy_batman_world" },
-      { "id": "c", "text": "Let's talk about other characters.", "next": "legacy_04" }
+      { "id": "c", "text": "Let's talk about other characters.", "next": "legacy_heroes_menu" }
     ]
   }
 ]
