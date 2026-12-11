@@ -75,3 +75,49 @@ test("explains the problem when a question is too long, and won't send it", asyn
   await page.getByPlaceholder("Ask a question…").fill("Were you in the army?");
   await expect(page.getByRole("button", { name: "Send" })).toBeEnabled();
 });
+
+test("Notebook keeps the draft, includes the ending, and resets with the session", async ({ page }) => {
+  await beginInterview(page);
+  const button = (name: string) => page.getByRole("button", { name });
+  await button("Ask your own question").click();
+  const draft = page.getByPlaceholder("Ask a question…");
+  await draft.fill("Unsent question");
+  await button("Notebook").click();
+  await expect(page.getByRole("main")).toHaveCount(1);
+  await expect(page.getByRole("listitem")).toHaveCount(1);
+  await button("Read transcript").click();
+  await button("Return to interview").click();
+  await expect(draft).toHaveValue("Unsent question");
+  await button("Messages").click();
+  await button("Notebook").click();
+  await button("Return to messages").click();
+  await button("End conversation").click();
+  await button("Thank you for your time, Major.").click();
+  await button("Read your comic").click();
+  await expect(page.getByRole("listitem").last()).toContainText("that's enough for one day");
+  await button("Back to the ending").click();
+  await button("Start a new interview").click();
+  await expect(page.getByText("Come in, come in.")).toBeVisible();
+  await button("Notebook").click();
+  await expect(page.getByRole("listitem")).toHaveCount(1);
+});
+
+test("long questions reflow in large comic panels and the transcript", async ({ page }) => {
+  await beginInterview(page);
+  await page.getByRole("button", { name: "Ask your own question" }).click();
+  const question = "a".repeat(200);
+  await ask(page, question);
+  await expect(page.getByPlaceholder("Ask a question…")).toBeEnabled();
+  await page.getByRole("button", { name: "Notebook" }).click();
+  await page.getByRole("button", { name: "Increase text size" }).click();
+  for (const view of ["Comic", "Transcript"]) {
+    await page.getByRole("button", { name: view, exact: true }).click();
+    for (const width of [375, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      const caption = page.getByText(question, { exact: true });
+      await expect(caption).toBeVisible();
+      expect(await caption.evaluate(el => el.scrollWidth <= el.clientWidth && el.scrollHeight <= el.clientHeight)).toBe(true);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+    }
+  }
+});
