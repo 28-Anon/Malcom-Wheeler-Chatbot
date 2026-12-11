@@ -44,5 +44,7 @@ export type Speaker = "mwn" | "user";
 export interface ChatMessage {
   id: string;
   speaker: Speaker;
+  nodeId?: string;
+  mood?: Mood;
   text: string;
 }
