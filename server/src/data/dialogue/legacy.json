@@ -3,349 +3,80 @@
     "id": "legacy_death",
     "topic": "legacy",
     "type": "line",
-    "text": "The record ends in New York City on September 21, 1965.",
-    "mood": "neutral",
-    "choices": [
-      { "id": "a", "text": "Where were you born?", "next": "military_born" },
-      { "id": "b", "text": "Tell me about your legacy.", "next": "legacy_01" }
-    ]
-  },
-  {
-    "id": "legacy_01",
-    "topic": "legacy",
-    "type": "line",
-    "text": "I see the children with their comic books on the subway and I think: I built the road they're travelling on. Others collected the tolls.",
-    "mood": "bitter",
-    "choices": [
-      { "id": "a", "text": "What do you make of Superman?", "next": "legacy_char_superman", "conditions": { "minRapport": 60 } },
-      { "id": "b", "text": "What do you make of Superman?", "next": "legacy_char_superman_deflect", "conditions": { "maxRapport": 59 } },
-      { "id": "c", "text": "And Batman?", "next": "legacy_char_batman" },
-      { "id": "d", "text": "Do you have any regrets?", "next": "legacy_02" },
-      { "id": "e", "text": "Tell me about the other heroes and villains.", "next": "legacy_04" }
-    ]
-  },
-  {
-    "id": "legacy_char_superman",
-    "topic": "legacy",
-    "type": "line",
-    "text": "Superman. Those boys had been carrying that idea around for years. A few months more, and the strongest man in the world would have been working for me.",
-    "mood": "bitter",
-    "conditions": { "minRapport": 60 },
-    "choices": [
-      { "id": "a", "text": "And Batman?", "next": "legacy_char_batman" },
-      { "id": "b", "text": "Do you have any regrets?", "next": "legacy_02", "effects": { "rapport": 5 } },
-      { "id": "c", "text": "Tell me more about Superman's world.", "next": "legacy_06" }
-    ]
-  },
-  {
-    "id": "legacy_char_superman_deflect",
-    "topic": "legacy",
-    "type": "line",
-    "text": "I'd rather not talk about Superman. Ask me something else.",
-    "mood": "guarded",
-    "conditions": { "maxRapport": 59 },
-    "choices": [
-      { "id": "a", "text": "What about Batman?", "next": "legacy_char_batman" },
-      { "id": "b", "text": "Do you have any regrets?", "next": "legacy_02" },
-      { "id": "c", "text": "Tell me about the other heroes instead.", "next": "legacy_04" }
-    ]
-  },
-  {
-    "id": "legacy_char_batman",
-    "topic": "legacy",
-    "type": "line",
-    "text": "Batman turned up in Detective Comics in 1939. My title, a year after I'd lost it.",
-    "mood": "bitter",
-    "choices": [
-      { "id": "a", "text": "What about the newer heroes?", "next": "legacy_char_later" },
-      { "id": "b", "text": "Do you have any regrets?", "next": "legacy_02" },
-      { "id": "c", "text": "Who is Robin?", "next": "legacy_08" },
-      { "id": "d", "text": "Who does Batman fight?", "next": "legacy_09" }
-    ]
-  },
-  {
-    "id": "legacy_char_later",
-    "topic": "legacy",
-    "type": "line",
-    "text": "Wonder Woman? I know the name. My grandchildren tell me there's a whole league of them now. Back in my day, one hero per magazine was plenty.",
+    "text": "Die? I'm sitting right here, friend. Unless you know something I don't.",
     "mood": "amused",
     "choices": [
-      { "id": "a", "text": "Tell me about the newer heroes.", "next": "legacy_12" },
-      { "id": "b", "text": "Tell me about Wonder Woman.", "next": "legacy_char_wonder" },
-      { "id": "c", "text": "Do you have any regrets?", "next": "legacy_02" }
+      { "id": "a", "text": "You do. In New York, in September 1965.", "next": "legacy_death_told" },
+      { "id": "b", "text": "Never mind. How are you keeping?", "next": "intro_how_are_you" }
     ]
   },
   {
-    "id": "legacy_04",
+    "id": "legacy_death_told",
     "topic": "legacy",
     "type": "line",
-    "text": "My grandchildren keep me well informed, and I still look over the newsstand when nobody's watching. Heroes, scoundrels, whole clubs of them. Where shall we start?",
-    "mood": "amused",
-    "choices": [
-      { "id": "a", "text": "The heroes who started in your magazines.", "next": "legacy_05" },
-      { "id": "b", "text": "Superman's world.", "next": "legacy_06" },
-      { "id": "c", "text": "Batman's world.", "next": "legacy_08" },
-      { "id": "d", "text": "The villains.", "next": "legacy_10" },
-      { "id": "e", "text": "The newer heroes and teams.", "next": "legacy_12" },
-      { "id": "f", "text": "Heroes from other publishers.", "next": "legacy_13" },
-      { "id": "g", "text": "That's enough about heroes.", "next": "legacy_14" }
-    ]
-  },
-  {
-    "id": "legacy_05",
-    "topic": "legacy",
-    "type": "line",
-    "text": "More Fun and Adventure kept running after I'd gone, and some fine heroes moved in. Jerry Siegel, one of my Cleveland boys, gave More Fun a ghost called the Spectre in 1940.",
-    "mood": "proud",
-    "choices": [
-      { "id": "a", "text": "Tell me about the Spectre.", "next": "legacy_char_spectre" },
-      { "id": "b", "text": "Who else appeared in More Fun?", "next": "legacy_char_aquaman" },
-      { "id": "c", "text": "And Adventure Comics?", "next": "legacy_char_sandman" },
-      { "id": "d", "text": "Let's talk about other characters.", "next": "legacy_04" }
-    ]
-  },
-  {
-    "id": "legacy_char_spectre",
-    "topic": "legacy",
-    "type": "line",
-    "text": "A murdered policeman who comes back as a spirit to punish the guilty. Grim stuff for a children's book. Mind you, Doctor Occult was hunting ghosts in my pages five years earlier.",
-    "mood": "amused",
-    "choices": [
-      { "id": "a", "text": "Who else appeared in More Fun?", "next": "legacy_char_aquaman" },
-      { "id": "b", "text": "Let's talk about other characters.", "next": "legacy_04" }
-    ]
-  },
-  {
-    "id": "legacy_char_aquaman",
-    "topic": "legacy",
-    "type": "line",
-    "text": "Aquaman and Green Arrow both turned up in the same issue of More Fun in 1941. A fellow who talks to fish and a fellow with a quiver. I'd have taken either.",
-    "mood": "proud",
-    "choices": [
-      { "id": "a", "text": "Was Superboy in More Fun too?", "next": "legacy_char_superboy" },
-      { "id": "b", "text": "Let's talk about other characters.", "next": "legacy_04" }
-    ]
-  },
-  {
-    "id": "legacy_char_superboy",
-    "topic": "legacy",
-    "type": "line",
-    "text": "Superman as a boy, in More Fun, 1945. My magazine, the Cleveland boys' hero, and not a dime of it mine.",
-    "mood": "bitter",
-    "choices": [
-      { "id": "a", "text": "What about Adventure Comics?", "next": "legacy_char_sandman" },
-      { "id": "b", "text": "Let's talk about other characters.", "next": "legacy_04" }
-    ]
-  },
-  {
-    "id": "legacy_char_sandman",
-    "topic": "legacy",
-    "type": "line",
-    "text": "Adventure Comics began life as my New Comics. By 1939 it had the Sandman, a fellow in a business suit and a gas mask who put crooks to sleep. Odd, but it sold.",
+    "text": "Next autumn, then. Well. A soldier always knew the date would come for him one day. Better to hear it from a friend than a telegram. Let's not waste the time I have left. What else would you like to know?",
     "mood": "warm",
     "choices": [
-      { "id": "a", "text": "Let's talk about other characters.", "next": "legacy_04" },
-      { "id": "b", "text": "Does it hurt to see them succeed?", "next": "legacy_02" }
+      { "id": "a", "text": "Do you have any regrets?", "next": "legacy_regrets" },
+      { "id": "b", "text": "I'd like to ask questions about your life.", "next": "intro_hub" }
     ]
   },
   {
-    "id": "legacy_06",
+    "id": "legacy_start",
     "topic": "legacy",
     "type": "line",
-    "text": "Superman has a whole household now. A lady reporter, Lois Lane, forever trying to unmask him, and a green rock from his home planet that knocks him flat. Kryptonite, they call it.",
-    "mood": "neutral",
+    "text": "They're everywhere now. Superman, Batman, the whole parade, selling by the million under Donenfeld's name. I see children reading them on the subway and I think: I built the road they're travelling on. Others collected the tolls.",
+    "mood": "bitter",
     "choices": [
-      { "id": "a", "text": "Does he have any family?", "next": "legacy_char_supergirl" },
-      { "id": "b", "text": "Who are his enemies?", "next": "legacy_07" },
-      { "id": "c", "text": "Let's talk about other characters.", "next": "legacy_04" }
+      { "id": "a", "text": "What do you make of Superman?", "next": "characters_superman", "conditions": { "minRapport": 60 } },
+      { "id": "b", "text": "What do you make of Superman?", "next": "characters_superman_deflect", "conditions": { "maxRapport": 59 } },
+      { "id": "c", "text": "What about Batman?", "next": "characters_batman" },
+      { "id": "d", "text": "Do you have any regrets?", "next": "legacy_regrets" },
+      { "id": "e", "text": "Tell me about the other heroes and villains.", "next": "characters_menu" }
     ]
   },
   {
-    "id": "legacy_char_supergirl",
+    "id": "legacy_moving_on",
     "topic": "legacy",
     "type": "line",
-    "text": "A cousin, Supergirl, arrived around 1959, and there was a Superboy before her. They breed heroes on that planet the way we bred cavalry horses.",
+    "text": "Fair enough. I could talk about those fellows all day, and my grandchildren would tell you I do. What would you like instead?",
     "mood": "amused",
     "choices": [
-      { "id": "a", "text": "Who are Superman's enemies?", "next": "legacy_07" },
-      { "id": "b", "text": "Let's talk about other characters.", "next": "legacy_04" }
+      { "id": "a", "text": "What about the villains?", "next": "characters_villains_menu" },
+      { "id": "b", "text": "Are you proud of what they've become?", "next": "legacy_pride" },
+      { "id": "c", "text": "Do you have any regrets?", "next": "legacy_regrets" },
+      { "id": "d", "text": "Let's talk about your life instead.", "next": "intro_hub" }
     ]
   },
   {
-    "id": "legacy_07",
+    "id": "legacy_pride",
     "topic": "legacy",
     "type": "line",
-    "text": "Lex Luthor, chiefly. A scientist with more brains than scruples. When nobody can outpunch your hero, you need a villain who can outthink him.",
-    "mood": "amused",
-    "choices": [
-      { "id": "a", "text": "Does he have any other enemies?", "next": "legacy_char_mxyzptlk" },
-      { "id": "b", "text": "What makes a good villain?", "next": "legacy_10" },
-      { "id": "c", "text": "Let's talk about other characters.", "next": "legacy_04" }
-    ]
-  },
-  {
-    "id": "legacy_char_mxyzptlk",
-    "topic": "legacy",
-    "type": "line",
-    "text": "An imp from another dimension called Mister Mxyzptlk, which I still can't pronounce. Then Brainiac, a thinking machine, and Bizarro, a backwards Superman. My grandson explained Bizarro to me twice.",
-    "mood": "amused",
-    "choices": [
-      { "id": "a", "text": "Let's talk about other characters.", "next": "legacy_04" },
-      { "id": "b", "text": "What makes a good villain?", "next": "legacy_10" }
-    ]
-  },
-  {
-    "id": "legacy_08",
-    "topic": "legacy",
-    "type": "line",
-    "text": "A year after Batman came a boy partner, Robin, in 1940. Smart move. Every cavalry troop had a young bugler, and every boy reading wanted to be him.",
+    "text": "Proud? I'll say. Line all the heroes up and you'd have an army, and every one of them marches on ground I cleared in 1935. My name isn't on a single cover now, but nobody can take away that I was there first.",
     "mood": "proud",
     "choices": [
-      { "id": "a", "text": "Who does Batman fight?", "next": "legacy_09" },
-      { "id": "b", "text": "Let's talk about other characters.", "next": "legacy_04" }
-    ]
-  },
-  {
-    "id": "legacy_09",
-    "topic": "legacy",
-    "type": "line",
-    "text": "The Joker, chiefly. A grinning killer done up like a playing card. Then a cat burglar, Catwoman, and the Penguin, a crook in a top hat. Strange company for my old Detective title.",
-    "mood": "guarded",
-    "choices": [
-      { "id": "a", "text": "Are there any more?", "next": "legacy_09b" },
-      { "id": "b", "text": "Let's talk about other characters.", "next": "legacy_04" }
-    ]
-  },
-  {
-    "id": "legacy_09b",
-    "topic": "legacy",
-    "type": "line",
-    "text": "Two-Face, a district attorney with half his face scarred, who flips a coin to decide his crimes. And the Riddler, who leaves clues because he can't help himself. A real crook would keep quiet.",
-    "mood": "amused",
-    "choices": [
-      { "id": "a", "text": "What makes a good villain?", "next": "legacy_10" },
-      { "id": "b", "text": "Let's talk about other characters.", "next": "legacy_04" }
-    ]
-  },
-  {
-    "id": "legacy_10",
-    "topic": "legacy",
-    "type": "line",
-    "text": "I learned it writing for the pulps: a hero is only as good as the scoundrel across from him. Nobody cheers a man for beating a scarecrow.",
-    "mood": "proud",
-    "choices": [
-      { "id": "a", "text": "Who are Superman's villains?", "next": "legacy_07" },
-      { "id": "b", "text": "Who are Batman's villains?", "next": "legacy_09" },
-      { "id": "c", "text": "What about the newer heroes' villains?", "next": "legacy_10b" },
-      { "id": "d", "text": "Let's talk about other characters.", "next": "legacy_04" }
-    ]
-  },
-  {
-    "id": "legacy_10b",
-    "topic": "legacy",
-    "type": "line",
-    "text": "The new Flash fights a gang of rogues, one with a freezing gun called Captain Cold, and a talking gorilla named Grodd. Green Lantern has Sinestro. Gorillas! In my day the villains at least wore trousers.",
-    "mood": "amused",
-    "choices": [
-      { "id": "a", "text": "Tell me about those heroes.", "next": "legacy_12" },
-      { "id": "b", "text": "Let's talk about other characters.", "next": "legacy_04" }
-    ]
-  },
-  {
-    "id": "legacy_12",
-    "topic": "legacy",
-    "type": "line",
-    "text": "There are two Flashes and two Green Lanterns, near as I can tell: one set from the war years and new ones from the late fifties. My grandchildren assure me it all makes sense.",
-    "mood": "amused",
-    "choices": [
-      { "id": "a", "text": "What about Wonder Woman?", "next": "legacy_char_wonder" },
-      { "id": "b", "text": "Are there teams of heroes?", "next": "legacy_12b" },
-      { "id": "c", "text": "Are there any stranger ones?", "next": "legacy_char_manhunter" },
-      { "id": "d", "text": "Let's talk about other characters.", "next": "legacy_04" }
-    ]
-  },
-  {
-    "id": "legacy_char_wonder",
-    "topic": "legacy",
-    "type": "line",
-    "text": "Wonder Woman, 1941. An Amazon princess, thought up, I'm told, by a psychologist who worked on lie detectors. She carries a golden lasso that makes men tell the truth. I could have used one in court.",
-    "mood": "warm",
-    "choices": [
-      { "id": "a", "text": "Are there teams of heroes?", "next": "legacy_12b" },
-      { "id": "b", "text": "Let's talk about other characters.", "next": "legacy_04" }
-    ]
-  },
-  {
-    "id": "legacy_12b",
-    "topic": "legacy",
-    "type": "line",
-    "text": "The Justice Society, back in 1940, sat a whole roomful of heroes around one table. Now there's a Justice League as well. In my day, one hero per magazine was plenty.",
-    "mood": "amused",
-    "choices": [
-      { "id": "a", "text": "Are there any stranger heroes?", "next": "legacy_char_manhunter" },
-      { "id": "b", "text": "Let's talk about other characters.", "next": "legacy_04" }
-    ]
-  },
-  {
-    "id": "legacy_char_manhunter",
-    "topic": "legacy",
-    "type": "line",
-    "text": "A Martian who works as a detective, in Detective Comics, naturally. The Martian Manhunter, they call him. An old cavalryman never expected to see Mars on the newsstand.",
-    "mood": "amused",
-    "choices": [
-      { "id": "a", "text": "Let's talk about other characters.", "next": "legacy_04" }
-    ]
-  },
-  {
-    "id": "legacy_13",
-    "topic": "legacy",
-    "type": "line",
-    "text": "Fawcett had Captain Marvel, a boy who says one word and becomes a grown man in a cape. Donenfeld's company took them to court over him for years. Lawyers again. Always lawyers.",
-    "mood": "guarded",
-    "choices": [
-      { "id": "a", "text": "What about the other publishers?", "next": "legacy_13b" },
-      { "id": "b", "text": "Let's talk about other characters.", "next": "legacy_04" }
-    ]
-  },
-  {
-    "id": "legacy_13b",
-    "topic": "legacy",
-    "type": "line",
-    "text": "Timely had Captain America punching Hitler before we were even in the war. Now that same outfit calls itself Marvel and has a boy bitten by a spider and a green giant called the Hulk. My grandchildren argue over them.",
-    "mood": "amused",
-    "choices": [
-      { "id": "a", "text": "Let's talk about other characters.", "next": "legacy_04" }
-    ]
-  },
-  {
-    "id": "legacy_14",
-    "topic": "legacy",
-    "type": "line",
-    "text": "Count them all up and you have an army. Every one of them marches on ground I cleared in 1935. I'd like that remembered.",
-    "mood": "proud",
-    "choices": [
-      { "id": "a", "text": "Do you have any regrets?", "next": "legacy_02" },
+      { "id": "a", "text": "Do you have any regrets?", "next": "legacy_regrets" },
       { "id": "b", "text": "Thank you, Major. I think that's everything.", "next": "ending_goodbye" },
       { "id": "c", "text": "Let's talk about something else.", "next": "intro_hub" }
     ]
   },
   {
-    "id": "legacy_02",
+    "id": "legacy_regrets",
     "topic": "legacy",
     "type": "line",
     "text": "Regrets? I trusted the wrong partner. In the Army, at least, you know which side the enemy is on.",
     "mood": "bitter",
     "choices": [
-      { "id": "a", "text": "What would you tell someone starting a company?", "next": "legacy_03" },
+      { "id": "a", "text": "What would you tell someone starting a company?", "next": "legacy_advice" },
       { "id": "b", "text": "Let's talk about something else.", "next": "intro_hub" },
-      { "id": "c", "text": "Tell me about the heroes and villains.", "next": "legacy_04" }
+      { "id": "c", "text": "Thank you, Major. I think that's everything.", "next": "ending_goodbye" }
     ]
   },
   {
-    "id": "legacy_03",
+    "id": "legacy_advice",
     "topic": "legacy",
     "type": "line",
-    "text": "If you ever start a company, keep your own books and owe no man more than you can repay by Friday.",
+    "text": "Keep your own books, and never owe a man more than you can pay back by Friday. I learned both of those the expensive way.",
     "mood": "amused",
     "choices": [
       { "id": "a", "text": "Thank you, Major. I think that's everything.", "next": "ending_goodbye" },

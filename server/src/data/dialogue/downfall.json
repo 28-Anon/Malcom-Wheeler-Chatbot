@@ -89,7 +89,7 @@
         "next": "downfall_lockout",
         "conditions": { "minRapport": 60 }
       },
-      { "id": "b", "text": "What became of the company after you?", "next": "legacy_01" },
+      { "id": "b", "text": "What became of the company after you?", "next": "legacy_start" },
       { "id": "c", "text": "What did you do afterwards?", "next": "downfall_afterwards" },
       { "id": "d", "text": "Let's talk about something else.", "next": "intro_hub" }
     ]
@@ -114,7 +114,7 @@
     "conditions": { "minRapport": 60 },
     "onEnter": { "unlockTopics": ["legacy"], "setFlags": ["heardLockout"] },
     "choices": [
-      { "id": "a", "text": "Did you ever see Superman's success coming?", "next": "legacy_char_superman" },
+      { "id": "a", "text": "Did you ever see Superman's success coming?", "next": "characters_superman" },
       { "id": "b", "text": "Do you blame Donenfeld?", "next": "downfall_blame" },
       { "id": "c", "text": "What did you do afterwards?", "next": "downfall_afterwards" },
       { "id": "d", "text": "Let's talk about something else.", "next": "intro_hub" }
@@ -171,7 +171,7 @@
     "text": "I went back to the typewriter. I wrote about the war I could see coming: Battle Shield of the Republic, then America Can Win. An old cavalryman still has opinions about defending his country.",
     "mood": "proud",
     "choices": [
-      { "id": "a", "text": "Do you still think about the comics?", "next": "legacy_01" },
+      { "id": "a", "text": "Do you still think about the comics?", "next": "legacy_start" },
       { "id": "b", "text": "Let's talk about something else.", "next": "intro_hub" }
     ]
   },
@@ -183,7 +183,7 @@
     "mood": "bitter",
     "conditions": { "minRapport": 60 },
     "choices": [
-      { "id": "a", "text": "That's a fair way to see it. Do you have any regrets?", "next": "legacy_02", "effects": { "rapport": 5 } },
+      { "id": "a", "text": "That's a fair way to see it. Do you have any regrets?", "next": "legacy_regrets", "effects": { "rapport": 5 } },
       { "id": "b", "text": "Let's talk about something else.", "next": "intro_hub" }
     ]
   }

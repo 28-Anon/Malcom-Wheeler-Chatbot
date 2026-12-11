@@ -12,7 +12,7 @@ describe("dialogue data schemas", () => {
     const intent = {
       intent: "char_superman_warm",
       keywords: ["superman", "man of steel"],
-      target: "legacy_char_superman",
+      target: "characters_superman",
       conditions: { minRapport: 60 },
     };
 
