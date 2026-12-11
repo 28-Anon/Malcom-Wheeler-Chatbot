@@ -198,56 +198,60 @@
     "id": "characters_luthor",
     "topic": "legacy",
     "type": "line",
-    "text": "Lex Luthor. They say he and Superman were friends as boys, until a fire in his laboratory cost him every hair on his head. He's blamed Superman ever since. I've known generals who held grudges over less.",
+    "text": "Lex Luthor, Superman's worst enemy. They say the two were friends as boys, until a fire in Luthor's laboratory cost him every hair on his head, and he's blamed Superman ever since. I've known generals who held grudges over less.",
     "mood": "amused",
     "choices": [
       { "id": "a", "text": "Who else does Superman fight?", "next": "characters_superman_villains" },
-      { "id": "b", "text": "Who would win, Superman or Batman?", "next": "characters_who_would_win" },
-      { "id": "c", "text": "Back to Superman's world.", "next": "characters_superman_world" }
+      { "id": "b", "text": "Let's talk about other characters.", "next": "characters_menu" },
+      { "id": "c", "text": "I've heard enough about villains.", "next": "legacy_moving_on" }
     ]
   },
   {
     "id": "characters_ultra_humanite",
     "topic": "legacy",
     "type": "line",
-    "text": "The first real villain Superman had, back in 1939. A crippled scientist with the biggest brain in the world. Later they put that brain into the body of a film actress. Comics were stranger than the pulps, I'll give them that.",
+    "text": "The Ultra-Humanite, a scientist in a wheelchair with the biggest brain in the world, first fought Superman back in 1939. Later they put that brain into the body of a film actress. Comics were stranger than the pulps, I'll give them that.",
     "mood": "amused",
     "choices": [
       { "id": "a", "text": "Who else does Superman fight?", "next": "characters_superman_villains" },
-      { "id": "b", "text": "Back to Superman's world.", "next": "characters_superman_world" }
+      { "id": "b", "text": "Let's talk about other characters.", "next": "characters_menu" },
+      { "id": "c", "text": "I've heard enough about villains.", "next": "legacy_moving_on" }
     ]
   },
   {
     "id": "characters_mxyzptlk",
     "topic": "legacy",
     "type": "line",
-    "text": "Mister Mxyzptlk, an imp from another dimension who plays tricks for fun. The only way to send him home is to make him say his own name backwards. I can barely say it forwards.",
+    "text": "Mister Mxyzptlk, a little troublemaker from the fifth dimension who plays tricks for fun. The only way to send him home is to make him say his own name backwards. I can barely say it forwards.",
     "mood": "amused",
     "choices": [
       { "id": "a", "text": "Who else does Superman fight?", "next": "characters_superman_villains" },
-      { "id": "b", "text": "Back to Superman's world.", "next": "characters_superman_world" }
+      { "id": "b", "text": "Let's talk about other characters.", "next": "characters_menu" },
+      { "id": "c", "text": "I've heard enough about villains.", "next": "legacy_moving_on" }
     ]
   },
   {
     "id": "characters_brainiac",
     "topic": "legacy",
     "type": "line",
-    "text": "Brainiac, a thinking machine from space that shrinks whole cities and keeps them in bottles. That's how Kandor ended up in Superman's fortress. I collected stamps. This fellow collects cities.",
-    "mood": "guarded",
+    "text": "Brainiac, a thinking machine from space who goes about shrinking cities and bottling them up. I collected stamps. This fellow collects cities.",
+    "mood": "amused",
     "choices": [
       { "id": "a", "text": "Who else does Superman fight?", "next": "characters_superman_villains" },
-      { "id": "b", "text": "Back to Superman's world.", "next": "characters_superman_world" }
+      { "id": "b", "text": "Let's talk about other characters.", "next": "characters_menu" },
+      { "id": "c", "text": "I've heard enough about villains.", "next": "legacy_moving_on" }
     ]
   },
   {
     "id": "characters_bizarro",
     "topic": "legacy",
     "type": "line",
-    "text": "Bizarro is a copy of Superman that came out wrong, chalky and crooked. He lives on a square planet where everything is backwards: hello means goodbye, and good means bad. My grandson explained it to me twice.",
+    "text": "Bizarro is a copy of Superman that came out wrong, chalky and lopsided. He lives on a square planet where everything is backwards: hello means goodbye, and good means bad. My grandson explained it to me twice.",
     "mood": "amused",
     "choices": [
       { "id": "a", "text": "Who else does Superman fight?", "next": "characters_superman_villains" },
-      { "id": "b", "text": "Back to Superman's world.", "next": "characters_superman_world" }
+      { "id": "b", "text": "Let's talk about other characters.", "next": "characters_menu" },
+      { "id": "c", "text": "I've heard enough about villains.", "next": "legacy_moving_on" }
     ]
   },
   {
@@ -258,18 +262,20 @@
     "mood": "amused",
     "choices": [
       { "id": "a", "text": "Who else does Superman fight?", "next": "characters_superman_villains" },
-      { "id": "b", "text": "Back to Superman's world.", "next": "characters_superman_world" }
+      { "id": "b", "text": "Let's talk about other characters.", "next": "characters_menu" },
+      { "id": "c", "text": "I've heard enough about villains.", "next": "legacy_moving_on" }
     ]
   },
   {
     "id": "characters_phantom_zone",
     "topic": "legacy",
     "type": "line",
-    "text": "A sort of prison from his old planet, where criminals float about like ghosts, forever. One of them is a general called Zod. A soldier gone bad. Those are the ones to worry about, believe me.",
+    "text": "The Phantom Zone is a sort of prison from Krypton, where criminals float about like ghosts, forever. One of them is General Zod, a soldier gone bad. Those are the ones to worry about, believe me.",
     "mood": "guarded",
     "choices": [
       { "id": "a", "text": "Who else does Superman fight?", "next": "characters_superman_villains" },
-      { "id": "b", "text": "Back to Superman's world.", "next": "characters_superman_world" }
+      { "id": "b", "text": "Let's talk about other characters.", "next": "characters_menu" },
+      { "id": "c", "text": "I've heard enough about villains.", "next": "legacy_moving_on" }
     ]
   },
   {
