@@ -52,7 +52,7 @@
     "id": "legacy_pride",
     "topic": "legacy",
     "type": "line",
-    "text": "Count them all up and you have an army. Every one of them marches on ground I cleared in 1935. I'd like that remembered.",
+    "text": "Proud? I'll say. Line all the heroes up and you'd have an army, and every one of them marches on ground I cleared in 1935. My name isn't on a single cover now, but nobody can take away that I was there first.",
     "mood": "proud",
     "choices": [
       { "id": "a", "text": "Do you have any regrets?", "next": "legacy_regrets" },
@@ -69,14 +69,14 @@
     "choices": [
       { "id": "a", "text": "What would you tell someone starting a company?", "next": "legacy_advice" },
       { "id": "b", "text": "Let's talk about something else.", "next": "intro_hub" },
-      { "id": "c", "text": "Tell me about the heroes and villains.", "next": "characters_menu" }
+      { "id": "c", "text": "Thank you, Major. I think that's everything.", "next": "ending_goodbye" }
     ]
   },
   {
     "id": "legacy_advice",
     "topic": "legacy",
     "type": "line",
-    "text": "If you ever start a company, keep your own books and owe no man more than you can repay by Friday.",
+    "text": "Keep your own books, and never owe a man more than you can pay back by Friday. I learned both of those the expensive way.",
     "mood": "amused",
     "choices": [
       { "id": "a", "text": "Thank you, Major. I think that's everything.", "next": "ending_goodbye" },
