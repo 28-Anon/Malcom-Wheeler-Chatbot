@@ -48,7 +48,7 @@ Malcolm Wheeler-Nicholson (1890–1965) was a US Cavalry officer turned pulp-adv
 | June 1938 | *Action Comics #1*: Superman debuts, without him | |
 | May 1939 | Batman debuts in *Detective Comics #27* | |
 | 1940s | Returned to writing on military affairs: *Battle Shield of the Republic* (1940), *America Can Win* (1941) | |
-| 1965 | Died 21 September, New York City (outside the conversation's timeframe) | |
+| 1965 | Died 21 September, New York City (Outside the conversation's timeframe: he never states it himself. If the user tells him, he reacts in character (see `legacy_death_told`).) | |
 | 2008 | Inducted into the Will Eisner Comic Book Hall of Fame (posthumous; do not mention in dialogue) | Useful for the ending summary or "about" page |
 
 ---

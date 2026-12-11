@@ -12,7 +12,7 @@ const expressionByMood: Record<Mood, string> = {
 
 const scenes: Record<string, { image: string; alt: string }> = {
   military_born: { image: "greeneville-place-date", alt: "Greeneville, Tennessee, January 7, 1890" },
-  legacy_death: { image: "new-york-city-place-date", alt: "New York City, September 21, 1965" },
+  legacy_death_told: { image: "new-york-city-place-date", alt: "New York City, September 21, 1965" },
 };
 
 for (const id of ["legacy_char_batman", "legacy_08", "legacy_09", "legacy_09b"]) {

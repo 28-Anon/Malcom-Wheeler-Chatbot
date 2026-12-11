@@ -3,11 +3,22 @@
     "id": "legacy_death",
     "topic": "legacy",
     "type": "line",
-    "text": "The record ends in New York City on September 21, 1965.",
-    "mood": "neutral",
+    "text": "Die? I'm sitting right here, friend. Unless you know something I don't.",
+    "mood": "amused",
     "choices": [
-      { "id": "a", "text": "Where were you born?", "next": "military_born" },
-      { "id": "b", "text": "Tell me about your legacy.", "next": "legacy_01" }
+      { "id": "a", "text": "You do. In New York, in September 1965.", "next": "legacy_death_told" },
+      { "id": "b", "text": "Never mind. How are you keeping?", "next": "intro_how_are_you" }
+    ]
+  },
+  {
+    "id": "legacy_death_told",
+    "topic": "legacy",
+    "type": "line",
+    "text": "Next autumn, then. Well. A soldier always knew the date would come for him one day. Better to hear it from a friend than a telegram. Let's not waste the time I have left. What else would you like to know?",
+    "mood": "warm",
+    "choices": [
+      { "id": "a", "text": "How do you want to be remembered?", "next": "legacy_01" },
+      { "id": "b", "text": "Let's talk about something else.", "next": "intro_hub" }
     ]
   },
   {
@@ -34,7 +45,7 @@
     "choices": [
       { "id": "a", "text": "And Batman?", "next": "legacy_char_batman" },
       { "id": "b", "text": "Do you have any regrets?", "next": "legacy_02", "effects": { "rapport": 5 } },
-      { "id": "c", "text": "Tell me more about Superman's world.", "next": "legacy_06" }
+      { "id": "c", "text": "Tell me more about Superman's world.", "next": "legacy_superman_world" }
     ]
   },
   {
@@ -60,7 +71,8 @@
       { "id": "a", "text": "What about the newer heroes?", "next": "legacy_char_later" },
       { "id": "b", "text": "Do you have any regrets?", "next": "legacy_02" },
       { "id": "c", "text": "Who is Robin?", "next": "legacy_08" },
-      { "id": "d", "text": "Who does Batman fight?", "next": "legacy_09" }
+      { "id": "d", "text": "Who does Batman fight?", "next": "legacy_09" },
+      { "id": "e", "text": "Tell me about Batman's world.", "next": "legacy_batman_world" }
     ]
   },
   {
@@ -157,7 +169,8 @@
     "choices": [
       { "id": "a", "text": "Does he have any family?", "next": "legacy_char_supergirl" },
       { "id": "b", "text": "Who are his enemies?", "next": "legacy_07" },
-      { "id": "c", "text": "Let's talk about other characters.", "next": "legacy_04" }
+      { "id": "c", "text": "Let's talk about other characters.", "next": "legacy_04" },
+      { "id": "d", "text": "Tell me everything about Superman's world.", "next": "legacy_superman_world" }
     ]
   },
   {
@@ -180,7 +193,8 @@
     "choices": [
       { "id": "a", "text": "Does he have any other enemies?", "next": "legacy_char_mxyzptlk" },
       { "id": "b", "text": "What makes a good villain?", "next": "legacy_10" },
-      { "id": "c", "text": "Let's talk about other characters.", "next": "legacy_04" }
+      { "id": "c", "text": "Let's talk about other characters.", "next": "legacy_04" },
+      { "id": "d", "text": "Tell me about all his villains.", "next": "legacy_superman_villains" }
     ]
   },
   {
@@ -202,7 +216,8 @@
     "mood": "proud",
     "choices": [
       { "id": "a", "text": "Who does Batman fight?", "next": "legacy_09" },
-      { "id": "b", "text": "Let's talk about other characters.", "next": "legacy_04" }
+      { "id": "b", "text": "Let's talk about other characters.", "next": "legacy_04" },
+      { "id": "c", "text": "Tell me everything about Batman's world.", "next": "legacy_batman_world" }
     ]
   },
   {
@@ -213,7 +228,8 @@
     "mood": "guarded",
     "choices": [
       { "id": "a", "text": "Are there any more?", "next": "legacy_09b" },
-      { "id": "b", "text": "Let's talk about other characters.", "next": "legacy_04" }
+      { "id": "b", "text": "Let's talk about other characters.", "next": "legacy_04" },
+      { "id": "c", "text": "Tell me about all of Batman's rogues.", "next": "legacy_batman_villains" }
     ]
   },
   {
@@ -237,7 +253,8 @@
       { "id": "a", "text": "Who are Superman's villains?", "next": "legacy_07" },
       { "id": "b", "text": "Who are Batman's villains?", "next": "legacy_09" },
       { "id": "c", "text": "What about the newer heroes' villains?", "next": "legacy_10b" },
-      { "id": "d", "text": "Let's talk about other characters.", "next": "legacy_04" }
+      { "id": "d", "text": "Let's talk about other characters.", "next": "legacy_04" },
+      { "id": "e", "text": "Who would win, Superman or Batman?", "next": "legacy_who_would_win" }
     ]
   },
   {
