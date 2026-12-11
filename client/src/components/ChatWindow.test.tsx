@@ -274,7 +274,7 @@ describe("ChatWindow", () => {
     expect(items[2]).toHaveTextContent(mockReply.node.text);
     expect(screen.getByRole("button", { name: mockReply.choices[0].text })).toHaveFocus();
     const portrait = screen.getByRole("img", { name: /proud/ });
-    expect(portrait).toHaveAttribute("src", expect.stringContaining("excited-portrait.gif"));
+    expect(portrait).toHaveAttribute("src", expect.stringContaining("vintage-portrait.gif"));
     expect(portrait.closest("picture")?.querySelector("source")).toHaveAttribute(
       "media", "(prefers-reduced-motion: reduce)",
     );

@@ -173,7 +173,7 @@ export function ChatWindow() {
     );
   }
 
-  const portrait = <MalcolmPortrait nodeId={current?.transientReply ? undefined : current?.node.id}
+  const portrait = <MalcolmPortrait messages={messages} nodeId={current?.transientReply ? undefined : current?.node.id}
     mood={current?.node.mood ?? "neutral"} thinking={loading} />;
   const flashback = !loading && !current?.transientReply &&
     ["founding_01", "founding_what_started"].includes(current?.node.id ?? "");
