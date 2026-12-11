@@ -17,20 +17,20 @@
     "text": "Next autumn, then. Well. A soldier always knew the date would come for him one day. Better to hear it from a friend than a telegram. Let's not waste the time I have left. What else would you like to know?",
     "mood": "warm",
     "choices": [
-      { "id": "a", "text": "How do you want to be remembered?", "next": "legacy_01" },
-      { "id": "b", "text": "Let's talk about something else.", "next": "intro_hub" }
+      { "id": "a", "text": "Do you have any regrets?", "next": "legacy_02" },
+      { "id": "b", "text": "I'd like to ask questions about your life.", "next": "intro_hub" }
     ]
   },
   {
-    "id": "legacy_01",
+    "id": "legacy_start",
     "topic": "legacy",
     "type": "line",
-    "text": "I see the children with their comic books on the subway and I think: I built the road they're travelling on. Others collected the tolls.",
+    "text": "They're everywhere now. Superman, Batman, the whole parade, selling by the million under Donenfeld's name. I see children reading them on the subway and I think: I built the road they're travelling on. Others collected the tolls.",
     "mood": "bitter",
     "choices": [
       { "id": "a", "text": "What do you make of Superman?", "next": "legacy_char_superman", "conditions": { "minRapport": 60 } },
       { "id": "b", "text": "What do you make of Superman?", "next": "legacy_char_superman_deflect", "conditions": { "maxRapport": 59 } },
-      { "id": "c", "text": "And Batman?", "next": "legacy_char_batman" },
+      { "id": "c", "text": "What about Batman?", "next": "legacy_char_batman" },
       { "id": "d", "text": "Do you have any regrets?", "next": "legacy_02" },
       { "id": "e", "text": "Tell me about the other heroes and villains.", "next": "legacy_04" }
     ]
@@ -39,11 +39,11 @@
     "id": "legacy_char_superman",
     "topic": "legacy",
     "type": "line",
-    "text": "Superman. Those boys had been carrying that idea around for years. A few months more, and the strongest man in the world would have been working for me.",
+    "text": "Superman? No one saw the success coming, not even the boys who drew him. They'd carried the idea around for years. If I'd held on a few months more, the strongest man in the world would have been working for me.",
     "mood": "bitter",
     "conditions": { "minRapport": 60 },
     "choices": [
-      { "id": "a", "text": "And Batman?", "next": "legacy_char_batman" },
+      { "id": "a", "text": "What about Batman?", "next": "legacy_char_batman" },
       { "id": "b", "text": "Do you have any regrets?", "next": "legacy_02", "effects": { "rapport": 5 } },
       { "id": "c", "text": "Tell me more about Superman's world.", "next": "legacy_superman_world" }
     ]
@@ -52,7 +52,7 @@
     "id": "legacy_char_superman_deflect",
     "topic": "legacy",
     "type": "line",
-    "text": "I'd rather not talk about Superman. Ask me something else.",
+    "text": "Superman is a sore subject, friend. Perhaps when I know you a little better.",
     "mood": "guarded",
     "conditions": { "maxRapport": 59 },
     "choices": [

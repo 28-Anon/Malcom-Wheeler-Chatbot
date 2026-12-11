@@ -89,7 +89,7 @@
         "next": "downfall_lockout",
         "conditions": { "minRapport": 60 }
       },
-      { "id": "b", "text": "What became of the company after you?", "next": "legacy_01" },
+      { "id": "b", "text": "What became of the company after you?", "next": "legacy_start" },
       { "id": "c", "text": "What did you do afterwards?", "next": "downfall_afterwards" },
       { "id": "d", "text": "Let's talk about something else.", "next": "intro_hub" }
     ]
@@ -171,7 +171,7 @@
     "text": "I went back to the typewriter. I wrote about the war I could see coming: Battle Shield of the Republic, then America Can Win. An old cavalryman still has opinions about defending his country.",
     "mood": "proud",
     "choices": [
-      { "id": "a", "text": "Do you still think about the comics?", "next": "legacy_01" },
+      { "id": "a", "text": "Do you still think about the comics?", "next": "legacy_start" },
       { "id": "b", "text": "Let's talk about something else.", "next": "intro_hub" }
     ]
   },
