@@ -215,7 +215,7 @@ These illustrative IDs show how choices link nodes.
     "conditions": { "minRapport": 60 },
     "onEnter": { "unlockTopics": ["legacy"], "setFlags": ["heardLockout"] },
     "choices": [
-      { "id": "a", "text": "Did you ever see Superman's success coming?", "next": "legacy_superman" },
+      { "id": "a", "text": "Did you ever see Superman's success coming?", "next": "characters_superman" },
       { "id": "b", "text": "Let's talk about something else.", "next": "intro_hub" }
     ]
   }

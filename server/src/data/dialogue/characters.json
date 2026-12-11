@@ -1,5 +1,31 @@
 [
   {
+    "id": "characters_menu",
+    "topic": "legacy",
+    "type": "line",
+    "text": "My grandchildren keep me well informed, and I still look over the newsstand when nobody's watching. Heroes, scoundrels, whole clubs of them. Where shall we start?",
+    "mood": "amused",
+    "choices": [
+      { "id": "a", "text": "The heroes from your old magazines.", "next": "characters_old_magazines" },
+      { "id": "b", "text": "Superman's world.", "next": "characters_superman_world" },
+      { "id": "c", "text": "Batman's world.", "next": "characters_batman_world" },
+      { "id": "d", "text": "The newer heroes.", "next": "characters_newer_heroes" }
+    ]
+  },
+  {
+    "id": "characters_villains_menu",
+    "topic": "legacy",
+    "type": "line",
+    "text": "I learned it writing for the pulps: a hero is only as good as the scoundrel across from him. Nobody cheers a man for beating a scarecrow.",
+    "mood": "proud",
+    "choices": [
+      { "id": "a", "text": "Who are Superman's villains?", "next": "characters_superman_villains" },
+      { "id": "b", "text": "Who are Batman's villains?", "next": "characters_batman_villains" },
+      { "id": "c", "text": "What about the newer heroes' villains?", "next": "characters_newer_villains" },
+      { "id": "d", "text": "Who would win, Superman or Batman?", "next": "characters_who_would_win" }
+    ]
+  },
+  {
     "id": "characters_superman",
     "topic": "legacy",
     "type": "line",
@@ -23,215 +49,6 @@
       { "id": "a", "text": "What about Batman?", "next": "characters_batman" },
       { "id": "b", "text": "Do you have any regrets?", "next": "legacy_regrets" },
       { "id": "c", "text": "Tell me about the other heroes instead.", "next": "characters_menu" }
-    ]
-  },
-  {
-    "id": "characters_batman",
-    "topic": "legacy",
-    "type": "line",
-    "text": "Batman turned up in Detective Comics in 1939. My title, a year after I'd lost it.",
-    "mood": "bitter",
-    "choices": [
-      { "id": "a", "text": "Who does Batman fight?", "next": "characters_batman_villains" },
-      { "id": "b", "text": "Who helps him?", "next": "characters_batman_allies" },
-      { "id": "c", "text": "Where did he come from?", "next": "characters_batman_origin" },
-      { "id": "d", "text": "What about the newer heroes?", "next": "characters_newer_heroes" }
-    ]
-  },
-  {
-    "id": "characters_newer_heroes",
-    "topic": "legacy",
-    "type": "line",
-    "text": "There's a whole league of them now. Wonder Woman, a fellow who runs faster than a bullet, another with a magic ring. I can barely keep the names straight.",
-    "mood": "amused",
-    "choices": [
-      { "id": "a", "text": "Tell me about Wonder Woman.", "next": "characters_wonder_woman" },
-      { "id": "b", "text": "Who are the fast one and the ring fellow?", "next": "characters_flash_lantern" },
-      { "id": "c", "text": "A whole league?", "next": "characters_teams" },
-      { "id": "d", "text": "I've heard enough about heroes.", "next": "legacy_moving_on" }
-    ]
-  },
-  {
-    "id": "characters_menu",
-    "topic": "legacy",
-    "type": "line",
-    "text": "My grandchildren keep me well informed, and I still look over the newsstand when nobody's watching. Heroes, scoundrels, whole clubs of them. Where shall we start?",
-    "mood": "amused",
-    "choices": [
-      { "id": "a", "text": "The heroes from your old magazines.", "next": "characters_old_magazines" },
-      { "id": "b", "text": "Superman's world.", "next": "characters_superman_world" },
-      { "id": "c", "text": "Batman's world.", "next": "characters_batman_world" },
-      { "id": "d", "text": "The newer heroes.", "next": "characters_newer_heroes" }
-    ]
-  },
-  {
-    "id": "characters_old_magazines",
-    "topic": "legacy",
-    "type": "line",
-    "text": "More Fun and Adventure kept running after I'd gone, and some fine heroes moved in. Jerry Siegel, one of my Cleveland boys, gave More Fun a ghost called the Spectre in 1940.",
-    "mood": "proud",
-    "choices": [
-      { "id": "a", "text": "Tell me about the Spectre.", "next": "characters_spectre" },
-      { "id": "b", "text": "Who else appeared in More Fun?", "next": "characters_aquaman" },
-      { "id": "c", "text": "And Adventure Comics?", "next": "characters_sandman" },
-      { "id": "d", "text": "Let's talk about other characters.", "next": "characters_menu" }
-    ]
-  },
-  {
-    "id": "characters_spectre",
-    "topic": "legacy",
-    "type": "line",
-    "text": "A murdered policeman who comes back as a spirit to punish the guilty. Grim stuff for a children's book. Mind you, Doctor Occult was hunting ghosts in my pages five years earlier.",
-    "mood": "amused",
-    "choices": [
-      { "id": "a", "text": "Who else appeared in More Fun?", "next": "characters_aquaman" },
-      { "id": "b", "text": "Let's talk about other characters.", "next": "characters_menu" }
-    ]
-  },
-  {
-    "id": "characters_aquaman",
-    "topic": "legacy",
-    "type": "line",
-    "text": "Aquaman and Green Arrow both turned up in the same issue of More Fun in 1941. A fellow who talks to fish and a fellow with a quiver. I'd have taken either.",
-    "mood": "proud",
-    "choices": [
-      { "id": "a", "text": "Was Superboy in More Fun too?", "next": "characters_superboy" },
-      { "id": "b", "text": "Let's talk about other characters.", "next": "characters_menu" }
-    ]
-  },
-  {
-    "id": "characters_superboy",
-    "topic": "legacy",
-    "type": "line",
-    "text": "Superman as a boy, in More Fun, 1945. My magazine, the Cleveland boys' hero, and not a dime of it mine.",
-    "mood": "bitter",
-    "choices": [
-      { "id": "a", "text": "What about Adventure Comics?", "next": "characters_sandman" },
-      { "id": "b", "text": "Let's talk about other characters.", "next": "characters_menu" }
-    ]
-  },
-  {
-    "id": "characters_sandman",
-    "topic": "legacy",
-    "type": "line",
-    "text": "Adventure Comics began life as my New Comics. By 1939 it had the Sandman, a fellow in a business suit and a gas mask who put crooks to sleep. Odd, but it sold.",
-    "mood": "warm",
-    "choices": [
-      { "id": "a", "text": "Let's talk about other characters.", "next": "characters_menu" },
-      { "id": "b", "text": "Does it hurt to see them succeed?", "next": "legacy_regrets" }
-    ]
-  },
-  {
-    "id": "characters_supergirl",
-    "topic": "legacy",
-    "type": "line",
-    "text": "A cousin, Supergirl, arrived around 1959, and there was a Superboy before her. They breed heroes on that planet the way we bred cavalry horses.",
-    "mood": "amused",
-    "choices": [
-      { "id": "a", "text": "Who are Superman's enemies?", "next": "characters_luthor" },
-      { "id": "b", "text": "Let's talk about other characters.", "next": "characters_menu" }
-    ]
-  },
-  {
-    "id": "characters_robin",
-    "topic": "legacy",
-    "type": "line",
-    "text": "A year after Batman came a boy partner, Robin, in 1940. Smart move. Every cavalry troop had a young bugler, and every boy reading wanted to be him.",
-    "mood": "proud",
-    "choices": [
-      { "id": "a", "text": "Who does Batman fight?", "next": "characters_batman_villains" },
-      { "id": "b", "text": "Let's talk about other characters.", "next": "characters_menu" },
-      { "id": "c", "text": "Tell me everything about Batman's world.", "next": "characters_batman_world" }
-    ]
-  },
-  {
-    "id": "characters_villains_menu",
-    "topic": "legacy",
-    "type": "line",
-    "text": "I learned it writing for the pulps: a hero is only as good as the scoundrel across from him. Nobody cheers a man for beating a scarecrow.",
-    "mood": "proud",
-    "choices": [
-      { "id": "a", "text": "Who are Superman's villains?", "next": "characters_superman_villains" },
-      { "id": "b", "text": "Who are Batman's villains?", "next": "characters_batman_villains" },
-      { "id": "c", "text": "What about the newer heroes' villains?", "next": "characters_newer_villains" },
-      { "id": "d", "text": "Who would win, Superman or Batman?", "next": "characters_who_would_win" }
-    ]
-  },
-  {
-    "id": "characters_newer_villains",
-    "topic": "legacy",
-    "type": "line",
-    "text": "The new Flash fights a gang of rogues, one with a freezing gun called Captain Cold, and a talking gorilla named Grodd. Green Lantern has Sinestro. Gorillas! In my day the villains at least wore trousers.",
-    "mood": "amused",
-    "choices": [
-      { "id": "a", "text": "Tell me about those heroes.", "next": "characters_flash_lantern" },
-      { "id": "b", "text": "Let's talk about other characters.", "next": "characters_menu" }
-    ]
-  },
-  {
-    "id": "characters_flash_lantern",
-    "topic": "legacy",
-    "type": "line",
-    "text": "There are two Flashes and two Green Lanterns, near as I can tell: one set from the war years and new ones from the late fifties. My grandchildren assure me it all makes sense.",
-    "mood": "amused",
-    "choices": [
-      { "id": "a", "text": "What about Wonder Woman?", "next": "characters_wonder_woman" },
-      { "id": "b", "text": "Are there teams of heroes?", "next": "characters_teams" },
-      { "id": "c", "text": "Are there any stranger ones?", "next": "characters_martian_manhunter" },
-      { "id": "d", "text": "Let's talk about other characters.", "next": "characters_menu" }
-    ]
-  },
-  {
-    "id": "characters_wonder_woman",
-    "topic": "legacy",
-    "type": "line",
-    "text": "Wonder Woman, 1941. An Amazon princess, thought up, I'm told, by a psychologist who worked on lie detectors. She carries a golden lasso that makes men tell the truth. I could have used one in court.",
-    "mood": "warm",
-    "choices": [
-      { "id": "a", "text": "Are there teams of heroes?", "next": "characters_teams" },
-      { "id": "b", "text": "Let's talk about other characters.", "next": "characters_menu" }
-    ]
-  },
-  {
-    "id": "characters_teams",
-    "topic": "legacy",
-    "type": "line",
-    "text": "The Justice Society, back in 1940, sat a whole roomful of heroes around one table. Now there's a Justice League as well. In my day, one hero per magazine was plenty.",
-    "mood": "amused",
-    "choices": [
-      { "id": "a", "text": "Are there any stranger heroes?", "next": "characters_martian_manhunter" },
-      { "id": "b", "text": "Let's talk about other characters.", "next": "characters_menu" }
-    ]
-  },
-  {
-    "id": "characters_martian_manhunter",
-    "topic": "legacy",
-    "type": "line",
-    "text": "A Martian who works as a detective, in Detective Comics, naturally. The Martian Manhunter, they call him. An old cavalryman never expected to see Mars on the newsstand.",
-    "mood": "amused",
-    "choices": [
-      { "id": "a", "text": "Let's talk about other characters.", "next": "characters_menu" }
-    ]
-  },
-  {
-    "id": "characters_captain_marvel",
-    "topic": "legacy",
-    "type": "line",
-    "text": "Fawcett had Captain Marvel, a boy who says one word and becomes a grown man in a cape. Donenfeld's company took them to court over him for years. Lawyers again. Always lawyers.",
-    "mood": "guarded",
-    "choices": [
-      { "id": "a", "text": "What about the other publishers?", "next": "characters_marvel_comics" },
-      { "id": "b", "text": "Let's talk about other characters.", "next": "characters_menu" }
-    ]
-  },
-  {
-    "id": "characters_marvel_comics",
-    "topic": "legacy",
-    "type": "line",
-    "text": "Timely had Captain America punching Hitler before we were even in the war. Now that same outfit calls itself Marvel and has a boy bitten by a spider and a green giant called the Hulk. My grandchildren argue over them.",
-    "mood": "amused",
-    "choices": [
-      { "id": "a", "text": "Let's talk about other characters.", "next": "characters_menu" }
     ]
   },
   {
@@ -304,6 +121,28 @@
     "choices": [
       { "id": "a", "text": "Who shrank the city?", "next": "characters_brainiac" },
       { "id": "b", "text": "Back to Superman's world.", "next": "characters_superman_world" }
+    ]
+  },
+  {
+    "id": "characters_supergirl",
+    "topic": "legacy",
+    "type": "line",
+    "text": "A cousin, Supergirl, arrived around 1959, and there was a Superboy before her. They breed heroes on that planet the way we bred cavalry horses.",
+    "mood": "amused",
+    "choices": [
+      { "id": "a", "text": "Who are Superman's enemies?", "next": "characters_luthor" },
+      { "id": "b", "text": "Let's talk about other characters.", "next": "characters_menu" }
+    ]
+  },
+  {
+    "id": "characters_superboy",
+    "topic": "legacy",
+    "type": "line",
+    "text": "Superman as a boy, in More Fun, 1945. My magazine, the Cleveland boys' hero, and not a dime of it mine.",
+    "mood": "bitter",
+    "choices": [
+      { "id": "a", "text": "What about Adventure Comics?", "next": "characters_sandman" },
+      { "id": "b", "text": "Let's talk about other characters.", "next": "characters_menu" }
     ]
   },
   {
@@ -402,6 +241,19 @@
     ]
   },
   {
+    "id": "characters_batman",
+    "topic": "legacy",
+    "type": "line",
+    "text": "Batman turned up in Detective Comics in 1939. My title, a year after I'd lost it.",
+    "mood": "bitter",
+    "choices": [
+      { "id": "a", "text": "Who does Batman fight?", "next": "characters_batman_villains" },
+      { "id": "b", "text": "Who helps him?", "next": "characters_batman_allies" },
+      { "id": "c", "text": "Where did he come from?", "next": "characters_batman_origin" },
+      { "id": "d", "text": "What about the newer heroes?", "next": "characters_newer_heroes" }
+    ]
+  },
+  {
     "id": "characters_batman_world",
     "topic": "legacy",
     "type": "line",
@@ -436,6 +288,18 @@
       { "id": "a", "text": "Is there a whole Bat-family?", "next": "characters_bat_family" },
       { "id": "b", "text": "Who are his enemies?", "next": "characters_batman_villains" },
       { "id": "c", "text": "Back to Batman's world.", "next": "characters_batman_world" }
+    ]
+  },
+  {
+    "id": "characters_robin",
+    "topic": "legacy",
+    "type": "line",
+    "text": "A year after Batman came a boy partner, Robin, in 1940. Smart move. Every cavalry troop had a young bugler, and every boy reading wanted to be him.",
+    "mood": "proud",
+    "choices": [
+      { "id": "a", "text": "Who does Batman fight?", "next": "characters_batman_villains" },
+      { "id": "b", "text": "Let's talk about other characters.", "next": "characters_menu" },
+      { "id": "c", "text": "Tell me everything about Batman's world.", "next": "characters_batman_world" }
     ]
   },
   {
@@ -553,6 +417,142 @@
     "choices": [
       { "id": "a", "text": "Who else does Batman fight?", "next": "characters_batman_villains" },
       { "id": "b", "text": "Back to Batman's world.", "next": "characters_batman_world" }
+    ]
+  },
+  {
+    "id": "characters_old_magazines",
+    "topic": "legacy",
+    "type": "line",
+    "text": "More Fun and Adventure kept running after I'd gone, and some fine heroes moved in. Jerry Siegel, one of my Cleveland boys, gave More Fun a ghost called the Spectre in 1940.",
+    "mood": "proud",
+    "choices": [
+      { "id": "a", "text": "Tell me about the Spectre.", "next": "characters_spectre" },
+      { "id": "b", "text": "Who else appeared in More Fun?", "next": "characters_aquaman" },
+      { "id": "c", "text": "And Adventure Comics?", "next": "characters_sandman" },
+      { "id": "d", "text": "Let's talk about other characters.", "next": "characters_menu" }
+    ]
+  },
+  {
+    "id": "characters_spectre",
+    "topic": "legacy",
+    "type": "line",
+    "text": "A murdered policeman who comes back as a spirit to punish the guilty. Grim stuff for a children's book. Mind you, Doctor Occult was hunting ghosts in my pages five years earlier.",
+    "mood": "amused",
+    "choices": [
+      { "id": "a", "text": "Who else appeared in More Fun?", "next": "characters_aquaman" },
+      { "id": "b", "text": "Let's talk about other characters.", "next": "characters_menu" }
+    ]
+  },
+  {
+    "id": "characters_aquaman",
+    "topic": "legacy",
+    "type": "line",
+    "text": "Aquaman and Green Arrow both turned up in the same issue of More Fun in 1941. A fellow who talks to fish and a fellow with a quiver. I'd have taken either.",
+    "mood": "proud",
+    "choices": [
+      { "id": "a", "text": "Was Superboy in More Fun too?", "next": "characters_superboy" },
+      { "id": "b", "text": "Let's talk about other characters.", "next": "characters_menu" }
+    ]
+  },
+  {
+    "id": "characters_sandman",
+    "topic": "legacy",
+    "type": "line",
+    "text": "Adventure Comics began life as my New Comics. By 1939 it had the Sandman, a fellow in a business suit and a gas mask who put crooks to sleep. Odd, but it sold.",
+    "mood": "warm",
+    "choices": [
+      { "id": "a", "text": "Let's talk about other characters.", "next": "characters_menu" },
+      { "id": "b", "text": "Does it hurt to see them succeed?", "next": "legacy_regrets" }
+    ]
+  },
+  {
+    "id": "characters_newer_heroes",
+    "topic": "legacy",
+    "type": "line",
+    "text": "There's a whole league of them now. Wonder Woman, a fellow who runs faster than a bullet, another with a magic ring. I can barely keep the names straight.",
+    "mood": "amused",
+    "choices": [
+      { "id": "a", "text": "Tell me about Wonder Woman.", "next": "characters_wonder_woman" },
+      { "id": "b", "text": "Who are the fast one and the ring fellow?", "next": "characters_flash_lantern" },
+      { "id": "c", "text": "A whole league?", "next": "characters_teams" },
+      { "id": "d", "text": "I've heard enough about heroes.", "next": "legacy_moving_on" }
+    ]
+  },
+  {
+    "id": "characters_flash_lantern",
+    "topic": "legacy",
+    "type": "line",
+    "text": "There are two Flashes and two Green Lanterns, near as I can tell: one set from the war years and new ones from the late fifties. My grandchildren assure me it all makes sense.",
+    "mood": "amused",
+    "choices": [
+      { "id": "a", "text": "What about Wonder Woman?", "next": "characters_wonder_woman" },
+      { "id": "b", "text": "Are there teams of heroes?", "next": "characters_teams" },
+      { "id": "c", "text": "Are there any stranger ones?", "next": "characters_martian_manhunter" },
+      { "id": "d", "text": "Let's talk about other characters.", "next": "characters_menu" }
+    ]
+  },
+  {
+    "id": "characters_wonder_woman",
+    "topic": "legacy",
+    "type": "line",
+    "text": "Wonder Woman, 1941. An Amazon princess, thought up, I'm told, by a psychologist who worked on lie detectors. She carries a golden lasso that makes men tell the truth. I could have used one in court.",
+    "mood": "warm",
+    "choices": [
+      { "id": "a", "text": "Are there teams of heroes?", "next": "characters_teams" },
+      { "id": "b", "text": "Let's talk about other characters.", "next": "characters_menu" }
+    ]
+  },
+  {
+    "id": "characters_martian_manhunter",
+    "topic": "legacy",
+    "type": "line",
+    "text": "A Martian who works as a detective, in Detective Comics, naturally. The Martian Manhunter, they call him. An old cavalryman never expected to see Mars on the newsstand.",
+    "mood": "amused",
+    "choices": [
+      { "id": "a", "text": "Let's talk about other characters.", "next": "characters_menu" }
+    ]
+  },
+  {
+    "id": "characters_teams",
+    "topic": "legacy",
+    "type": "line",
+    "text": "The Justice Society, back in 1940, sat a whole roomful of heroes around one table. Now there's a Justice League as well. In my day, one hero per magazine was plenty.",
+    "mood": "amused",
+    "choices": [
+      { "id": "a", "text": "Are there any stranger heroes?", "next": "characters_martian_manhunter" },
+      { "id": "b", "text": "Let's talk about other characters.", "next": "characters_menu" }
+    ]
+  },
+  {
+    "id": "characters_newer_villains",
+    "topic": "legacy",
+    "type": "line",
+    "text": "The new Flash fights a gang of rogues, one with a freezing gun called Captain Cold, and a talking gorilla named Grodd. Green Lantern has Sinestro. Gorillas! In my day the villains at least wore trousers.",
+    "mood": "amused",
+    "choices": [
+      { "id": "a", "text": "Tell me about those heroes.", "next": "characters_flash_lantern" },
+      { "id": "b", "text": "Let's talk about other characters.", "next": "characters_menu" }
+    ]
+  },
+  {
+    "id": "characters_captain_marvel",
+    "topic": "legacy",
+    "type": "line",
+    "text": "Fawcett had Captain Marvel, a boy who says one word and becomes a grown man in a cape. Donenfeld's company took them to court over him for years. Lawyers again. Always lawyers.",
+    "mood": "guarded",
+    "choices": [
+      { "id": "a", "text": "What about the other publishers?", "next": "characters_marvel_comics" },
+      { "id": "b", "text": "Let's talk about other characters.", "next": "characters_menu" }
+    ]
+  },
+  {
+    "id": "characters_marvel_comics",
+    "topic": "legacy",
+    "type": "line",
+    "text": "Timely had Captain America punching Hitler before we were even in the war. Now that same outfit calls itself Marvel and has a boy bitten by a spider and a green giant called the Hulk. My grandchildren argue over them.",
+    "mood": "amused",
+    "choices": [
+      { "id": "a", "text": "Let's talk about other characters.", "next": "characters_menu" }
     ]
   },
   {
