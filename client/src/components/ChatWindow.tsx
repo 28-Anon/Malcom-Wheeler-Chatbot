@@ -5,6 +5,7 @@ import { thinkingTime, waitToThink } from "../thinking";
 import { describeError, type ErrorNotice } from "../api/errors";
 import messagesStyles from "./Messages.module.css";
 import { ChoiceButtons } from "./ChoiceButtons";
+import { Notebook } from "./Notebook";
 import { EndingScreen } from "./EndingScreen";
 import { MalcolmPortrait } from "./MalcolmPortrait";
 import { MessagesLayout } from "./MessagesLayout";
@@ -16,8 +17,10 @@ import titleArt from "../assets/publishers-desk.webp";
 import "./Interview.css";
 
 /** Creates a chat message with a unique id. */
-function createMessage(speaker: ChatMessage["speaker"], text: string): ChatMessage {
-  return { id: crypto.randomUUID(), speaker, text };
+function createReply(response: DialogueResponse): ChatMessage {
+  const { id, text, mood } = response.node;
+  return { id: crypto.randomUUID(), speaker: "mwn", text, mood,
+    nodeId: response.transientReply ? undefined : id };
 }
 
 /**
@@ -63,7 +66,7 @@ export function ChatWindow() {
     try {
       const response = await startConversation();
       setCurrent(response);
-      setMessages([createMessage("mwn", response.node.text)]);
+      setMessages([createReply(response)]);
     } catch (failure) {
       setError(describeError(failure, false));
     } finally {
@@ -80,7 +83,7 @@ export function ChatWindow() {
     setLoading(true);
     setError(null);
     restoreFocus.current = true;
-    const sent = createMessage("user", userText);
+    const sent: ChatMessage = { id: crypto.randomUUID(), speaker: "user", text: userText };
     setMessages((previous) => [...previous, sent]);
     const started = Date.now();
     try {
@@ -88,7 +91,7 @@ export function ChatWindow() {
       // Malcolm "types" for a moment based on reply length, so replies don't appear instantly (#151)
       await waitToThink(thinkingTime(response.node.text), Date.now() - started);
       setCurrent(response);
-      setMessages((previous) => [...previous, createMessage("mwn", response.node.text)]);
+      setMessages((previous) => [...previous, createReply(response)]);
     } catch (failure) {
       // Take the unsent message back out, so sending it again doesn't show it twice
       setMessages((previous) => previous.filter((message) => message.id !== sent.id));
@@ -107,7 +110,7 @@ export function ChatWindow() {
       .then((response) => {
         if (cancelled) return;
         setCurrent(response);
-        setMessages([createMessage("mwn", response.node.text)]);
+        setMessages([createReply(response)]);
       })
       .catch((failure: unknown) => {
         if (!cancelled) setError(describeError(failure, false));
@@ -121,10 +124,25 @@ export function ChatWindow() {
     };
   }, []);
 
+  const [reading, setReading] = useState(false);
+  const opener = useRef<HTMLButtonElement | null>(null);
+  function openNotebook(event: React.MouseEvent<HTMLButtonElement>) {
+    opener.current = event.currentTarget;
+    setReading(true);
+  }
+  useEffect(() => {
+    if (!reading && opener.current) {
+      opener.current.focus();
+      opener.current = null;
+    }
+  }, [reading]);
+
+  const notebookButton = <button type="button" className="open-notebook" onClick={openNotebook}>Notebook</button>;
   const masthead = (
     <div className="desk-bar">
       <span className="desk-brand"><b aria-hidden="true">W</b> The Major’s Desk</span>
       <div className="desk-tools">
+        {reading ? <span className="book-current">Notebook</span> : notebookButton}
         <button aria-label="Dark mode" aria-pressed={scheme === "dark"}
           onClick={() => setScheme(scheme === "light" ? "dark" : "light")}>☾</button>
         <button aria-label="Decrease text size" disabled={fontSize <= 1} onClick={() => setFontSize(fontSize - .25)}>A−</button>
@@ -133,10 +151,24 @@ export function ChatWindow() {
     </div>
   );
 
+  const appearance = { colorScheme: scheme, fontSize: `${fontSize}em` };
+  // Keep the chat mounted so opening the notebook preserves unsent drafts.
+  const show = (chat: React.ReactNode) => (
+    <>
+      <div hidden={reading}>{chat}</div>
+      {reading && <main className="interview-shell" style={appearance}>
+        {masthead}
+        <Notebook messages={messages} topics={current?.state.topicsVisited ?? []}
+          large={fontSize > 1} onReturn={() => setReading(false)}
+          returnLabel={current?.state.ended ? "Back to the ending" : mode === "Messages" ? "Return to messages" : "Return to interview"} />
+      </main>}
+    </>
+  );
+
   if (current?.state.ended) {
-    return (
-      <main className="interview-shell" ref={main} style={{ colorScheme: scheme, fontSize: `${fontSize}em` }}>
-        <EndingScreen masthead={masthead} ending={current.node} state={current.state} messages={messages} onRestart={() => { setMode("Interview"); void begin(); }} />
+    return show(
+      <main className="interview-shell" ref={main} style={appearance}>
+        <EndingScreen onReadComic={openNotebook} masthead={masthead} ending={current.node} state={current.state} messages={messages} onRestart={() => { setMode("Interview"); void begin(); }} />
       </main>
     );
   }
@@ -175,13 +207,13 @@ export function ChatWindow() {
   </>;
 
   if (mode === "Messages") {
-    return <MessagesLayout ref={main} messages={messages} portrait={<>{tracker}{portrait}</>}
+    return show(<MessagesLayout notebook={notebookButton} ref={main} messages={messages} portrait={<>{tracker}{portrait}</>}
       status={status} suggestedReplies={choices} questionInput={current && <>{question}{endButton}</>}
-      onInterview={() => setMode("Interview")} />;
+      onInterview={() => setMode("Interview")} />);
   }
 
-  return (
-    <main ref={main} className="interview-shell" style={{ colorScheme: scheme, fontSize: `${fontSize}em` }}>
+  return show(
+    <main ref={main} className="interview-shell" style={appearance}>
       <header>
         {masthead}
         <div className="desk-edition">

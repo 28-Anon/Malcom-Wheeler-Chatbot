@@ -7,6 +7,7 @@ import type { ChatMessage, ClientState, NodeView } from "../types/dialogue";
 import { TOPIC_NAMES } from "../topics";
 
 interface EndingScreenProps {
+  onReadComic?: React.MouseEventHandler<HTMLButtonElement>;
   masthead?: ReactNode;
   messages?: ChatMessage[];
   ending: NodeView;
@@ -22,7 +23,7 @@ const titles: Record<string, string> = {
   ending_door_closed: "Door closed",
 };
 
-export function EndingScreen({ masthead, ending, state, messages = [], onRestart }: EndingScreenProps) {
+export function EndingScreen({ onReadComic, masthead, ending, state, messages = [], onRestart }: EndingScreenProps) {
   const heading = useRef<HTMLHeadingElement>(null);
   const [paused, setPaused] = useState(false);
   const transcript = useRef<HTMLHeadingElement>(null);
@@ -73,7 +74,7 @@ export function EndingScreen({ masthead, ending, state, messages = [], onRestart
             <ul>{state.topicsVisited.map(topic => <li key={topic}>{TOPIC_NAMES[topic]}</li>)}</ul>
           ) : <p>You did not explore any topics this time.</p>}
           {history.length > 0 && (
-            <button className="read-comic" onClick={() => transcript.current?.focus()}>
+            <button className="read-comic" onClick={onReadComic ?? (() => transcript.current?.focus())}>
               Read your comic <span aria-hidden="true">→</span>
             </button>
           )}
