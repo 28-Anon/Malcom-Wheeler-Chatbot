@@ -35,7 +35,7 @@ test("plays a full conversation with choices and a typed question, reaches an en
   await page.getByRole("button", { name: "End conversation" }).click();
   await expect(page.getByText(/Is that everything, then\?/)).toBeVisible();
   await page.getByRole("button", { name: "Thank you for your time, Major." }).click();
-  await expect(page.getByRole("heading", { name: "The interview is over" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Unfinished business", level: 1 })).toBeVisible();
 
   // 4. The conversation is still there to reread, with the explored topic listed
   const history = page.getByRole("log", { name: "Conversation" });
@@ -44,7 +44,7 @@ test("plays a full conversation with choices and a typed question, reaches an en
   await expect(page.getByRole("listitem").filter({ hasText: "Army career" }).last()).toBeVisible();
 
   // 5. Start again: back to the opening line, with no topics found
-  await page.getByRole("button", { name: "Start a new conversation" }).click();
+  await page.getByRole("button", { name: "Start a new interview" }).click();
   await expect(page.getByText("Come in, come in.")).toBeVisible();
   await expect(page.getByRole("heading", { name: /Topics discovered\s*0 of 5/ })).toBeVisible();
 });
@@ -60,7 +60,7 @@ test("works the same in the Messages view", async ({ page }) => {
 
   await page.getByRole("button", { name: "End conversation" }).click();
   await page.getByRole("button", { name: "Thank you for your time, Major." }).click();
-  await expect(page.getByRole("heading", { name: "The interview is over" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Unfinished business", level: 1 })).toBeVisible();
 });
 
 test("explains the problem when a question is too long, and won't send it", async ({ page }) => {
