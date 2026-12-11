@@ -15,7 +15,7 @@ const scenes: Record<string, { image: string; alt: string }> = {
   legacy_death_told: { image: "new-york-city-place-date", alt: "New York City, September 21, 1965" },
 };
 
-for (const id of ["legacy_char_batman", "legacy_08", "legacy_09", "legacy_09b"]) {
+for (const id of ["characters_batman", "characters_robin", "characters_batman_villains"]) {
   scenes[id] = { image: "batman-blink", alt: "Batman under the Bat-Signal" };
 }
 
