@@ -1,3 +1,4 @@
+import { ProfileMenu } from "./ProfileMenu";
 import { useEffect, useRef, useState } from "react";
 import type { ChatMessage, DialogueResponse } from "../types/dialogue";
 import { sendChoice, sendQuestion, startConversation } from "../api/client";
@@ -138,15 +139,30 @@ export function ChatWindow() {
   }, [reading]);
 
   const notebookButton = <button type="button" className="open-notebook" onClick={openNotebook}>Notebook</button>;
+  const appearanceControls = (
+    <>
+        <button aria-label="Dark mode" aria-pressed={scheme === "dark"}
+          onClick={() => setScheme(scheme === "light" ? "dark" : "light")}>☾</button>
+        <button aria-label="Decrease text size" disabled={fontSize <= 1} onClick={() => setFontSize(fontSize - .25)}>A−</button>
+        <button aria-label="Increase text size" disabled={fontSize >= 1.75} onClick={() => setFontSize(fontSize + .25)}>A+</button>
+    </>
+  );
+  const profile = (
+    <ProfileMenu scheme={scheme} size={fontSize} controls={appearanceControls}
+      onNotebook={button => {
+        if (!reading) {
+          opener.current = button;
+          setReading(true);
+        }
+      }} />
+  );
   const masthead = (
     <div className="desk-bar">
       <span className="desk-brand"><b aria-hidden="true">W</b> The Major’s Desk</span>
       <div className="desk-tools">
         {reading ? <span className="book-current">Notebook</span> : notebookButton}
-        <button aria-label="Dark mode" aria-pressed={scheme === "dark"}
-          onClick={() => setScheme(scheme === "light" ? "dark" : "light")}>☾</button>
-        <button aria-label="Decrease text size" disabled={fontSize <= 1} onClick={() => setFontSize(fontSize - .25)}>A−</button>
-        <button aria-label="Increase text size" disabled={fontSize >= 1.75} onClick={() => setFontSize(fontSize + .25)}>A+</button>
+        {profile}
+        {appearanceControls}
       </div>
     </div>
   );
@@ -207,7 +223,7 @@ export function ChatWindow() {
   </>;
 
   if (mode === "Messages") {
-    return show(<MessagesLayout notebook={notebookButton} ref={main} messages={messages} portrait={<>{tracker}{portrait}</>}
+    return show(<MessagesLayout notebook={<>{notebookButton}{profile}</>} ref={main} messages={messages} portrait={<>{tracker}{portrait}</>}
       status={status} suggestedReplies={choices} questionInput={current && <>{question}{endButton}</>}
       onInterview={() => setMode("Interview")} />);
   }
