@@ -3,7 +3,20 @@
     "id": "characters_menu",
     "topic": "legacy",
     "type": "line",
-    "text": "My grandchildren keep me well informed, and I still look over the newsstand when nobody's watching. Heroes, scoundrels, whole clubs of them. Where shall we start?",
+    "text": "Heroes and scoundrels, whole clubs of them. My grandchildren keep me up to date, and I still look over the newsstand when nobody's watching. What would you like to hear about?",
+    "mood": "amused",
+    "choices": [
+      { "id": "a", "text": "The heroes.", "next": "characters_heroes_menu" },
+      { "id": "b", "text": "The villains.", "next": "characters_villains_menu" },
+      { "id": "c", "text": "Were there heroes at other publishers?", "next": "characters_captain_marvel" },
+      { "id": "d", "text": "Who would win, Superman or Batman?", "next": "characters_who_would_win" }
+    ]
+  },
+  {
+    "id": "characters_heroes_menu",
+    "topic": "legacy",
+    "type": "line",
+    "text": "Plenty to choose from. Some started in my own magazines, and some I only know from the newsstand. Who would you like to hear about?",
     "mood": "amused",
     "choices": [
       { "id": "a", "text": "The heroes from your old magazines.", "next": "characters_old_magazines" },
@@ -21,8 +34,7 @@
     "choices": [
       { "id": "a", "text": "Who are Superman's villains?", "next": "characters_superman_villains" },
       { "id": "b", "text": "Who are Batman's villains?", "next": "characters_batman_villains" },
-      { "id": "c", "text": "What about the newer heroes' villains?", "next": "characters_newer_villains" },
-      { "id": "d", "text": "Who would win, Superman or Batman?", "next": "characters_who_would_win" }
+      { "id": "c", "text": "What about the newer heroes' villains?", "next": "characters_newer_villains" }
     ]
   },
   {
@@ -48,7 +60,7 @@
     "choices": [
       { "id": "a", "text": "What about Batman?", "next": "characters_batman" },
       { "id": "b", "text": "Do you have any regrets?", "next": "legacy_regrets" },
-      { "id": "c", "text": "Tell me about the other heroes instead.", "next": "characters_menu" }
+      { "id": "c", "text": "Tell me about the other heroes instead.", "next": "characters_heroes_menu" }
     ]
   },
   {

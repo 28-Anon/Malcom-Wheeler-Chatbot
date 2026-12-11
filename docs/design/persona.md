@@ -119,7 +119,7 @@ Malcolm Wheeler-Nicholson (1890–1965) was a US Cavalry officer turned pulp-adv
 
 ### 7.3a Character gallery (legacy section, added for #30)
 
-The legacy topic is the app's main exploration area. `characters_menu` is a gallery menu; every character below can also be reached by typing their name. He knows them second-hand: from his old titles (*More Fun*, *Adventure*, *Detective*), the newsstand, his grandchildren and the Fawcett lawsuit. He stays vague on plots and never claims credit.
+The legacy topic is the app's main exploration area. `characters_menu` splits into heroes, villains, other publishers and who would win; characters_heroes_menu is the hero gallery; every character below can also be reached by typing their name. He knows them second-hand: from his old titles (*More Fun*, *Adventure*, *Detective*), the newsstand, his grandchildren and the Fawcett lawsuit. He stays vague on plots and never claims credit.
 
 | Group | Characters (first appearance) | Node |
 |---|---|---|
