@@ -47,8 +47,9 @@
   { "intent": "char_scarecrow", "keywords": ["scarecrow"], "target": "characters_scarecrow" },
   { "intent": "char_other_rogues", "keywords": ["clayface", "mad hatter", "mr zero", "mister zero", "mr freeze", "mister freeze"], "target": "characters_other_rogues" },
   { "intent": "char_who_would_win", "keywords": ["who would win", "superman or batman", "batman or superman", "superman vs batman", "batman vs superman", "superman versus batman", "batman versus superman", "worlds finest", "vs", "versus", "fight each other", "stronger"], "target": "characters_who_would_win" },
+  { "intent": "ask_characters", "keywords": ["characters", "comic characters", "heroes and villains"], "target": "characters_menu" },
   { "intent": "ask_villains", "keywords": ["villain", "villains", "bad guys", "enemies", "scoundrels"], "target": "characters_villains_menu" },
-  { "intent": "ask_heroes", "keywords": ["heroes", "superhero", "superheroes", "characters"], "target": "characters_menu" },
+  { "intent": "ask_heroes", "keywords": ["heroes", "superhero", "superheroes"], "target": "characters_heroes_menu" },
 
   { "intent": "ask_who", "keywords": ["who are you", "your name", "introduce yourself"], "target": "intro_who" },
 

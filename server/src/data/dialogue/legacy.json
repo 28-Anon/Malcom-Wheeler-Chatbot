@@ -42,7 +42,7 @@
     "text": "Fair enough. I could talk about those fellows all day, and my grandchildren would tell you I do. What would you like instead?",
     "mood": "amused",
     "choices": [
-      { "id": "a", "text": "What about the villains?", "next": "characters_villains_menu" },
+      { "id": "a", "text": "More about the characters?", "next": "characters_menu" },
       { "id": "b", "text": "Are you proud of what they've become?", "next": "legacy_pride" },
       { "id": "c", "text": "Do you have any regrets?", "next": "legacy_regrets" },
       { "id": "d", "text": "Let's talk about your life instead.", "next": "intro_hub" }
