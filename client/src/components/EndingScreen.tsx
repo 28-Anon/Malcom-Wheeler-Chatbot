@@ -1,58 +1,89 @@
-import { MalcolmPortrait } from "./MalcolmPortrait";
-import { MessageList } from "./MessageList";
+import { useEffect, useRef, useState } from "react";
+import animation from "../assets/final-edition.gif";
+import still from "../assets/final-edition.png";
+import "./EndingScreen.css";
+import type { ReactNode } from "react";
 import type { ChatMessage, ClientState, NodeView } from "../types/dialogue";
 import { TOPIC_NAMES } from "../topics";
 
 interface EndingScreenProps {
+  masthead?: ReactNode;
+  messages?: ChatMessage[];
   ending: NodeView;
   state: ClientState;
   onRestart: () => void;
-  /** The conversation so far, kept on screen so the user can reread it (issue #64). */
-  messages?: ChatMessage[];
 }
 
-/**
- * Shown when the conversation ends. Displays Wheeler-Nicholson's closing line,
- * the topics the user explored, and a button to start again.
- * @param ending - The final line of the conversation.
- * @param state - Session state, used to list the topics the user visited.
- * @param onRestart - Called when the user chooses to start a new conversation.
- * @param messages - The conversation so far, shown above the summary (issue #64).
- */
-export function EndingScreen({ ending, state, onRestart, messages = [] }: EndingScreenProps) {
-  // The closing line is shown in the summary below, so leave it out of the history
+const titles: Record<string, string> = {
+  ending_reconciled: "Reconciled",
+  ending_almost: "Almost there",
+  ending_unfinished: "Unfinished business",
+  ending_curt: "A short farewell",
+  ending_door_closed: "Door closed",
+};
+
+export function EndingScreen({ masthead, ending, state, messages = [], onRestart }: EndingScreenProps) {
+  const heading = useRef<HTMLHeadingElement>(null);
+  const [paused, setPaused] = useState(false);
+  const transcript = useRef<HTMLHeadingElement>(null);
   const last = messages.at(-1);
   const history = last?.speaker === "mwn" && last.text === ending.text ? messages.slice(0, -1) : messages;
+  useEffect(() => {
+    heading.current?.focus({ preventScroll: true });
+    heading.current?.closest("section")?.scrollIntoView?.();
+  }, []);
 
   return (
     <>
-      {history.length > 0 && (
-        <section className="ending-history" aria-labelledby="ending-history-title">
-          <h2 id="ending-history-title">Your conversation</h2>
-          <MessageList messages={history} />
-        </section>
-      )}
-
-      <section className="ending-screen" aria-labelledby="ending-title">
-      <h2 id="ending-title">The interview is over</h2>
-      <MalcolmPortrait mood={ending.mood} />
-      <p className="ending-screen__line">{ending.text}</p>
-
-      <h3>Topics you explored</h3>
-      {state.topicsVisited.length > 0 ? (
-        <ul>
-          {state.topicsVisited.map((topic) => (
-            <li key={topic}>{TOPIC_NAMES[topic]}</li>
+    {history.length > 0 && (
+      <section className="comic-history" aria-labelledby="history-title">
+        <h2 id="history-title" ref={transcript} tabIndex={-1}>Your conversation</h2>
+        <ol role="log" aria-label="Conversation">
+          {history.map(message => (
+            <li key={message.id}>
+              <strong>{message.speaker === "user" ? "You" : "The Major"}</strong>
+              <p>{message.text}</p>
+            </li>
           ))}
-        </ul>
-      ) : (
-        <p>You did not explore any topics this time.</p>
-      )}
-
-      <button type="button" onClick={onRestart}>
-        Start a new conversation
-      </button>
+        </ol>
+        <button className="restart-interview" onClick={() => heading.current?.focus()}>Back to the ending</button>
       </section>
+    )}
+    <section className="final-edition" aria-labelledby="ending-title">
+      <header>{masthead}</header>
+      <div className="edition-rule"><span>Final edition</span><span>New York　/　1964</span></div>
+      <h1 id="ending-title" ref={heading} tabIndex={-1}>{titles[ending.id] ?? "The interview is over"}</h1>
+      <div className="final-grid">
+        <figure>
+          <picture>
+            <source media="(prefers-reduced-motion: reduce)" srcSet={still} />
+            <img width="768" height="768" src={paused ? still : animation}
+              alt="Malcolm reading a newspaper beside the window" />
+          </picture>
+          <figcaption>The end</figcaption>
+          <button className="motion-toggle" onClick={() => setPaused(!paused)}>
+            {paused ? "Play animation" : "Pause animation"}
+          </button>
+        </figure>
+        <div className="final-copy">
+          <h2>The Major　/　Last words</h2>
+          <blockquote>{ending.text}</blockquote>
+          <h2>Topics you explored</h2>
+          {state.topicsVisited.length ? (
+            <ul>{state.topicsVisited.map(topic => <li key={topic}>{TOPIC_NAMES[topic]}</li>)}</ul>
+          ) : <p>You did not explore any topics this time.</p>}
+          {history.length > 0 && (
+            <button className="read-comic" onClick={() => transcript.current?.focus()}>
+              Read your comic <span aria-hidden="true">→</span>
+            </button>
+          )}
+          <button className="restart-interview" onClick={onRestart}>
+            <span aria-hidden="true">↻ </span>Start a new interview
+          </button>
+        </div>
+      </div>
+      <footer className="desk-footer">THE MAJOR’S DESK　/　END OF INTERVIEW</footer>
+    </section>
     </>
   );
 }

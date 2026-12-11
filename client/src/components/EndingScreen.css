@@ -1,0 +1,74 @@
+.final-edition { overflow-wrap: anywhere; }
+.edition-rule, .final-copy h2 {
+  font: 700 .88em/1.4 "Desk Sans", sans-serif;
+  text-transform: uppercase;
+  color: var(--accent);
+  letter-spacing: .035em;
+}
+.edition-rule {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  padding-block: .65em;
+  border-bottom: 1px solid var(--ink);
+}
+.edition-rule span + span { color: var(--ink); }
+.final-edition h1 {
+  font: 700 clamp(2.25em, 7vw, 6em)/1 "Desk Condensed", sans-serif;
+  letter-spacing: -.025em;
+  text-transform: uppercase;
+  color: var(--ink);
+  margin: .24em 0 .35em;
+}
+.final-edition h1:focus { outline: none; }
+.final-grid {
+  display: grid;
+  grid-template-columns: minmax(0, .95fr) minmax(0, 1fr);
+  gap: 4.5%;
+  align-items: start;
+  margin-bottom: 2rem;
+}
+.final-grid figure { margin: 0; position: relative; border: 2px solid var(--ink); }
+.final-grid img { display: block; width: 100%; height: auto; }
+.final-grid figcaption, .motion-toggle {
+  position: absolute;
+  bottom: .75rem;
+  background: #19263a;
+  color: #fff9ed;
+  padding: .35rem .65rem;
+}
+.final-grid figcaption { left: .75rem; text-transform: uppercase; font: 700 1.25rem "Desk Condensed", sans-serif; }
+.motion-toggle { right: .75rem; font: 700 .85rem "Desk Sans", sans-serif; border: 1px solid; min-height: 2.5rem; }
+.motion-toggle:focus-visible { outline: 3px solid white; box-shadow: 0 0 0 7px #19263a; }
+@media (prefers-reduced-motion: reduce) { .motion-toggle { display: none; } }
+.final-copy blockquote { font: clamp(1.65em, 3vw, 2.55em)/1.14 "Desk Serif", serif; margin: .4em 0 .8em; }
+.final-copy blockquote::before { content: "“"; }
+.final-copy blockquote::after { content: "”"; }
+.final-copy ul { display: flex; gap: .45em; flex-wrap: wrap; list-style: none; padding: 0; }
+.final-copy ul li { padding: .25em .6em; border: 1px solid var(--outline); background: var(--incoming); }
+.read-comic, .restart-interview {
+  box-sizing: border-box;
+  width: 100%;
+  padding: .85em;
+  margin-top: .8em;
+  font: 700 1em "Desk Sans", sans-serif;
+  border: 2px solid var(--outgoing);
+  border-radius: 4px;
+  cursor: pointer;
+  background: var(--incoming);
+  color: var(--outgoing);
+}
+.read-comic { background: var(--outgoing); color: var(--paper); }
+.comic-history ol { padding: 0; list-style: none; }
+.comic-history ol li { padding: .8em; margin-block: .65em; border: 2px solid; background: var(--incoming); }
+.comic-history strong { color: var(--accent); }
+@media (max-width: 720px) {
+  .final-grid { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+}
+.read-comic { text-align: left; }
+.read-comic span { float: right; }
+.comic-history { max-width: 52rem; margin: 0 auto 2em; overflow-wrap: anywhere; }
+.comic-history h2 { color: var(--ink); font: 2em "Desk Serif", serif; }
+.comic-history ol li:nth-child(even) { margin-left: 8%; border-color: var(--outgoing); }
+.comic-history ol li:nth-child(odd) { margin-right: 8%; }
+.final-edition { padding-top: 1rem; min-height: 100svh; }

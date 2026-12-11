@@ -121,10 +121,22 @@ export function ChatWindow() {
     };
   }, []);
 
+  const masthead = (
+    <div className="desk-bar">
+      <span className="desk-brand"><b aria-hidden="true">W</b> The Major’s Desk</span>
+      <div className="desk-tools">
+        <button aria-label="Dark mode" aria-pressed={scheme === "dark"}
+          onClick={() => setScheme(scheme === "light" ? "dark" : "light")}>☾</button>
+        <button aria-label="Decrease text size" disabled={fontSize <= 1} onClick={() => setFontSize(fontSize - .25)}>A−</button>
+        <button aria-label="Increase text size" disabled={fontSize >= 1.75} onClick={() => setFontSize(fontSize + .25)}>A+</button>
+      </div>
+    </div>
+  );
+
   if (current?.state.ended) {
     return (
-      <main className="interview-shell" ref={main}>
-        <EndingScreen ending={current.node} state={current.state} messages={messages} onRestart={() => void begin()} />
+      <main className="interview-shell" ref={main} style={{ colorScheme: scheme, fontSize: `${fontSize}em` }}>
+        <EndingScreen masthead={masthead} ending={current.node} state={current.state} messages={messages} onRestart={() => { setMode("Interview"); void begin(); }} />
       </main>
     );
   }
@@ -171,15 +183,7 @@ export function ChatWindow() {
   return (
     <main ref={main} className="interview-shell" style={{ colorScheme: scheme, fontSize: `${fontSize}em` }}>
       <header>
-        <div className="desk-bar">
-          <span className="desk-brand"><b aria-hidden="true">W</b> The Major’s Desk</span>
-          <div className="desk-tools">
-            <button aria-label="Dark mode" aria-pressed={scheme === "dark"}
-              onClick={() => setScheme(scheme === "light" ? "dark" : "light")}>☾</button>
-            <button aria-label="Decrease text size" disabled={fontSize <= 1} onClick={() => setFontSize(fontSize - .25)}>A−</button>
-            <button aria-label="Increase text size" disabled={fontSize >= 1.75} onClick={() => setFontSize(fontSize + .25)}>A+</button>
-          </div>
-        </div>
+        {masthead}
         <div className="desk-edition">
           <div className="desk-title"><p>New York　/　1964</p><img src={titleArt} alt="At the Publisher’s Desk" /></div>
           <nav aria-label="Conversation view">{(["Interview", "Messages"] as const).map(view =>

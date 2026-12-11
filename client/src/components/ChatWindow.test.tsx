@@ -109,7 +109,7 @@ describe("ChatWindow", () => {
     expect(history).toHaveTextContent("Tell me about your time in the Army.");
 
     // Restarting goes back to the opening line
-    await user.click(screen.getByRole("button", { name: "Start a new conversation" }));
+    await user.click(screen.getByRole("button", { name: "Start a new interview" }));
     expect(await screen.findByText(mockStart.node.text)).toBeInTheDocument();
 
     // The server was asked for an opening twice: once on load and once on restart
@@ -287,7 +287,7 @@ describe("ChatWindow", () => {
     await user.click(await screen.findByRole("button", { name: mockStart.choices[0].text }));
     expect(screen.getByRole("main")).toHaveTextContent(mockEnding.node.text);
     vi.mocked(startConversation).mockRejectedValueOnce(new Error("Network down"));
-    await user.click(screen.getByRole("button", { name: "Start a new conversation" }));
+    await user.click(screen.getByRole("button", { name: "Start a new interview" }));
     expect(await screen.findByRole("alert")).toHaveTextContent(/could not reach the server/i);
     await user.click(screen.getByRole("button", { name: "Try again" }));
     expect(await screen.findByText(mockStart.node.text)).toBeVisible();

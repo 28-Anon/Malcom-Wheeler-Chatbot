@@ -53,7 +53,7 @@ describe("EndingScreen", () => {
     const onRestart = vi.fn();
     render(<EndingScreen ending={mockEnding.node} state={mockEnding.state} onRestart={onRestart} />);
 
-    await userEvent.click(screen.getByRole("button", { name: "Start a new conversation" }));
+    await userEvent.click(screen.getByRole("button", { name: "Start a new interview" }));
 
     // Clicking once calls onRestart exactly once
     expect(onRestart).toHaveBeenCalledTimes(1);
@@ -84,4 +84,19 @@ describe("EndingScreen", () => {
     render(<EndingScreen ending={mockEnding.node} state={mockEnding.state} onRestart={() => {}} />);
     expect(screen.queryByRole("heading", { name: "Your conversation" })).not.toBeInTheDocument();
   });
+});
+
+it.each([
+  ["ending_reconciled", "Reconciled"],
+  ["ending_unfinished", "Unfinished business"],
+  ["ending_door_closed", "Door closed"],
+  ["ending_curt", "A short farewell"],
+  ["ending_almost", "Almost there"],
+])("shows the server ending %s and lets readers pause the GIF", async (id, title) => {
+  render(<EndingScreen ending={{ ...mockEnding.node, id }} state={mockEnding.state} onRestart={() => {}} />);
+  expect(screen.getByRole("heading", { name: title })).toHaveFocus();
+  const image = screen.getByRole("img");
+  expect(image.getAttribute("src")).toContain(".gif");
+  await userEvent.click(screen.getByRole("button", { name: "Pause animation" }));
+  expect(image.getAttribute("src")).toContain(".png");
 });
