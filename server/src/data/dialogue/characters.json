@@ -282,146 +282,166 @@
     "id": "characters_batman",
     "topic": "legacy",
     "type": "line",
-    "text": "Batman turned up in Detective Comics in 1939. My title, a year after I'd lost it.",
+    "text": "Batman turned up in Detective Comics in 1939, drawn by a young fellow called Bob Kane. My title, a year after I'd lost it.",
     "mood": "bitter",
     "choices": [
-      { "id": "a", "text": "Who does Batman fight?", "next": "characters_batman_villains" },
-      { "id": "b", "text": "Who helps him?", "next": "characters_batman_allies" },
-      { "id": "c", "text": "Where did he come from?", "next": "characters_batman_origin" },
-      { "id": "d", "text": "What about the newer heroes?", "next": "characters_newer_heroes" }
+      { "id": "a", "text": "Tell me more about Batman's world.", "next": "characters_batman_world" },
+      { "id": "b", "text": "What about Superman?", "next": "characters_superman", "conditions": { "minRapport": 60 } },
+      { "id": "c", "text": "What about Superman?", "next": "characters_superman_deflect", "conditions": { "maxRapport": 59 } },
+      { "id": "d", "text": "Let's talk about other characters.", "next": "characters_menu" },
+      { "id": "e", "text": "I've heard enough about heroes.", "next": "legacy_moving_on" }
     ]
   },
   {
     "id": "characters_batman_world",
     "topic": "legacy",
     "type": "line",
-    "text": "Batman's world is a darker street than Superman's. A city called Gotham, a man with no powers at all, and the strangest rogues' gallery I ever saw. Where shall we start?",
-    "mood": "guarded",
+    "text": "Batman's world is a darker street than Superman's. A city called Gotham, a man with no powers at all, and the strangest rogues' gallery I ever saw. What would you like to know?",
+    "mood": "amused",
     "choices": [
       { "id": "a", "text": "Why does he dress as a bat?", "next": "characters_batman_origin" },
       { "id": "b", "text": "Who helps him?", "next": "characters_batman_allies" },
       { "id": "c", "text": "What gadgets does he have?", "next": "characters_batman_gadgets" },
-      { "id": "d", "text": "Who are his enemies?", "next": "characters_batman_villains" },
-      { "id": "e", "text": "Let's talk about other characters.", "next": "characters_menu" }
+      { "id": "d", "text": "Who are his enemies?", "next": "characters_batman_villains" }
     ]
   },
   {
     "id": "characters_batman_origin",
     "topic": "legacy",
     "type": "line",
-    "text": "As a boy he watched a thief shoot his parents dead. He swore to fight crime, decided crooks are a cowardly lot, and dressed as a bat to frighten them. Grim, but every boy understood it.",
+    "text": "As a boy, Bruce Wayne watched a thief shoot his parents dead. He swore to fight crime, decided crooks are a cowardly lot, and dressed as a bat to frighten them. Grim, but every boy understood it.",
     "mood": "guarded",
     "choices": [
       { "id": "a", "text": "Who helps him?", "next": "characters_batman_allies" },
-      { "id": "b", "text": "Back to Batman's world.", "next": "characters_batman_world" }
+      { "id": "b", "text": "What gadgets does he have?", "next": "characters_batman_gadgets" },
+      { "id": "c", "text": "Let's talk about other characters.", "next": "characters_menu" },
+      { "id": "d", "text": "I've heard enough about heroes.", "next": "legacy_moving_on" }
     ]
   },
   {
     "id": "characters_batman_allies",
     "topic": "legacy",
     "type": "line",
-    "text": "Robin, of course. Commissioner Gordon of the police, who was there from the first story. And a butler, Alfred, who was rather round at first until they slimmed him down. Even butlers get rewritten.",
+    "text": "Batman has help. A boy partner, Robin, Commissioner Gordon of the police, who was there from the first story, and a butler, Alfred, who was rather round at first until they slimmed him down. Even butlers get rewritten.",
     "mood": "warm",
     "choices": [
-      { "id": "a", "text": "Is there a whole Bat-family?", "next": "characters_bat_family" },
-      { "id": "b", "text": "Who are his enemies?", "next": "characters_batman_villains" },
-      { "id": "c", "text": "Back to Batman's world.", "next": "characters_batman_world" }
+      { "id": "a", "text": "Tell me about Robin.", "next": "characters_robin" },
+      { "id": "b", "text": "Is there a whole Bat-family?", "next": "characters_bat_family" },
+      { "id": "c", "text": "Let's talk about other characters.", "next": "characters_menu" },
+      { "id": "d", "text": "I've heard enough about heroes.", "next": "legacy_moving_on" }
     ]
   },
   {
     "id": "characters_robin",
     "topic": "legacy",
     "type": "line",
-    "text": "A year after Batman came a boy partner, Robin, in 1940. Smart move. Every cavalry troop had a young bugler, and every boy reading wanted to be him.",
-    "mood": "proud",
+    "text": "A year after Batman came a boy partner, Robin, in 1940, and it was a smart move. Every cavalry troop had a young bugler, and every boy reading wanted to be him.",
+    "mood": "warm",
     "choices": [
       { "id": "a", "text": "Who does Batman fight?", "next": "characters_batman_villains" },
-      { "id": "b", "text": "Let's talk about other characters.", "next": "characters_menu" },
-      { "id": "c", "text": "Tell me everything about Batman's world.", "next": "characters_batman_world" }
+      { "id": "b", "text": "Is there a whole Bat-family?", "next": "characters_bat_family" },
+      { "id": "c", "text": "Let's talk about other characters.", "next": "characters_menu" },
+      { "id": "d", "text": "I've heard enough about heroes.", "next": "legacy_moving_on" }
     ]
   },
   {
     "id": "characters_bat_family",
     "topic": "legacy",
     "type": "line",
-    "text": "Now there's a Batwoman, a Bat-Girl, a dog called Ace the Bat-Hound, and a little imp called Bat-Mite. When I started there was one hero per magazine. Now a hero comes with a whole household.",
+    "text": "Batman has a Batwoman, a Bat-Girl, a dog called Ace the Bat-Hound, and a little sprite called Bat-Mite. When I started, a hero worked alone. Now he comes with a whole household.",
     "mood": "amused",
     "choices": [
       { "id": "a", "text": "What gadgets does he have?", "next": "characters_batman_gadgets" },
-      { "id": "b", "text": "Back to Batman's world.", "next": "characters_batman_world" }
+      { "id": "b", "text": "Who does Batman fight?", "next": "characters_batman_villains" },
+      { "id": "c", "text": "Let's talk about other characters.", "next": "characters_menu" },
+      { "id": "d", "text": "I've heard enough about heroes.", "next": "legacy_moving_on" }
     ]
   },
   {
     "id": "characters_batman_gadgets",
     "topic": "legacy",
     "type": "line",
-    "text": "A belt full of tools, a car built like a bat, a cave under his house, and a searchlight that throws the bat sign on the clouds when the police need him. A cavalryman would call that good supply.",
-    "mood": "proud",
+    "text": "Batman has a belt full of tools, a car built like a bat, a cave under his house, and a searchlight that throws the bat sign on the clouds when the police need him. A cavalryman would call that good supply.",
+    "mood": "amused",
     "choices": [
       { "id": "a", "text": "Who are his enemies?", "next": "characters_batman_villains" },
-      { "id": "b", "text": "Back to Batman's world.", "next": "characters_batman_world" }
+      { "id": "b", "text": "Who helps him?", "next": "characters_batman_allies" },
+      { "id": "c", "text": "Let's talk about other characters.", "next": "characters_menu" },
+      { "id": "d", "text": "I've heard enough about heroes.", "next": "legacy_moving_on" }
     ]
   },
   {
     "id": "characters_batman_villains",
     "topic": "legacy",
     "type": "line",
-    "text": "His rogues are the best part of the magazine, if you ask me. A clown, a cat burglar, a crook with umbrellas, a man with two faces, a riddle-maker, and a few more besides. Pick one.",
+    "text": "Batman's rogues are the best part of his magazines, if you ask me. A clown, a cat burglar, and a crook with umbrellas. Pick one.",
     "mood": "proud",
     "choices": [
       { "id": "a", "text": "The Joker", "next": "characters_joker" },
       { "id": "b", "text": "Catwoman", "next": "characters_catwoman" },
       { "id": "c", "text": "The Penguin", "next": "characters_penguin" },
-      { "id": "d", "text": "Two-Face", "next": "characters_two_face" },
-      { "id": "e", "text": "The Riddler", "next": "characters_riddler" },
-      { "id": "f", "text": "The Scarecrow", "next": "characters_scarecrow" },
-      { "id": "g", "text": "Clayface, the Mad Hatter and Mister Zero", "next": "characters_other_rogues" },
-      { "id": "h", "text": "Back to Batman's world.", "next": "characters_batman_world" }
+      { "id": "d", "text": "Are there any more?", "next": "characters_batman_villains_more" }
+    ]
+  },
+  {
+    "id": "characters_batman_villains_more",
+    "topic": "legacy",
+    "type": "line",
+    "text": "The rest of the gallery. A man with two faces, a riddle-maker, a professor who deals in fear, and a few odd fellows besides.",
+    "mood": "amused",
+    "choices": [
+      { "id": "a", "text": "Two-Face", "next": "characters_two_face" },
+      { "id": "b", "text": "The Riddler", "next": "characters_riddler" },
+      { "id": "c", "text": "The Scarecrow", "next": "characters_scarecrow" },
+      { "id": "d", "text": "Clayface, the Mad Hatter and Mister Zero", "next": "characters_other_rogues" }
     ]
   },
   {
     "id": "characters_joker",
     "topic": "legacy",
     "type": "line",
-    "text": "The Joker, a killer with a clown's grin. They meant to kill him off in his very first story, I'm told, but an editor saved him. Later they said he fell into a vat of chemicals. That editor knew a good villain.",
+    "text": "The Joker, a crook with a clown's grin, who fell into a vat of chemicals, or so they say now. They meant to kill him off in his first issue, I'm told, but an editor saved him. That editor knew a good villain.",
     "mood": "guarded",
     "choices": [
       { "id": "a", "text": "Who else does Batman fight?", "next": "characters_batman_villains" },
-      { "id": "b", "text": "Who would win, Superman or Batman?", "next": "characters_who_would_win" },
-      { "id": "c", "text": "Back to Batman's world.", "next": "characters_batman_world" }
+      { "id": "b", "text": "Let's talk about other characters.", "next": "characters_menu" },
+      { "id": "c", "text": "I've heard enough about villains.", "next": "legacy_moving_on" }
     ]
   },
   {
     "id": "characters_catwoman",
     "topic": "legacy",
     "type": "line",
-    "text": "Catwoman, a jewel thief who started out as plain 'the Cat'. Batman never seems in much of a hurry to catch her, if you follow me. Even a hero has a weakness, and it isn't always green rock.",
+    "text": "Catwoman, a jewel thief who started out as plain 'the Cat', though she hasn't turned up in ten years. Batman was never in much of a hurry to catch her, if you follow me. Even a hero has a weakness.",
     "mood": "amused",
     "choices": [
       { "id": "a", "text": "Who else does Batman fight?", "next": "characters_batman_villains" },
-      { "id": "b", "text": "Back to Batman's world.", "next": "characters_batman_world" }
+      { "id": "b", "text": "Let's talk about other characters.", "next": "characters_menu" },
+      { "id": "c", "text": "I've heard enough about villains.", "next": "legacy_moving_on" }
     ]
   },
   {
     "id": "characters_penguin",
     "topic": "legacy",
     "type": "line",
-    "text": "The Penguin, a little crook in a top hat with a trick umbrella for every job. One shoots, one flies, one hides a gas gun. I used to carry an umbrella too, but mine only kept the rain off.",
+    "text": "The Penguin, a little fellow in a top hat with a trick umbrella for every job. One shoots, one flies, one hides a gas gun. I used to carry an umbrella too, but mine only kept the rain off.",
     "mood": "amused",
     "choices": [
       { "id": "a", "text": "Who else does Batman fight?", "next": "characters_batman_villains" },
-      { "id": "b", "text": "Back to Batman's world.", "next": "characters_batman_world" }
+      { "id": "b", "text": "Let's talk about other characters.", "next": "characters_menu" },
+      { "id": "c", "text": "I've heard enough about villains.", "next": "legacy_moving_on" }
     ]
   },
   {
     "id": "characters_two_face",
     "topic": "legacy",
     "type": "line",
-    "text": "A district attorney, scarred by acid in his own courtroom, who turned to crime and lets a coin decide what he does. They cured him once and let him slip back. I knew officers like that: one bad side, one good.",
+    "text": "Two-Face, a district attorney scarred by acid in his own courtroom, who turned to crime and lets a coin decide what he does. They cured him once and let him slip back. I knew officers like that: one bad side, one good.",
     "mood": "guarded",
     "choices": [
       { "id": "a", "text": "Who else does Batman fight?", "next": "characters_batman_villains" },
-      { "id": "b", "text": "Back to Batman's world.", "next": "characters_batman_world" }
+      { "id": "b", "text": "Let's talk about other characters.", "next": "characters_menu" },
+      { "id": "c", "text": "I've heard enough about villains.", "next": "legacy_moving_on" }
     ]
   },
   {
@@ -432,29 +452,32 @@
     "mood": "amused",
     "choices": [
       { "id": "a", "text": "Who else does Batman fight?", "next": "characters_batman_villains" },
-      { "id": "b", "text": "Back to Batman's world.", "next": "characters_batman_world" }
+      { "id": "b", "text": "Let's talk about other characters.", "next": "characters_menu" },
+      { "id": "c", "text": "I've heard enough about villains.", "next": "legacy_moving_on" }
     ]
   },
   {
     "id": "characters_scarecrow",
     "topic": "legacy",
     "type": "line",
-    "text": "A professor of psychology who dresses as a scarecrow and uses fear as a weapon. Fear is a real weapon, mind you. I saw what it did to men in Siberia. Clever, putting that in a children's book.",
+    "text": "The Scarecrow is an old one from the war years, a college teacher who used fear as a weapon. Fear is a real weapon, mind you, and I saw what it did to men in Siberia. Clever, putting that in a children's book.",
     "mood": "guarded",
     "choices": [
       { "id": "a", "text": "Who else does Batman fight?", "next": "characters_batman_villains" },
-      { "id": "b", "text": "Back to Batman's world.", "next": "characters_batman_world" }
+      { "id": "b", "text": "Let's talk about other characters.", "next": "characters_menu" },
+      { "id": "c", "text": "I've heard enough about villains.", "next": "legacy_moving_on" }
     ]
   },
   {
     "id": "characters_other_rogues",
     "topic": "legacy",
     "type": "line",
-    "text": "Clayface, first a horror actor and now a fellow who can change his shape. The Mad Hatter, who steals hats. Mister Zero, a crook who has to stay frozen. Gotham must be a terrible place to buy a house.",
+    "text": "There have been two Clayfaces, a horror actor and now a fellow who can change his shape. Then there's the Mad Hatter, who steals hats, and Mister Zero, a crook who has to stay frozen. Gotham must be a terrible place to buy a house.",
     "mood": "amused",
     "choices": [
       { "id": "a", "text": "Who else does Batman fight?", "next": "characters_batman_villains" },
-      { "id": "b", "text": "Back to Batman's world.", "next": "characters_batman_world" }
+      { "id": "b", "text": "Let's talk about other characters.", "next": "characters_menu" },
+      { "id": "c", "text": "I've heard enough about villains.", "next": "legacy_moving_on" }
     ]
   },
   {
