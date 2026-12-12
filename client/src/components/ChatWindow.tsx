@@ -1,3 +1,4 @@
+import { ProfileMenu } from "./ProfileMenu";
 import { useEffect, useRef, useState } from "react";
 import type { ChatMessage, DialogueResponse } from "../types/dialogue";
 import { sendChoice, sendQuestion, startConversation } from "../api/client";
@@ -149,12 +150,26 @@ export function ChatWindow() {
   }, [reading]);
 
   const notebookButton = <button type="button" className="open-notebook" onClick={openNotebook}>Notebook</button>;
+    // Appearance (#165) is offered in the masthead and inside the Account dialog (#166)
+  const appearanceControls = <AppearanceSettings preferences={preferences} saved={saved} onChange={update} />;
+  const resolvedScheme = preferences.theme !== "device" ? preferences.theme
+    : window.matchMedia?.("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  const profile = (
+    <ProfileMenu scheme={resolvedScheme} size={1} controls={appearanceControls}
+      onNotebook={button => {
+        if (!reading) {
+          opener.current = button;
+          setReading(true);
+        }
+      }} />
+  );
   const masthead = (
     <div className="desk-bar">
       <span className="desk-brand"><b aria-hidden="true">W</b> The Major’s Desk</span>
       <div className="desk-tools">
         {reading ? <span className="book-current">Notebook</span> : notebookButton}
-        <AppearanceSettings preferences={preferences} saved={saved} onChange={update} />
+        {profile}
+        {appearanceControls}
       </div>
     </div>
   );
@@ -223,7 +238,7 @@ export function ChatWindow() {
   </>;
 
   if (mode === "Messages") {
-    return show(<MessagesLayout notebook={notebookButton} ref={main} messages={messages} portrait={<>{tracker}{portrait}</>}
+    return show(<MessagesLayout notebook={<>{notebookButton}{profile}</>} ref={main} messages={messages} portrait={<>{tracker}{portrait}</>}
       status={status} suggestedReplies={choices} questionInput={current && <>{question}{endButton}</>}
       onInterview={() => setMode("Interview")} />);
   }
