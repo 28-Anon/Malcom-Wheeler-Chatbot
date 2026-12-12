@@ -4,7 +4,7 @@ import { expect, test } from "@playwright/test";
  * Keyboard-only use of a whole conversation (issue #205), the way a screen-reader user moves through it:
  * skip link, focus on each new reply, one Tab to the choices, never left on a changed button.
  */
-test("a full conversation works with the keyboard alone, with focus on each new reply", async ({ page }) => {
+test("a full conversation works with the keyboard alone, with focus on each new reply", async ({ page, browserName }) => {
   await page.goto("/");
   await page.keyboard.press("Tab");
   await expect(page.getByRole("button", { name: "Begin the interview" })).toBeFocused();
@@ -33,11 +33,18 @@ test("a full conversation works with the keyboard alone, with focus on each new 
   await expect(reply).toContainText(/Cavalry, mind you/);
   await expect(reply).toBeFocused();
 
-  // The skip link is the first Tab stop on the page and returns to the latest reply
-  // Clicking the top corner of the page makes the next Tab start from the top, like a fresh page
-  await page.mouse.click(2, 2);
-  await page.keyboard.press("Tab");
+  // The skip link is the first Tab stop on the page and returns to the latest reply.
+  // Safari leaves links out of the Tab order unless the user turns on "Press Tab to highlight each item",
+  // and Firefox starts tabbing from a different point after a click, so the Tab order is checked in
+  // Chromium; in the other browsers the link is focused directly and must still appear and work.
   const skip = page.getByRole("link", { name: "Skip to conversation" });
+  if (browserName === "chromium") {
+    // Clicking the top corner of the page makes the next Tab start from the top, like a fresh page
+    await page.mouse.click(2, 2);
+    await page.keyboard.press("Tab");
+  } else {
+    await skip.focus();
+  }
   await expect(skip).toBeFocused();
   await expect(skip).toBeVisible();
   await page.keyboard.press("Enter");
