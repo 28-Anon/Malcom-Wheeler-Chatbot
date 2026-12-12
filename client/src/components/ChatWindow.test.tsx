@@ -337,4 +337,25 @@ describe("ChatWindow", () => {
     await user.click(screen.getByRole("button", { name: "Messages" }));
     expect(within(screen.getByRole("log", { name: "Conversation" })).getAllByRole("listitem")).toHaveLength(1);
   });
+  it("#165: appearance choices apply to the whole page and are kept after a refresh", async () => {
+    localStorage.clear();
+    const user = userEvent.setup();
+    const { unmount } = render(<ChatWindow />);
+    expect(await screen.findByText(mockStart.node.text)).toBeVisible();
+    await user.click(screen.getByRole("button", { name: "Appearance" }));
+    await user.click(screen.getByRole("radio", { name: "Largest (24 px)" }));
+    await user.click(screen.getByRole("radio", { name: "Dark" }));
+    expect(document.documentElement.style.fontSize).toBe("24px");
+    expect(document.documentElement.style.colorScheme).toBe("dark");
+    unmount();
+
+    // A fresh mount stands in for a page refresh
+    render(<ChatWindow />);
+    expect(await screen.findByText(mockStart.node.text)).toBeVisible();
+    await user.click(screen.getByRole("button", { name: "Appearance" }));
+    expect(screen.getByRole("radio", { name: "Largest (24 px)" })).toBeChecked();
+    expect(screen.getByRole("radio", { name: "Dark" })).toBeChecked();
+    localStorage.clear();
+    document.documentElement.removeAttribute("style");
+  });
 });

@@ -1,4 +1,5 @@
 import type { ChatMessage, Mood } from "../types/dialogue";
+import { reducedMotion } from "../preferences";
 
 const expressionByMood: Record<Mood, string> = {
   neutral: "vintage-portrait",
@@ -80,7 +81,7 @@ export function MalcolmPortrait(props: PortraitProps) {
       <source media="(prefers-reduced-motion: reduce)" srcSet={still} />
       <img
         className="malcolm-portrait"
-        src={animation}
+        src={reducedMotion() ? still : animation}
         width={192}
         height={192}
         alt={scene?.alt ?? `Malcolm Wheeler-Nicholson, ${thinking ? "thinking" : mood}`}

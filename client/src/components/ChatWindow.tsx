@@ -11,6 +11,8 @@ import { MalcolmPortrait } from "./MalcolmPortrait";
 import { MessagesLayout } from "./MessagesLayout";
 import { QuestionInput } from "./QuestionInput";
 import { TopicsTracker } from "./TopicsTracker";
+import { AppearanceSettings } from "./AppearanceSettings";
+import { usePreferences } from "../usePreferences";
 
 import flashbackArt from "../assets/publisher-flashback.jpg";
 import titleArt from "../assets/publishers-desk.webp";
@@ -30,9 +32,8 @@ function createReply(response: DialogueResponse): ChatMessage {
 export function ChatWindow() {
   const [mode, setMode] = useState<"Interview" | "Messages">("Interview");
   const [ask, setAsk] = useState(false);
-  const [scheme, setScheme] = useState<"light" | "dark">(() =>
-    window.matchMedia?.("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-  const [fontSize, setFontSize] = useState(1);
+  // Theme, text size and motion (#165), saved on this device
+  const { preferences, update, saved } = usePreferences();
   const editor = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (ask) editor.current?.querySelector("input")?.focus();
@@ -153,15 +154,13 @@ export function ChatWindow() {
       <span className="desk-brand"><b aria-hidden="true">W</b> The Major’s Desk</span>
       <div className="desk-tools">
         {reading ? <span className="book-current">Notebook</span> : notebookButton}
-        <button aria-label="Dark mode" aria-pressed={scheme === "dark"}
-          onClick={() => setScheme(scheme === "light" ? "dark" : "light")}>☾</button>
-        <button aria-label="A− smaller text" disabled={fontSize <= 1} onClick={() => setFontSize(fontSize - .25)}>A−</button>
-        <button aria-label="A+ larger text" disabled={fontSize >= 1.75} onClick={() => setFontSize(fontSize + .25)}>A+</button>
+        <AppearanceSettings preferences={preferences} saved={saved} onChange={update} />
       </div>
     </div>
   );
 
-  const appearance = { colorScheme: scheme, fontSize: `${fontSize}em` };
+  // Text size and theme are applied to the whole page by usePreferences, so rem and em sizes both scale.
+  const appearance = { colorScheme: preferences.theme === "device" ? "light dark" : preferences.theme };
   // Keep the chat mounted so opening the notebook preserves unsent drafts.
   // "Skip to conversation" is the first Tab stop, as on BBC pages (#205). It moves focus without
   // changing the URL, so the browser's Back button keeps working.
@@ -176,7 +175,7 @@ export function ChatWindow() {
       {reading && <main className="interview-shell" style={appearance}>
         {masthead}
         <Notebook messages={messages} topics={current?.state.topicsVisited ?? []}
-          large={fontSize > 1} onReturn={() => setReading(false)}
+          large={preferences.textSize !== "default"} onReturn={() => setReading(false)}
           returnLabel={current?.state.ended ? "Back to the ending" : mode === "Messages" ? "Return to messages" : "Return to interview"} />
       </main>}
     </>

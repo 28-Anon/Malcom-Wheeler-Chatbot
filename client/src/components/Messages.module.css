@@ -1,14 +1,15 @@
 .page,
 .ending,
 .log {
-  --ink: #19263a;
-  --paper: #f6f1e6;
-  --muted: #46566b;
-  --accent: #a63123;
-  --incoming: #fffcf5;
-  --outline: #827c70;
-  --outgoing: #214f7d;
-  --on-outgoing: #fff;
+  /* light-dark() follows the theme chosen in Appearance (#165) as well as the device setting */
+  --ink: light-dark(#19263a, #f4ebdd);
+  --paper: light-dark(#f6f1e6, #111b29);
+  --muted: light-dark(#46566b, #bdcad8);
+  --accent: light-dark(#a63123, #ff9979);
+  --incoming: light-dark(#fffcf5, #1b293b);
+  --outline: light-dark(#827c70, #8899ae);
+  --outgoing: light-dark(#214f7d, #a5ceff);
+  --on-outgoing: light-dark(#fff, #111b29);
 
   display: flex;
   flex-direction: column;
@@ -20,21 +21,6 @@
   background: var(--paper);
   font: 1rem/1.45 "Desk Sans", sans-serif;
   letter-spacing: normal;
-}
-
-@media (prefers-color-scheme: dark) {
-  .page,
-  .ending,
-  .log {
-    --ink: #f4ebdd;
-    --paper: #111b29;
-    --muted: #bdcad8;
-    --accent: #ff9979;
-    --incoming: #1b293b;
-    --outline: #8899ae;
-    --outgoing: #a5ceff;
-    --on-outgoing: #111b29;
-  }
 }
 
 /* Let the paper fill the viewport without changing the shell for other screens. */

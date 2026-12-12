@@ -1,14 +1,10 @@
 import { useEffect, useRef } from "react";
 import type { ChatMessage } from "../types/dialogue";
 import styles from "./Messages.module.css";
+import { reducedMotion } from "../preferences";
 
 interface MessageListProps {
   messages: ChatMessage[];
-}
-
-/** True if the user has asked their device for less motion. */
-function prefersReducedMotion(): boolean {
-  return window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
 }
 
 /**
@@ -24,7 +20,7 @@ export function MessageList({ messages }: MessageListProps) {
   useEffect(() => {
     if (messages.length === 0) return;
     end.current?.scrollIntoView?.({
-      behavior: prefersReducedMotion() ? "auto" : "smooth",
+      behavior: reducedMotion() ? "auto" : "smooth",
       block: "start",
     });
   }, [messages.length]);
