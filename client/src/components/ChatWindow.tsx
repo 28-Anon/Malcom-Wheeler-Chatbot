@@ -11,6 +11,8 @@ import { MalcolmPortrait } from "./MalcolmPortrait";
 import { MessagesLayout } from "./MessagesLayout";
 import { QuestionInput } from "./QuestionInput";
 import { TopicsTracker } from "./TopicsTracker";
+import { AppearanceSettings } from "./AppearanceSettings";
+import { usePreferences } from "../usePreferences";
 
 import flashbackArt from "../assets/publisher-flashback.jpg";
 import titleArt from "../assets/publishers-desk.webp";
@@ -30,9 +32,8 @@ function createReply(response: DialogueResponse): ChatMessage {
 export function ChatWindow() {
   const [mode, setMode] = useState<"Interview" | "Messages">("Interview");
   const [ask, setAsk] = useState(false);
-  const [scheme, setScheme] = useState<"light" | "dark">(() =>
-    window.matchMedia?.("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-  const [fontSize, setFontSize] = useState(1);
+  // Theme, text size and motion (#165), saved on this device
+  const { preferences, update, saved } = usePreferences();
   const editor = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (ask) editor.current?.querySelector("input")?.focus();
@@ -44,16 +45,26 @@ export function ChatWindow() {
 
   const main = useRef<HTMLElement>(null);
   const opening = useRef<Promise<DialogueResponse> | null>(null);
-  const restoreFocus = useRef(false);
+  // True from the start, so the opening line is focused when the interview opens
+  const restoreFocus = useRef(true);
 
-  // Disabling the controls during a request leaves keyboard focus on the body.
+  /**
+   * Moves keyboard focus to Malcolm's latest reply, so screen readers read it out and
+   * one Tab reaches the choices (#205). Falls back to the first enabled control.
+   */
+  function focusLatestReply() {
+    const reply = document.getElementById("latest-reply");
+    const fallback = main.current?.querySelector<HTMLElement>("fieldset button:enabled, button:enabled, input:enabled");
+    (reply ?? fallback)?.focus();
+  }
+
+  // After every reply (and the opening line), move focus to the new reply. Without this, focus stayed
+  // on a reply button that now held a different reply, and pressing Enter again sent it (#205).
   useEffect(() => {
-    if (loading || !restoreFocus.current) return;
+    if (loading || !restoreFocus.current || !current) return;
     restoreFocus.current = false;
-    if (document.activeElement === document.body) {
-      (main.current?.querySelector<HTMLElement>("fieldset button:enabled") ?? main.current?.querySelector<HTMLElement>("button:enabled, input:enabled"))?.focus();
-    }
-  }, [loading]);
+    focusLatestReply();
+  }, [loading, current]);
 
   /** Starts a fresh conversation and shows the opening line. */
   async function begin() {
@@ -143,23 +154,28 @@ export function ChatWindow() {
       <span className="desk-brand"><b aria-hidden="true">W</b> The Major’s Desk</span>
       <div className="desk-tools">
         {reading ? <span className="book-current">Notebook</span> : notebookButton}
-        <button aria-label="Dark mode" aria-pressed={scheme === "dark"}
-          onClick={() => setScheme(scheme === "light" ? "dark" : "light")}>☾</button>
-        <button aria-label="A− smaller text" disabled={fontSize <= 1} onClick={() => setFontSize(fontSize - .25)}>A−</button>
-        <button aria-label="A+ larger text" disabled={fontSize >= 1.75} onClick={() => setFontSize(fontSize + .25)}>A+</button>
+        <AppearanceSettings preferences={preferences} saved={saved} onChange={update} />
       </div>
     </div>
   );
 
-  const appearance = { colorScheme: scheme, fontSize: `${fontSize}em` };
+  // Text size and theme are applied to the whole page by usePreferences, so rem and em sizes both scale.
+  const appearance = { colorScheme: preferences.theme === "device" ? "light dark" : preferences.theme };
   // Keep the chat mounted so opening the notebook preserves unsent drafts.
+  // "Skip to conversation" is the first Tab stop, as on BBC pages (#205). It moves focus without
+  // changing the URL, so the browser's Back button keeps working.
+  const skipLink = !reading && !current?.state.ended && (
+    <a className="skip-link" href="#latest-reply"
+      onClick={(event) => { event.preventDefault(); focusLatestReply(); }}>Skip to conversation</a>
+  );
   const show = (chat: React.ReactNode) => (
     <>
+      {skipLink}
       <div hidden={reading}>{chat}</div>
       {reading && <main className="interview-shell" style={appearance}>
         {masthead}
         <Notebook messages={messages} topics={current?.state.topicsVisited ?? []}
-          large={fontSize > 1} onReturn={() => setReading(false)}
+          large={preferences.textSize !== "default"} onReturn={() => setReading(false)}
           returnLabel={current?.state.ended ? "Back to the ending" : mode === "Messages" ? "Return to messages" : "Return to interview"} />
       </main>}
     </>
@@ -231,7 +247,8 @@ export function ChatWindow() {
           <h1>Malcolm Wheeler-Nicholson</h1>
           <p className="desk-mood">☺ Mood · {moodLabel}</p>
           {tracker}
-          <div aria-live="polite">{current && <blockquote>{current.node.text}</blockquote>}</div>
+          {/* Focus moves here after each reply, so it is read out once (no aria-live, which read it twice) */}
+          {current && <blockquote id="latest-reply" tabIndex={-1}>{current.node.text}</blockquote>}
           {status}{choices}
           {current && <>
             <button className="ask-own" aria-expanded={ask} onClick={() => setAsk(!ask)}>Ask your own question</button>

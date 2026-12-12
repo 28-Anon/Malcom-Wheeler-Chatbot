@@ -5,6 +5,7 @@ import "./EndingScreen.css";
 import type { ReactNode } from "react";
 import type { ChatMessage, ClientState, NodeView } from "../types/dialogue";
 import { TOPIC_NAMES } from "../topics";
+import { reducedMotion } from "../preferences";
 
 interface EndingScreenProps {
   onReadComic?: React.MouseEventHandler<HTMLButtonElement>;
@@ -61,7 +62,7 @@ export function EndingScreen({ onReadComic, masthead, ending, state, messages = 
         <figure>
           <picture>
             <source media="(prefers-reduced-motion: reduce)" srcSet={still} />
-            <img width="768" height="768" src={paused ? still : animation}
+            <img width="768" height="768" src={paused || reducedMotion() ? still : animation}
               alt="Malcolm reading a newspaper beside the window" />
           </picture>
           <figcaption>The end</figcaption>

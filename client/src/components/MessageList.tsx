@@ -1,14 +1,10 @@
 import { useEffect, useRef } from "react";
 import type { ChatMessage } from "../types/dialogue";
 import styles from "./Messages.module.css";
+import { reducedMotion } from "../preferences";
 
 interface MessageListProps {
   messages: ChatMessage[];
-}
-
-/** True if the user has asked their device for less motion. */
-function prefersReducedMotion(): boolean {
-  return window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
 }
 
 /**
@@ -24,20 +20,23 @@ export function MessageList({ messages }: MessageListProps) {
   useEffect(() => {
     if (messages.length === 0) return;
     end.current?.scrollIntoView?.({
-      behavior: prefersReducedMotion() ? "auto" : "smooth",
+      behavior: reducedMotion() ? "auto" : "smooth",
       block: "start",
     });
   }, [messages.length]);
 
   return (
     // role="log" goes on a wrapper: on the <ol> itself it would hide the list from screen readers (#96)
-    <div role="log" aria-label="Conversation" aria-live="polite">
+    // aria-live is off because focus moves to the newest reply instead, so it is read out once (#205)
+    <div role="log" aria-label="Conversation" aria-live="off">
       <ol className={styles.log}>
       {messages.map((message, index) => (
         <li
           key={message.id}
           className={styles[message.speaker]}
           ref={index === messages.length - 1 ? end : undefined}
+          // The Major's newest reply is the focus target after each reply and for the skip link (#205)
+          {...(index === messages.length - 1 && message.speaker === "mwn" ? { id: "latest-reply", tabIndex: -1 } : {})}
         >
           <span className={styles.speaker}>
             {message.speaker === "mwn" ? "The Major" : "You"}
