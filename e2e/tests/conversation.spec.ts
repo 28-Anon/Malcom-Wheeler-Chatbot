@@ -76,6 +76,38 @@ test("explains the problem when a question is too long, and won't send it", asyn
   await expect(page.getByRole("button", { name: "Send" })).toBeEnabled();
 });
 
+
+test("3.5: carries on the conversation after the page is refreshed", async ({ page }) => {
+  await beginInterview(page);
+  await page.getByRole("button", { name: "Ask your own question" }).click();
+  await ask(page, "Were you in the army?");
+  await expect(page.getByText(/Cavalry, mind you/)).toBeVisible();
+
+  await page.reload();
+
+  // Same place in the conversation: his last line, the topic found so far, and the history
+  await expect(page.getByText(/Cavalry, mind you/)).toBeVisible();
+  await expect(page.getByRole("heading", { name: /Topics discovered\s*1 of 5/ })).toBeVisible();
+  await page.getByRole("button", { name: "Messages" }).click();
+  const history = page.getByRole("log", { name: "Conversation" });
+  await expect(history).toContainText("Were you in the army?");
+  await expect(history.getByRole("listitem")).toHaveCount(3);
+});
+
+test("3.5: starts a new conversation with a note if the server has forgotten the saved one", async ({ page }) => {
+  await beginInterview(page);
+  // A conversation the server has never heard of, as if the server had been restarted
+  await page.evaluate(() => localStorage.setItem("majors-desk-conversation", JSON.stringify({
+    sessionId: "no-such-conversation",
+    messages: [{ id: "1", speaker: "mwn", text: "A line from before the restart." }],
+  })));
+
+  await page.reload();
+
+  await expect(page.getByText("Your last conversation couldn't be restored, so here's a fresh start.")).toBeVisible();
+  await expect(page.getByText("Come in, come in.")).toBeVisible();
+});
+
 test("Notebook keeps the draft, includes the ending, and resets with the session", async ({ page }) => {
   await beginInterview(page);
   const button = (name: string) => page.getByRole("button", { name });
