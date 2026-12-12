@@ -12,15 +12,16 @@ export { ApiError } from "./errors";
 let sessionId: string | null = null;
 
 /**
- * Sends a POST request to the server and returns the response body.
+ * Sends a request to the server and returns the response body.
+ * @param method - GET to read, POST to send data.
  * @param path - The path after /api, e.g. "/sessions".
- * @param body - The data to send as JSON.
+ * @param body - The data to send as JSON (POST only).
  * @returns The parsed response.
  * @throws ApiError with the server's error message if the request fails.
  */
-async function post<T>(path: string, body: unknown = {}): Promise<T> {
-  const response = await fetch(`/api${path}`, {
-    method: "POST",
+async function request<T>(method: "GET" | "POST", path: string, body: unknown = {}): Promise<T> {
+  const response = await fetch(`/api${path}`, method === "GET" ? { method } : {
+    method,
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(body),
   });
@@ -42,9 +43,27 @@ function currentSessionId(): string {
   return encodeURIComponent(sessionId);
 }
 
+/** The current conversation's id, or null if none has started. ChatWindow saves it so the conversation survives a refresh. */
+export function getSessionId(): string | null {
+  return sessionId;
+}
+
+/**
+ * Carries on a conversation the server still has, e.g. after the page is refreshed (req 3.5).
+ * Reading it doesn't change anything on the server, so it can't move the conversation on.
+ * @param id - The session id saved from earlier.
+ * @returns The conversation's current line, choices and state.
+ * @throws ApiError with status 404 if the server no longer has the conversation.
+ */
+export async function resumeConversation(id: string): Promise<DialogueResponse> {
+  const data = await request<DialogueResponse & { sessionId: string }>("GET", `/sessions/${encodeURIComponent(id)}`);
+  sessionId = data.sessionId;
+  return data;
+}
+
 /** Starts a new conversation and returns the opening line. */
 export async function startConversation(): Promise<DialogueResponse> {
-  const data = await post<DialogueResponse & { sessionId: string }>("/sessions");
+  const data = await request<DialogueResponse & { sessionId: string }>("POST", "/sessions");
   sessionId = data.sessionId;
   return data;
 }
@@ -54,7 +73,7 @@ export async function startConversation(): Promise<DialogueResponse> {
  * @param choiceId - The id of the choice the user picked.
  */
 export async function sendChoice(choiceId: string): Promise<DialogueResponse> {
-  return post<DialogueResponse>(`/sessions/${currentSessionId()}/choice`, { choiceId });
+  return request<DialogueResponse>("POST", `/sessions/${currentSessionId()}/choice`, { choiceId });
 }
 
 /**
@@ -62,5 +81,5 @@ export async function sendChoice(choiceId: string): Promise<DialogueResponse> {
  * @param question - The user's question, already trimmed and length-checked.
  */
 export async function sendQuestion(question: string): Promise<DialogueResponse> {
-  return post<DialogueResponse>(`/sessions/${currentSessionId()}/message`, { text: question });
+  return request<DialogueResponse>("POST", `/sessions/${currentSessionId()}/message`, { text: question });
 }

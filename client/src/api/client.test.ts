@@ -88,4 +88,31 @@ describe("API client", () => {
     fetchMock.mockResolvedValueOnce({ ok: false, status: 502, json: async () => { throw new SyntaxError("not JSON"); } } as unknown as Response);
     await expect(api.startConversation()).rejects.toMatchObject({ name: "ApiError", status: 502, reachedServer: false });
   });
+
+  // ---------------------------------------------------------------
+  // Test 5: Carrying on a saved conversation after a refresh (3.5)
+  // ---------------------------------------------------------------
+  it("3.5: resumes a saved conversation with a GET and uses its session id afterwards", async () => {
+    fetchMock
+      .mockResolvedValueOnce(fakeResponse(200, { ...mockStart, sessionId: "abc-123" }))
+      .mockResolvedValueOnce(fakeResponse(200, mockStart));
+
+    const current = await api.resumeConversation("abc-123");
+    await api.sendChoice("a");
+
+    expect(current.node.text).toBe(mockStart.node.text);
+    expect(fetchMock).toHaveBeenNthCalledWith(1, "/api/sessions/abc-123", { method: "GET" });
+    expect(fetchMock.mock.calls[1][0]).toBe("/api/sessions/abc-123/choice");
+    expect(api.getSessionId()).toBe("abc-123");
+  });
+
+  // ---------------------------------------------------------------
+  // Test 6: A saved conversation the server no longer has (3.5)
+  // ---------------------------------------------------------------
+  it("3.5: reports a 404 when the server no longer has the saved conversation", async () => {
+    fetchMock.mockResolvedValueOnce(fakeResponse(404, { error: "Conversation not found. Please start a new one." }));
+
+    await expect(api.resumeConversation("gone")).rejects.toMatchObject({ name: "ApiError", status: 404 });
+    expect(api.getSessionId()).toBeNull();
+  });
 });
