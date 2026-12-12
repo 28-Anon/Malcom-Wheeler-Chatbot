@@ -5,6 +5,7 @@ import "./EndingScreen.css";
 import type { ReactNode } from "react";
 import type { ChatMessage, ClientState, NodeView } from "../types/dialogue";
 import { TOPIC_NAMES } from "../topics";
+import { reducedMotion } from "../preferences";
 
 interface EndingScreenProps {
   onReadComic?: React.MouseEventHandler<HTMLButtonElement>;
@@ -39,14 +40,17 @@ export function EndingScreen({ onReadComic, masthead, ending, state, messages = 
     {history.length > 0 && (
       <section className="comic-history" aria-labelledby="history-title">
         <h2 id="history-title" ref={transcript} tabIndex={-1}>Your conversation</h2>
-        <ol role="log" aria-label="Conversation">
-          {history.map(message => (
-            <li key={message.id}>
-              <strong>{message.speaker === "user" ? "You" : "The Major"}</strong>
-              <p>{message.text}</p>
-            </li>
-          ))}
-        </ol>
+        {/* role="log" sits on a wrapper so the list keeps its list role for screen readers (#96) */}
+        <div role="log" aria-label="Conversation">
+          <ol>
+            {history.map(message => (
+              <li key={message.id}>
+                <strong>{message.speaker === "user" ? "You" : "The Major"}</strong>
+                <p>{message.text}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
         <button className="restart-interview" onClick={() => heading.current?.focus()}>Back to the ending</button>
       </section>
     )}
@@ -58,7 +62,7 @@ export function EndingScreen({ onReadComic, masthead, ending, state, messages = 
         <figure>
           <picture>
             <source media="(prefers-reduced-motion: reduce)" srcSet={still} />
-            <img width="768" height="768" src={paused ? still : animation}
+            <img width="768" height="768" src={paused || reducedMotion() ? still : animation}
               alt="Malcolm reading a newspaper beside the window" />
           </picture>
           <figcaption>The end</figcaption>

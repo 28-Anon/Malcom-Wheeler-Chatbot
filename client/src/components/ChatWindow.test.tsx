@@ -1,5 +1,5 @@
 import { StrictMode } from "react";
-import { act, render, screen, within } from "@testing-library/react";
+import { act, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { sendChoice, sendQuestion, startConversation } from "../api/client";
@@ -222,6 +222,46 @@ describe("ChatWindow", () => {
     expect(screen.queryByText(/Choose a question below/)).not.toBeInTheDocument();
   });
 
+  // ---------------------------------------------------------------
+  // Keyboard and screen-reader navigation (#205)
+  // ---------------------------------------------------------------
+  it("#205: the first Tab stop is a skip link that moves focus to the Major's reply", async () => {
+    const user = userEvent.setup();
+    render(<ChatWindow />);
+    await screen.findByText(mockStart.node.text);
+    (document.activeElement as HTMLElement | null)?.blur();
+
+    await user.tab();
+    const skip = screen.getByRole("link", { name: "Skip to conversation" });
+    expect(skip).toHaveFocus();
+    await user.keyboard("{Enter}");
+    expect(document.getElementById("latest-reply")).toHaveFocus();
+    expect(document.getElementById("latest-reply")).toHaveTextContent(mockStart.node.text);
+  });
+
+  it("#205: in the Interview view, choosing a reply moves focus to the new reply, then Tab reaches the choices", async () => {
+    const user = userEvent.setup();
+    vi.mocked(sendChoice).mockResolvedValue(mockReply);
+    render(<ChatWindow />);
+    // The opening line is focused when the interview opens
+    await waitFor(() => expect(document.getElementById("latest-reply")).toHaveFocus());
+
+    await user.tab();
+    expect(screen.getByRole("button", { name: mockStart.choices[0].text })).toHaveFocus();
+    await user.keyboard("{Enter}");
+
+    await waitFor(() => expect(document.getElementById("latest-reply")).toHaveTextContent(mockReply.node.text));
+    expect(document.getElementById("latest-reply")).toHaveFocus();
+    await user.tab();
+    expect(screen.getByRole("button", { name: mockReply.choices[0].text })).toHaveFocus();
+  });
+
+  it("#205: the choices group says how many options there are", async () => {
+    render(<ChatWindow />);
+    const group = await screen.findByRole("group", { name: "What will you ask next?" });
+    expect(group).toHaveAccessibleDescription(`${mockStart.choices.length} options`);
+  });
+
   it("mounts one Messages page and opens only one session under StrictMode", async () => {
     render(<StrictMode><ChatWindow /></StrictMode>);
     await userEvent.click(screen.getByRole("button", { name: "Messages" }));
@@ -232,7 +272,8 @@ describe("ChatWindow", () => {
     expect(page.getByRole("heading", { name: "Malcolm Wheeler-Nicholson" })).toBeVisible();
     expect(await page.findByText(mockStart.node.text)).toBeVisible();
     expect(startConversation).toHaveBeenCalledTimes(1);
-    expect(page.getByRole("log")).toHaveAttribute("aria-live", "polite");
+    // Focus moves to each new reply instead of an automatic read-out, so replies are read once (#205)
+    expect(page.getByRole("log")).toHaveAttribute("aria-live", "off");
     expect(page.getByRole("textbox", { name: "Your question" })).toHaveAttribute("placeholder", "Ask a question…");
   });
 
@@ -272,7 +313,9 @@ describe("ChatWindow", () => {
     expect(items[0]).toHaveTextContent(mockStart.node.text);
     expect(items[1]).toHaveTextContent(path === "typed" ? typed : mockStart.choices[0].text);
     expect(items[2]).toHaveTextContent(mockReply.node.text);
-    expect(screen.getByRole("button", { name: mockReply.choices[0].text })).toHaveFocus();
+    // Focus moves to the Major's new reply, so a screen reader reads it and one Tab reaches the choices (#205)
+    expect(document.getElementById("latest-reply")).toHaveFocus();
+    expect(document.getElementById("latest-reply")).toHaveTextContent(mockReply.node.text);
     const portrait = screen.getByRole("img", { name: /proud/ });
     expect(portrait).toHaveAttribute("src", expect.stringContaining("vintage-portrait.gif"));
     expect(portrait.closest("picture")?.querySelector("source")).toHaveAttribute(
@@ -293,5 +336,26 @@ describe("ChatWindow", () => {
     expect(await screen.findByText(mockStart.node.text)).toBeVisible();
     await user.click(screen.getByRole("button", { name: "Messages" }));
     expect(within(screen.getByRole("log", { name: "Conversation" })).getAllByRole("listitem")).toHaveLength(1);
+  });
+  it("#165: appearance choices apply to the whole page and are kept after a refresh", async () => {
+    localStorage.clear();
+    const user = userEvent.setup();
+    const { unmount } = render(<ChatWindow />);
+    expect(await screen.findByText(mockStart.node.text)).toBeVisible();
+    await user.click(screen.getByRole("button", { name: "Appearance" }));
+    await user.click(screen.getByRole("radio", { name: "Largest (24 px)" }));
+    await user.click(screen.getByRole("radio", { name: "Dark" }));
+    expect(document.documentElement.style.fontSize).toBe("24px");
+    expect(document.documentElement.style.colorScheme).toBe("dark");
+    unmount();
+
+    // A fresh mount stands in for a page refresh
+    render(<ChatWindow />);
+    expect(await screen.findByText(mockStart.node.text)).toBeVisible();
+    await user.click(screen.getByRole("button", { name: "Appearance" }));
+    expect(screen.getByRole("radio", { name: "Largest (24 px)" })).toBeChecked();
+    expect(screen.getByRole("radio", { name: "Dark" })).toBeChecked();
+    localStorage.clear();
+    document.documentElement.removeAttribute("style");
   });
 });

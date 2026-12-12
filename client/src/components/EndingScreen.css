@@ -41,6 +41,7 @@
 .motion-toggle { right: .75rem; font: 700 .85rem "Desk Sans", sans-serif; border: 1px solid; min-height: 2.5rem; }
 .motion-toggle:focus-visible { outline: 3px solid white; box-shadow: 0 0 0 7px #19263a; }
 @media (prefers-reduced-motion: reduce) { .motion-toggle { display: none; } }
+:root[data-motion="reduce"] .motion-toggle { display: none; }
 .final-copy blockquote { font: clamp(1.65em, 3vw, 2.55em)/1.14 "Desk Serif", serif; margin: .4em 0 .8em; }
 .final-copy blockquote::before { content: "“"; }
 .final-copy blockquote::after { content: "”"; }
