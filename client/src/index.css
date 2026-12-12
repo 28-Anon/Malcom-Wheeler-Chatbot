@@ -164,6 +164,8 @@ textarea {
   scroll-behavior: auto !important;
 }
 
+ main
+
 /* Skip link (#205): hidden until it receives keyboard focus, then shown at the top left, as on BBC pages */
 .skip-link {
   position: absolute;
