@@ -267,7 +267,7 @@ export function ChatWindow() {
   const portrait = <MalcolmPortrait messages={messages} nodeId={current?.transientReply ? undefined : current?.node.id}
     mood={current?.node.mood ?? "neutral"} thinking={loading} />;
   const flashback = !loading && !current?.transientReply &&
-    ["founding_01", "founding_what_started"].includes(current?.node.id ?? "");
+    current?.node.id === "founding_what_started";
   const mood = current?.node.mood ?? "neutral";
   const moodLabel = mood.charAt(0).toUpperCase() + mood.slice(1);
   const choices = current && <ChoiceButtons choices={current.choices} disabled={loading}
