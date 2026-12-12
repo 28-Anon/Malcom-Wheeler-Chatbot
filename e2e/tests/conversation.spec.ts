@@ -109,7 +109,7 @@ test("long questions reflow in large comic panels and the transcript", async ({ 
   await ask(page, question);
   await expect(page.getByPlaceholder("Ask a question…")).toBeEnabled();
   await page.getByRole("button", { name: "Notebook" }).click();
-  await page.getByRole("button", { name: "Increase text size" }).click();
+  await page.getByRole("button", { name: "A+ larger text" }).click();
   for (const view of ["Comic", "Transcript"]) {
     await page.getByRole("button", { name: view, exact: true }).click();
     for (const width of [375, 1440]) {

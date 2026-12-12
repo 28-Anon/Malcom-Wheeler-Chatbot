@@ -145,8 +145,8 @@ export function ChatWindow() {
         {reading ? <span className="book-current">Notebook</span> : notebookButton}
         <button aria-label="Dark mode" aria-pressed={scheme === "dark"}
           onClick={() => setScheme(scheme === "light" ? "dark" : "light")}>☾</button>
-        <button aria-label="Decrease text size" disabled={fontSize <= 1} onClick={() => setFontSize(fontSize - .25)}>A−</button>
-        <button aria-label="Increase text size" disabled={fontSize >= 1.75} onClick={() => setFontSize(fontSize + .25)}>A+</button>
+        <button aria-label="A− smaller text" disabled={fontSize <= 1} onClick={() => setFontSize(fontSize - .25)}>A−</button>
+        <button aria-label="A+ larger text" disabled={fontSize >= 1.75} onClick={() => setFontSize(fontSize + .25)}>A+</button>
       </div>
     </div>
   );
