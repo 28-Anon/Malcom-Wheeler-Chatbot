@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, useState } from "react";
+import { useId } from "react";
 import type { Motion, Preferences, TextSize, Theme } from "../preferences";
 import "./AppearanceSettings.css";
 
@@ -20,33 +20,14 @@ const MOTION_OPTIONS: Option<Motion>[] = [
 ];
 
 interface Props {
-  trigger?: React.RefObject<HTMLButtonElement | null>;
   preferences: Preferences;
   saved: boolean;
   onChange: <K extends keyof Preferences>(key: K, value: Preferences[K]) => void;
 }
 
-/**
- * Appearance button and panel (#165): theme, text size and motion.
- * Uses native radio buttons, so arrow keys move between options and screen readers
- * announce each group. Escape or Done closes the panel and returns focus to the button.
- */
-export function AppearanceSettings({ trigger, preferences, saved, onChange }: Props) {
-  const [open, setOpen] = useState(false);
+/** Native radio groups retain arrow-key navigation and announce the current choice. */
+export function AppearanceSettings({ preferences, saved, onChange }: Props) {
   const id = useId();
-  const localButton = useRef<HTMLButtonElement>(null);
-  const button = trigger ?? localButton;
-  const panel = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    if (open) panel.current?.querySelector<HTMLInputElement>("input:checked")?.focus();
-  }, [open]);
-
-  function close() {
-    setOpen(false);
-    button.current?.focus();
-  }
-
   function group<K extends keyof Preferences>(key: K, legend: string, options: Option<Preferences[K]>[]) {
     return (
       <fieldset>
@@ -64,22 +45,13 @@ export function AppearanceSettings({ trigger, preferences, saved, onChange }: Pr
   }
 
   return (
-    <div className="appearance">
-      <button type="button" ref={button} aria-label="Appearance" aria-expanded={open} aria-controls={`${id}-panel`}
-        onClick={() => (open ? close() : setOpen(true))}>Appearance</button>
-      {open && (
-        <div id={`${id}-panel`} ref={panel} className="appearance-panel" role="group" aria-labelledby={`${id}-title`}
-          onKeyDown={(event) => { if (event.key === "Escape") { event.stopPropagation(); close(); } }}>
-          <h2 id={`${id}-title`}>Appearance</h2>
-          {group("theme", "Theme", THEME_OPTIONS)}
-          {group("textSize", "Text size", SIZE_OPTIONS)}
-          {group("motion", "Motion", MOTION_OPTIONS)}
-          <p className="appearance-note">
-            {saved ? "Saved on this device only." : "Your browser blocked storage, so these choices will reset when you leave."}
-          </p>
-          <button type="button" className="appearance-done" onClick={close}>Done</button>
-        </div>
-      )}
+    <div className="appearance-panel">
+      {group("theme", "Theme", THEME_OPTIONS)}
+      {group("textSize", "Text size", SIZE_OPTIONS)}
+      {group("motion", "Motion", MOTION_OPTIONS)}
+      <p className="appearance-note" role="status">
+        {saved ? "Saved on this device only." : "Your browser blocked storage, so these choices will reset when you leave."}
+      </p>
     </div>
   );
 }

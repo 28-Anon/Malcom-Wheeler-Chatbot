@@ -56,3 +56,49 @@ it("restores the chat view with Back and returns from Notebook without a new ses
   expect(screen.getAllByRole("main")).toHaveLength(1);
   expect(startConversation).toHaveBeenCalledTimes(1);
 });
+
+it("uses the saved Appearance choices for the header toggle and keeps other preferences", async () => {
+  const user = userEvent.setup();
+  window.history.replaceState({ majorDeskView: "appearance", from: "settings" }, "");
+  const { unmount } = render(<App />);
+  await user.click(screen.getByRole("radio", { name: "Largest (24 px)" }));
+  await user.click(screen.getByRole("radio", { name: "Reduce motion" }));
+  await user.click(screen.getByRole("radio", { name: "Dark" }));
+  expect(document.documentElement.style.fontSize).toBe("24px");
+  expect(document.documentElement.style.colorScheme).toBe("dark");
+  unmount();
+  render(<App />);
+  expect(screen.getByRole("radio", { name: "Largest (24 px)" })).toBeChecked();
+  expect(screen.getByRole("radio", { name: "Dark" })).toBeChecked();
+  await user.click(screen.getByRole("button", { name: "Switch to light mode" }));
+  expect(screen.getByRole("radio", { name: "Light" })).toBeChecked();
+  expect(screen.getByRole("radio", { name: "Reduce motion" })).toBeChecked();
+  expect(document.documentElement.style.fontSize).toBe("24px");
+  await user.click(screen.getByRole("button", { name: "Switch to dark mode" }));
+  expect(screen.getByRole("radio", { name: "Dark" })).toBeChecked();
+});
+
+it("keeps a Messages draft through Settings, Home, Back and Privacy", async () => {
+  const user = userEvent.setup();
+  render(<App />);
+  const click = (name: string) => user.click(screen.getByRole("button", { name }));
+  await click("Begin the interview");
+  await screen.findByText(mockStart.node.text);
+  await click("Messages");
+  await user.type(screen.getByPlaceholderText("Ask a question…"), "My draft");
+  await click("Profile menu");
+  // jsdom does not expose the native popover in its accessibility tree.
+  await user.click(screen.getByText("Settings"));
+  expect(screen.getByRole("heading", { name: "Settings" })).toHaveFocus();
+  await click("The Major’s Desk — Home");
+  expect(screen.getByRole("button", { name: "Begin the interview" })).toBeVisible();
+  window.history.back();
+  await screen.findByRole("heading", { name: "Settings" });
+  await click("Privacy policy");
+  expect(screen.getByText(/privacy policy is not available/)).toBeVisible();
+  await click("Back to settings");
+  await screen.findByRole("heading", { name: "Settings" });
+  await click("Back to messages");
+  expect(await screen.findByRole("textbox")).toHaveValue("My draft");
+  expect(startConversation).toHaveBeenCalledOnce();
+});

@@ -13,10 +13,6 @@ interface IllustratedCoverProps {
 export function IllustratedCover({ ref, onStart, onNotebook, tools }: IllustratedCoverProps) {
   return (
     <main ref={ref} tabIndex={-1} className={styles.cover} aria-labelledby="cover-title">
-      <header className={styles.masthead}>
-        <span aria-hidden="true">W</span> The Major’s Desk
-      </header>
-
       <div className={styles.feature}>
         <img
           className={styles.art}
@@ -39,7 +35,7 @@ export function IllustratedCover({ ref, onStart, onNotebook, tools }: Illustrate
       </div>
 
       {/* Keep Begin first in keyboard order. */}
-      <div className={styles.tools}><div className="desk-tools">{tools}</div></div>
+      <header className={styles.masthead}>{tools}</header>
       <footer className={styles.colophon}>
         The Major’s Desk<span> / Historical dramatisation</span>
       </footer>

@@ -12,6 +12,13 @@ async function beginInterview(page: Page) {
   await expect(page.getByText("Come in, come in.")).toBeVisible();
 }
 
+async function openAppearance(page: Page) {
+  await page.getByRole("button", { name: "Profile menu" }).click();
+  await page.getByRole("button", { name: "Settings", exact: true }).click();
+  await page.getByRole("button", { name: /Appearance Light/ }).click();
+  await expect(page.getByRole("heading", { name: "Appearance" })).toBeFocused();
+}
+
 const rootStyle = (page: Page) => page.evaluate(() => ({
   fontSize: getComputedStyle(document.documentElement).fontSize,
   scheme: document.documentElement.style.colorScheme,
@@ -20,17 +27,19 @@ const rootStyle = (page: Page) => page.evaluate(() => ({
 
 test("choices apply across the app and are kept after a refresh", async ({ page }) => {
   await beginInterview(page);
-  await page.getByRole("button", { name: "Appearance" }).click();
+  await openAppearance(page);
   await page.getByRole("radio", { name: "Dark" }).check();
   await page.getByRole("radio", { name: "Largest (24 px)" }).check();
   await page.getByRole("radio", { name: "Reduce motion" }).check();
   expect(await rootStyle(page)).toEqual({ fontSize: "24px", scheme: "dark", motion: "reduce" });
 
+  await page.goBack();
+  await page.goBack();
   // After a refresh the saved choices are applied straight away
   await page.reload();
   expect(await rootStyle(page)).toEqual({ fontSize: "24px", scheme: "dark", motion: "reduce" });
   await expect(page.getByText("Come in, come in.")).toBeVisible();
-  await page.getByRole("button", { name: "Appearance" }).click();
+  await openAppearance(page);
   await expect(page.getByRole("radio", { name: "Largest (24 px)" })).toBeChecked();
 
   // Back to Follow device and the default size
@@ -48,23 +57,31 @@ test("Follow device switches theme when the device does", async ({ page }) => {
   await expect.poll(background).not.toBe(light);
 });
 
-test("the panel works with the keyboard and Escape returns focus", async ({ page }) => {
+test("the menu works with Tab, Enter and Escape, and radios support arrows", async ({ page }) => {
   await beginInterview(page);
-  const button = page.getByRole("button", { name: "Appearance" });
+  const button = page.getByRole("button", { name: "Profile menu" });
   await button.focus();
   await page.keyboard.press("Enter");
-  // Focus starts on the current theme; arrow keys move between options in the group
-  await expect(page.getByRole("radio", { name: "Follow device" }).first()).toBeFocused();
-  await page.keyboard.press("ArrowUp");
-  await expect(page.getByRole("radio", { name: "Dark" })).toBeChecked();
+  await page.keyboard.press("Tab");
+  await expect(page.getByRole("button", { name: "Account" })).toBeFocused();
+  await page.keyboard.press("Tab");
+  const settings = page.getByRole("button", { name: "Settings", exact: true });
+  await expect(settings).toBeFocused();
   await page.keyboard.press("Escape");
   await expect(button).toBeFocused();
-  await expect(button).toHaveAttribute("aria-expanded", "false");
+  await expect(settings).toBeHidden();
+  await page.keyboard.press("Enter");
+  await settings.press("Enter");
+  await page.getByRole("button", { name: /Appearance Light/ }).press("Enter");
+  await page.getByRole("radio", { name: "Follow device" }).first().focus();
+  await page.keyboard.press("ArrowUp");
+  await expect(page.getByRole("radio", { name: "Dark" })).toBeChecked();
+  await expect(page.getByRole("button", { name: "Switch to light mode" })).toBeVisible();
 });
 
 test("no sideways scrolling or hidden panel at the largest text size", async ({ page }) => {
   await beginInterview(page);
-  await page.getByRole("button", { name: "Appearance" }).click();
+  await openAppearance(page);
   await page.getByRole("radio", { name: "Largest (24 px)" }).check();
   for (const width of [375, 1440]) {
     await page.setViewportSize({ width, height: 900 });
@@ -81,12 +98,12 @@ for (const theme of ["Light", "Dark"]) {
     // The device asks for the other theme, so this proves the app's choice wins over the device
     await page.emulateMedia({ colorScheme: theme === "Dark" ? "light" : "dark" });
     await beginInterview(page);
-    await page.getByRole("button", { name: "Appearance" }).click();
+    await openAppearance(page);
     await page.getByRole("radio", { name: theme }).check();
     await page.getByRole("radio", { name: "Largest (24 px)" }).check();
-    for (const view of ["Interview", "Messages"]) {
+    for (const view of ["Appearance", "Settings", "Interview", "Messages"]) {
+      if (view === "Settings" || view === "Interview") await page.goBack();
       if (view === "Messages") {
-        await page.getByRole("button", { name: "Done" }).click();
         await page.getByRole("button", { name: "Messages" }).click();
       }
       const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();

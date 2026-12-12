@@ -1,4 +1,5 @@
-import { DeskTools } from "./DeskTools";
+import type { DeskView } from "../navigation";
+import { DeskBar } from "./DeskBar";
 import type { usePreferences } from "../usePreferences";
 import { AboutSection } from "./AboutSection";
 import { MoodLabel } from "./MoodLabel";
@@ -65,7 +66,6 @@ async function openConversation(): Promise<Opening> {
   const response = await startConversation();
   return { response, messages: [createReply(response)], notice };
 }
-export type DeskView = "cover" | "interview" | "messages" | "notebook";
 interface ChatProps {
   view: DeskView;
   started: boolean;
@@ -77,7 +77,9 @@ interface ChatProps {
 export function ChatWindow({ view: active, started, navigate: go, display }: ChatProps) {
   const reading = active === "notebook";
   const from = window.history.state?.from;
-  const mode = (reading ? from : active) === "messages" ? "Messages" : "Interview";
+  const inChat = active === "interview" || active === "messages";
+  // Keep the same editor mounted while the user visits another page.
+  const mode = (inChat ? active : window.history.state?.chatMode) === "messages" ? "Messages" : "Interview";
   const [ask, setAsk] = useState(false);
   // Theme, text size and motion (#165), saved on this device
   const { preferences } = display;
@@ -133,10 +135,10 @@ export function ChatWindow({ view: active, started, navigate: go, display }: Cha
   // After every reply (and the opening line), move focus to the new reply. Without this, focus stayed
   // on a reply button that now held a different reply, and pressing Enter again sent it (#205).
   useEffect(() => {
-    if (loading || !restoreFocus.current || !current || reading || active === "cover") return;
+    if (loading || !restoreFocus.current || !current || !inChat) return;
     restoreFocus.current = false;
     focusLatestReply();
-  }, [loading, current, reading, active]);
+  }, [loading, current, inChat]);
 
   /** Shows what the conversation opened with. */
   function showOpening(opened: Opening) {
@@ -242,29 +244,12 @@ export function ChatWindow({ view: active, started, navigate: go, display }: Cha
     }
   }, [reading]);
 
-  if (active === "cover" && !started) return null;
+  if (!reading && !started) return null;
 
-  const notebookButton = <button type="button" className="open-notebook" onClick={openNotebook} aria-label="Notebook">
-    <svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.8">
-      <path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14" />
-    </svg>
-    Notebook
-  </button>;
-  const masthead = (
-    <div className="desk-bar">
-      <button className="desk-brand" onClick={() => go("cover")} aria-label="The Major’s Desk — Home">
-        <span className="desk-monogram" aria-hidden="true" /> The Major’s Desk
-      </button>
-      <div className="desk-tools">
-        <DeskTools display={display} notebook={reading ? <span className="book-current">Notebook</span> : notebookButton}
-          onNotebook={button => {
-            if (reading) return;
-            opener.current = button;
-            go("notebook");
-          }} />
-      </div>
-    </div>
-  );
+  const masthead = <DeskBar display={display} navigate={go} view={active} onNotebook={openNotebook} />;
+  const returnLabel = from === "privacy" ? "Back to privacy policy"
+    : from && from !== "interview" && from !== "messages" ? `Back to ${from}`
+    : current?.state.ended ? "Back to the ending" : mode === "Messages" ? "Return to messages" : "Return to interview";
 
   // Text size and theme are applied to the whole page by usePreferences, so rem and em sizes both scale.
   const appearance = { colorScheme: preferences.theme === "device" ? "light dark" : preferences.theme };
@@ -283,7 +268,7 @@ export function ChatWindow({ view: active, started, navigate: go, display }: Cha
         {masthead}
         <Notebook messages={messages} topics={current?.state.topicsVisited ?? []}
           large={preferences.textSize !== "default"} onReturn={() => from ? window.history.back() : go(started ? "interview" : "cover", true)}
-          returnLabel={from === "cover" || !started ? "Back to cover" : current?.state.ended ? "Back to the ending" : mode === "Messages" ? "Return to messages" : "Return to interview"} />
+          returnLabel={returnLabel} />
       </main>}
     </>
   );

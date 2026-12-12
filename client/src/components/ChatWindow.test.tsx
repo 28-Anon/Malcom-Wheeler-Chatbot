@@ -6,7 +6,8 @@ import { getSessionId, resumeConversation, sendChoice, sendQuestion, startConver
 import { loadConversation, saveConversation } from "../conversationStorage";
 import { mockEnding, mockStart } from "../test/fixtures";
 import type { DialogueResponse } from "../types/dialogue";
-import { ChatWindow as Conversation, type DeskView } from "./ChatWindow";
+import type { DeskView } from "../navigation";
+import { ChatWindow as Conversation } from "./ChatWindow";
 import { useState } from "react";
 import { usePreferences } from "../usePreferences";
 import { ApiError } from "../api/errors";
@@ -434,25 +435,4 @@ describe("ChatWindow", () => {
     expect(loadConversation()).toBeNull();
   });
 
-  it("#165: appearance choices apply to the whole page and are kept after a refresh", async () => {
-    localStorage.clear();
-    const user = userEvent.setup();
-    const { unmount } = render(<ChatWindow />);
-    expect(await screen.findByText(mockStart.node.text)).toBeVisible();
-    await user.click(screen.getByRole("button", { name: "Appearance" }));
-    await user.click(screen.getByRole("radio", { name: "Largest (24 px)" }));
-    await user.click(screen.getByRole("radio", { name: "Dark" }));
-    expect(document.documentElement.style.fontSize).toBe("24px");
-    expect(document.documentElement.style.colorScheme).toBe("dark");
-    unmount();
-
-    // A fresh mount stands in for a page refresh
-    render(<ChatWindow />);
-    expect(await screen.findByText(mockStart.node.text)).toBeVisible();
-    await user.click(screen.getByRole("button", { name: "Appearance" }));
-    expect(screen.getByRole("radio", { name: "Largest (24 px)" })).toBeChecked();
-    expect(screen.getByRole("radio", { name: "Dark" })).toBeChecked();
-    localStorage.clear();
-    document.documentElement.removeAttribute("style");
-  });
 });

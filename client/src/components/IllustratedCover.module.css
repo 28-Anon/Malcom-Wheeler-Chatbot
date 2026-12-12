@@ -4,7 +4,9 @@
 }
 
 .cover {
-  position: relative;
+  display: flex;
+  flex-direction: column;
+  --accent: var(--cover-accent);
   --ink: var(--cover-ink);
   --paper: var(--cover-paper);
   --incoming: light-dark(#fffcf5, #1b293b);
@@ -22,19 +24,7 @@
   font: 1rem/1.5 "Desk Sans", sans-serif;
 }
 
-.masthead {
-  display: flex;
-  align-items: center;
-  gap: .5rem;
-  min-height: 4.75rem;
-  border-bottom: 2px solid;
-  font: 1.85rem "Desk Serif", serif;
-}
-
-.masthead span {
-  color: var(--cover-accent);
-  font: 700 1.4em "Desk Condensed", sans-serif;
-}
+.masthead { order: -1; }
 
 .feature {
   display: grid;
@@ -93,7 +83,6 @@
 .colophon { border-top: 1px solid; padding-block: 1.125rem; font-weight: 700; font-size: 1rem; }
 
 @media (max-width: 720px) {
-  .masthead { min-height: 4rem; font-size: 1.45rem; }
   .feature { display: flex; flex-direction: column; align-items: stretch; }
   .art { aspect-ratio: 335 / 216; object-fit: cover; object-position: center 37%; }
   .kicker { margin-bottom: .3rem; font-size: 1rem; }
@@ -116,20 +105,3 @@
 }
 .book:focus-visible { outline: 3px solid var(--cover-focus); outline-offset: 4px; }
 @media (max-width: 720px) { .book { width: 100%; margin-left: 0; } }
-
-.tools {
-  position: absolute;
-  top: 0;
-  right: max(5.55vw, (100% - 80rem) / 2);
-  height: 4.75rem;
-  display: flex;
-  align-items: center;
-}
-@media (max-width: 720px) {
-  .masthead { font-size: min(5vw, 26px); }
-  .tools { height: 4rem; }
-  .tools :global(.appearance) { position: relative; }
-  .tools :global(.appearance-panel) { left: auto; right: 0; width: 88vw; }
-  .tools :global(.appearance) > button { font-size: 0; width: 44px; min-height: 44px; padding: 0; }
-  .tools :global(.appearance) > button::before { content: "◐" / ""; font-size: 24px; }
-}
