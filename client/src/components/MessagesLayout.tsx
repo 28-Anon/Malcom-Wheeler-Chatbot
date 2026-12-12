@@ -6,8 +6,8 @@ import styles from "./Messages.module.css";
 interface MessagesLayoutProps {
   ref?: Ref<HTMLElement>;
   messages: ChatMessage[];
-  onInterview?: () => void;
-  notebook?: ReactNode;
+  navigation?: ReactNode;
+  tracker?: ReactNode;
   portrait?: ReactNode;
   status?: ReactNode;
   suggestedReplies?: ReactNode;
@@ -18,35 +18,24 @@ interface MessagesLayoutProps {
 export function MessagesLayout({
   ref,
   messages,
-  notebook,
+  navigation,
+  tracker,
   portrait,
   status,
-  onInterview,
   suggestedReplies,
   questionInput,
 }: MessagesLayoutProps) {
+  const Heading = navigation ? "h2" : "h1";
   return (
-    <main ref={ref} className={styles.page}>
-      <div className={styles.masthead}>
-        <b aria-hidden="true">W</b> The Major’s Desk {notebook}
-      </div>
-      <header className={styles.edition}>
-        <div>
-          <p className={styles.dateline}>New York &nbsp; / &nbsp; 1964</p>
-          <p className={styles.headline}>At the Publisher’s Desk</p>
-        </div>
-        <nav aria-label="Conversation view">
-          {onInterview && <button type="button" onClick={onInterview}>Interview</button>}
-          <span className={styles.mode} aria-current="page">Messages</span>
-        </nav>
-      </header>
-
-      {portrait && <div className={styles.portrait}>{portrait}</div>}
-      <div className={styles.chat}>
+    <main ref={ref} className={`${styles.page} conversation-frame`}>
+      {navigation}
+      {portrait && <div className={`${styles.portrait} conversation-art`}>{portrait}</div>}
+      <div className={`${styles.chat} conversation-scroll`} role="region" aria-label="Chat messages" tabIndex={0}>
         <div className={styles.contact}>
-          <h1>Malcolm Wheeler-Nicholson</h1>
+          <Heading>Malcolm Wheeler-Nicholson</Heading>
           <span>Dramatised chat</span>
         </div>
+        {tracker}
         <MessageList messages={messages} />
         {status}
         {suggestedReplies}

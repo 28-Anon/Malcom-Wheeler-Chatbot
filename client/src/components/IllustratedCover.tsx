@@ -5,10 +5,12 @@ import styles from "./IllustratedCover.module.css";
 interface IllustratedCoverProps {
   ref?: Ref<HTMLElement>;
   onStart: () => void;
+  tools: React.ReactNode;
+  onNotebook: () => void;
 }
 
 /** Editorial cover, based on the desktop and phone Penpot boards. */
-export function IllustratedCover({ ref, onStart }: IllustratedCoverProps) {
+export function IllustratedCover({ ref, onStart, onNotebook, tools }: IllustratedCoverProps) {
   return (
     <main ref={ref} tabIndex={-1} className={styles.cover} aria-labelledby="cover-title">
       <header className={styles.masthead}>
@@ -32,9 +34,12 @@ export function IllustratedCover({ ref, onStart }: IllustratedCoverProps) {
           <button type="button" className={styles.start} onClick={onStart}>
             Begin the interview
           </button>
+          <button type="button" className={styles.book} onClick={onNotebook}>Open notebook</button>
         </div>
       </div>
 
+      {/* Keep Begin first in keyboard order. */}
+      <div className={styles.tools}><div className="desk-tools">{tools}</div></div>
       <footer className={styles.colophon}>
         The Major’s Desk<span> / Historical dramatisation</span>
       </footer>

@@ -155,3 +155,24 @@ test("long questions reflow in large comic panels and the transcript", async ({ 
     }
   }
 });
+
+test("keeps the masthead and portrait visible while the same conversation scrolls", async ({ page }) => {
+  await beginInterview(page);
+  await page.getByRole("button", { name: "Can you tell me about yourself?" }).click();
+  await page.getByRole("button", { name: "Messages" }).click();
+  const log = page.getByRole("log");
+  await expect(log.getByRole("listitem")).toHaveCount(3);
+  await expect(log).toContainText("Can you tell me about yourself?");
+  const title = page.getByRole("heading", { name: "At the Publisher’s Desk" });
+  const portrait = page.locator(".malcolm-portrait");
+  for (const width of [1440, 375]) {
+    await page.setViewportSize({ width, height: 720 });
+    await page.getByPlaceholder("Ask a question…").focus();
+    await expect(title).toBeInViewport({ ratio: 0.98 });
+    await expect(portrait).toBeInViewport({ ratio: 0.98 });
+    expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBeLessThanOrEqual(720);
+  }
+  await page.goBack();
+  await expect(page.getByRole("button", { name: "Interview" })).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator("#latest-reply")).not.toContainText("Come in, come in.");
+});

@@ -1,26 +1,30 @@
 import { useEffect, useRef, useState } from "react";
-import { AboutSection } from "./components/AboutSection";
-import { ChatWindow } from "./components/ChatWindow";
+import { ChatWindow, type DeskView } from "./components/ChatWindow";
+import { DeskTools } from "./components/DeskTools";
+import { usePreferences } from "./usePreferences";
 import { IllustratedCover } from "./components/IllustratedCover";
 
-function isInterviewOpen() {
-  return window.history.state?.majorDeskView === "interview";
+function currentView(): DeskView {
+  const view = window.history.state?.majorDeskView;
+  return view === "interview" || view === "messages" || view === "notebook" ? view : "cover";
 }
 
-/** Start the conversation only on entry, and keep it alive when going Back. */
+/** Keep the conversation mounted when returning to the cover. */
 function App() {
-  const [interviewOpen, setInterviewOpen] = useState(isInterviewOpen);
-  const [hasStarted, setHasStarted] = useState(isInterviewOpen);
+  const display = usePreferences();
+  const [view, setView] = useState(currentView);
+  const [hasStarted, setHasStarted] = useState(() => view === "interview" || view === "messages" ||
+    (view === "notebook" && ["interview", "messages"].includes(window.history.state?.from)));
   const interview = useRef<HTMLDivElement>(null);
   const cover = useRef<HTMLElement>(null);
   const moveFocus = useRef(false);
 
   useEffect(() => {
     function restoreView() {
-      const open = isInterviewOpen();
+      const next = currentView();
       moveFocus.current = true;
-      setInterviewOpen(open);
-      if (open) setHasStarted(true);
+      setView(next);
+      if (next === "interview" || next === "messages") setHasStarted(true);
     }
     window.addEventListener("popstate", restoreView);
     return () => window.removeEventListener("popstate", restoreView);
@@ -29,26 +33,28 @@ function App() {
   useEffect(() => {
     if (!moveFocus.current) return;
     moveFocus.current = false;
-    (interviewOpen ? interview.current : cover.current)?.focus();
-  }, [interviewOpen]);
+    if (view === "cover") cover.current?.focus();
+    else if (!interview.current?.contains(document.activeElement)) interview.current?.focus();
+  }, [view]);
 
-  function beginInterview() {
-    if (isInterviewOpen()) return;
-    window.history.pushState({ ...window.history.state, majorDeskView: "interview" }, "");
+  function navigate(next: DeskView, replace = false) {
+    if (view === next) return;
+    const state = { ...window.history.state, majorDeskView: next, from: view };
+    if (replace) window.history.replaceState(state, "");
+    else window.history.pushState(state, "");
     moveFocus.current = true;
-    setHasStarted(true);
-    setInterviewOpen(true);
+    if (next === "interview" || next === "messages") setHasStarted(true);
+    setView(next);
   }
 
   return (
     <>
-      {!interviewOpen && <IllustratedCover ref={cover} onStart={beginInterview} />}
-      {hasStarted && (
-        <div ref={interview} hidden={!interviewOpen} tabIndex={-1}>
-          <ChatWindow />
-          <AboutSection />
-        </div>
-      )}
+      {view === "cover" && <IllustratedCover ref={cover} onStart={() => navigate("interview")}
+        onNotebook={() => navigate("notebook")}
+        tools={<DeskTools display={display} onNotebook={() => navigate("notebook")} />} />}
+      <div ref={interview} hidden={view === "cover"} tabIndex={-1}>
+        <ChatWindow display={display} view={view} started={hasStarted} navigate={navigate} />
+      </div>
     </>
   );
 }

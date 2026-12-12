@@ -57,6 +57,7 @@ export function savePreferences(preferences: Preferences): boolean {
  */
 export function applyPreferences(preferences: Preferences): void {
   const root = document.documentElement;
+  root.dataset.theme = preferences.theme;
   root.style.colorScheme = preferences.theme === "device" ? "light dark" : preferences.theme;
   root.style.fontSize = `${TEXT_SIZE_PX[preferences.textSize]}px`;
   if (preferences.motion === "reduce") root.dataset.motion = "reduce";

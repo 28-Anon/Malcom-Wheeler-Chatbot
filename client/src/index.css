@@ -164,8 +164,6 @@ textarea {
   scroll-behavior: auto !important;
 }
 
- main
-
 /* Skip link (#205): hidden until it receives keyboard focus, then shown at the top left, as on BBC pages */
 .skip-link {
   position: absolute;
@@ -187,6 +185,11 @@ textarea {
 
 /* The reply that receives focus after each answer gets a visible focus ring for keyboard users (#205) */
 #latest-reply:focus-visible {
-  outline: 3px solid #005ec0;
-  outline-offset: 6px;
+  outline: 3px solid var(--outgoing, #005ec0);
+  outline-offset: 3px;
 }
+
+/* Static declarations let the production light-dark() transform honour the
+   existing Appearance choice, even when it differs from the device. */
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }

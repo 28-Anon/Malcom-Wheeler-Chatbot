@@ -5,6 +5,7 @@ interface Props {
   scheme: "light" | "dark";
   size: number;
   controls: ReactNode;
+  onSettings: () => void;
   onNotebook: (trigger: HTMLButtonElement) => void;
 }
 
@@ -37,7 +38,7 @@ function SampleForm({ cancel }: { cancel: () => void }) {
   );
 }
 
-export function ProfileMenu({ scheme, size, controls, onNotebook }: Props) {
+export function ProfileMenu({ scheme, size, controls, onNotebook, onSettings }: Props) {
   const id = useId();
   const trigger = useRef<HTMLButtonElement>(null);
   const menu = useRef<HTMLDivElement>(null);
@@ -88,6 +89,7 @@ export function ProfileMenu({ scheme, size, controls, onNotebook }: Props) {
       <div popover="auto" id={id} className="reader-menu" ref={menu}>
         <button onClick={open}>Account</button>
         <small>Reader profile · Demo</small>
+        <button onClick={() => { menu.current?.hidePopover(); onSettings(); }}>Settings</button>
       </div>
       {visible && <dialog className="reader-page interview-shell" ref={account} aria-labelledby={id+"-title"}
         style={{ colorScheme: scheme, fontSize: size+"em" }}

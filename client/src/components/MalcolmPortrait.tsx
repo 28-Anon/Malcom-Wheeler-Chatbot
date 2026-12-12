@@ -62,7 +62,7 @@ function reaction(mood: Mood, nodeId = "", last?: string): string {
 // switch never counts as another reply. The final message is the current turn.
 function previousExpression(messages: readonly ChatMessage[] = []) {
   let last: string | undefined;
-  for (const message of messages.slice(0, -1)) {
+  for (const message of messages.slice(0, messages.findLastIndex(message => message.speaker === "mwn"))) {
     if (message.speaker !== "mwn" || !message.mood) continue;
     last = scenes[message.nodeId ?? ""]?.image ?? reaction(message.mood, message.nodeId, last);
   }
@@ -71,8 +71,8 @@ function previousExpression(messages: readonly ChatMessage[] = []) {
 
 export function MalcolmPortrait(props: PortraitProps) {
   const { mood, thinking, nodeId } = props;
-  const scene = nodeId && !thinking ? scenes[nodeId] : undefined;
-  const expression = scene?.image ?? (thinking ? "expressive-pondering" : reaction(mood, nodeId, previousExpression(props.messages)));
+  const scene = nodeId ? scenes[nodeId] : undefined;
+  const expression = scene?.image ?? (thinking && !props.messages?.length ? "expressive-pondering" : reaction(mood, nodeId, previousExpression(props.messages)));
   const still = new URL(`../../../docs/design/animations/${expression}.webp`, import.meta.url).href;
   const animation = new URL(`../../../docs/design/animations/${expression}.gif`, import.meta.url).href;
 
