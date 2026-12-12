@@ -253,7 +253,7 @@ export function ChatWindow({ view: active, started, navigate: go, display }: Cha
   const masthead = (
     <div className="desk-bar">
       <button className="desk-brand" onClick={() => go("cover")} aria-label="The Major’s Desk — Home">
-        <b aria-hidden="true">W</b> The Major’s Desk
+        <span className="desk-monogram" aria-hidden="true" /> The Major’s Desk
       </button>
       <div className="desk-tools">
         <DeskTools display={display} notebook={reading ? <span className="book-current">Notebook</span> : notebookButton}

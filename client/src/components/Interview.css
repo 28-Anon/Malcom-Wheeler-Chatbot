@@ -15,7 +15,8 @@
 .interview-shell button { cursor: pointer; }
 .interview-shell :focus-visible { outline: 3px solid var(--outgoing); outline-offset: 3px; }
 .desk-brand { background:transparent; color:inherit; border:0; padding:0; cursor:pointer; font: 1.85rem "Desk Serif",serif; }
-.desk-brand b { color: var(--accent); font: bold 1.35em "Desk Condensed",sans-serif; }
+.desk-monogram::before { content: "W" / ""; }
+.desk-monogram, .desk-brand b { color: var(--accent); font: bold 1.35em "Desk Condensed",sans-serif; }
 .desk-bar,.desk-edition { display:flex; align-items:center; justify-content:space-between; gap:1rem; flex-wrap:wrap; border-bottom:2px solid; padding-bottom:1rem; }
 .desk-edition { padding-block:1.15rem; }
 .desk-title { width:min(38rem,100%); min-width:0; }
