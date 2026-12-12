@@ -45,6 +45,7 @@
 }
 
 .masthead {
+  flex-wrap: wrap;
   grid-area: brand;
   display: flex;
   align-items: center;
