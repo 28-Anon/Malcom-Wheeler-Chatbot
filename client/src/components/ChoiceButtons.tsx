@@ -1,3 +1,4 @@
+import { useId } from "react";
 import type { ChoiceView } from "../types/dialogue";
 import styles from "./ChoiceButtons.module.css";
 
@@ -16,13 +17,18 @@ interface ChoiceButtonsProps {
  * @param props.disabled - Prevents selection while a reply is pending.
  */
 export function ChoiceButtons({ choices, onChoose, disabled = false, legend = "Choose a reply" }: ChoiceButtonsProps) {
+  const countId = useId();
   if (choices.length === 0) {
     return null;
   }
 
   return (
-    <fieldset className={styles.choices}>
+    // The option count is read with the group name, e.g. "What will you ask next? 3 options" (#205)
+    <fieldset className={styles.choices} aria-describedby={countId}>
       <legend>{legend}</legend>
+      <span id={countId} className={styles.visuallyHidden}>
+        {choices.length === 1 ? "1 option" : `${choices.length} options`}
+      </span>
       {choices.map((choice) => (
         <button
           key={choice.id}

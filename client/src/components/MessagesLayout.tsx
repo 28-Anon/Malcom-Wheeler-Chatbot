@@ -7,6 +7,7 @@ interface MessagesLayoutProps {
   ref?: Ref<HTMLElement>;
   messages: ChatMessage[];
   onInterview?: () => void;
+  notebook?: ReactNode;
   portrait?: ReactNode;
   status?: ReactNode;
   suggestedReplies?: ReactNode;
@@ -17,6 +18,7 @@ interface MessagesLayoutProps {
 export function MessagesLayout({
   ref,
   messages,
+  notebook,
   portrait,
   status,
   onInterview,
@@ -26,7 +28,7 @@ export function MessagesLayout({
   return (
     <main ref={ref} className={styles.page}>
       <div className={styles.masthead}>
-        <b aria-hidden="true">W</b> The Major’s Desk
+        <b aria-hidden="true">W</b> The Major’s Desk {notebook}
       </div>
       <header className={styles.edition}>
         <div>

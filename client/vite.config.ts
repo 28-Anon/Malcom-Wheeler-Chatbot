@@ -5,7 +5,7 @@ import react from "@vitejs/plugin-react";
 export default defineConfig({
   plugins: [react()],
   server: {
-    fs: { allow: [".", "../docs/design/animations"] },
+    fs: { allow: [".", "../docs/design/animations", "../docs/design/illustrated-frontend"] },
     proxy: { "/api": "http://localhost:3000" },
   },
   test: {

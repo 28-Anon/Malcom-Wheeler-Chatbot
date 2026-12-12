@@ -35,7 +35,7 @@ test("plays a full conversation with choices and a typed question, reaches an en
   await page.getByRole("button", { name: "End conversation" }).click();
   await expect(page.getByText(/Is that everything, then\?/)).toBeVisible();
   await page.getByRole("button", { name: "Thank you for your time, Major." }).click();
-  await expect(page.getByRole("heading", { name: "The interview is over" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Unfinished business", level: 1 })).toBeVisible();
 
   // 4. The conversation is still there to reread, with the explored topic listed
   const history = page.getByRole("log", { name: "Conversation" });
@@ -44,7 +44,7 @@ test("plays a full conversation with choices and a typed question, reaches an en
   await expect(page.getByRole("listitem").filter({ hasText: "Army career" }).last()).toBeVisible();
 
   // 5. Start again: back to the opening line, with no topics found
-  await page.getByRole("button", { name: "Start a new conversation" }).click();
+  await page.getByRole("button", { name: "Start a new interview" }).click();
   await expect(page.getByText("Come in, come in.")).toBeVisible();
   await expect(page.getByRole("heading", { name: /Topics discovered\s*0 of 5/ })).toBeVisible();
 });
@@ -60,7 +60,7 @@ test("works the same in the Messages view", async ({ page }) => {
 
   await page.getByRole("button", { name: "End conversation" }).click();
   await page.getByRole("button", { name: "Thank you for your time, Major." }).click();
-  await expect(page.getByRole("heading", { name: "The interview is over" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Unfinished business", level: 1 })).toBeVisible();
 });
 
 test("explains the problem when a question is too long, and won't send it", async ({ page }) => {
@@ -75,6 +75,7 @@ test("explains the problem when a question is too long, and won't send it", asyn
   await page.getByPlaceholder("Ask a question…").fill("Were you in the army?");
   await expect(page.getByRole("button", { name: "Send" })).toBeEnabled();
 });
+
 
 test("3.5: carries on the conversation after the page is refreshed", async ({ page }) => {
   await beginInterview(page);
@@ -105,4 +106,52 @@ test("3.5: starts a new conversation with a note if the server has forgotten the
 
   await expect(page.getByText("Your last conversation couldn't be restored, so here's a fresh start.")).toBeVisible();
   await expect(page.getByText("Come in, come in.")).toBeVisible();
+});
+
+test("Notebook keeps the draft, includes the ending, and resets with the session", async ({ page }) => {
+  await beginInterview(page);
+  const button = (name: string) => page.getByRole("button", { name });
+  await button("Ask your own question").click();
+  const draft = page.getByPlaceholder("Ask a question…");
+  await draft.fill("Unsent question");
+  await button("Notebook").click();
+  await expect(page.getByRole("main")).toHaveCount(1);
+  await expect(page.getByRole("listitem")).toHaveCount(1);
+  await button("Read transcript").click();
+  await button("Return to interview").click();
+  await expect(draft).toHaveValue("Unsent question");
+  await button("Messages").click();
+  await button("Notebook").click();
+  await button("Return to messages").click();
+  await button("End conversation").click();
+  await button("Thank you for your time, Major.").click();
+  await button("Read your comic").click();
+  await expect(page.getByRole("listitem").last()).toContainText("that's enough for one day");
+  await button("Back to the ending").click();
+  await button("Start a new interview").click();
+  await expect(page.getByText("Come in, come in.")).toBeVisible();
+  await button("Notebook").click();
+  await expect(page.getByRole("listitem")).toHaveCount(1);
+});
+
+test("long questions reflow in large comic panels and the transcript", async ({ page }) => {
+  await beginInterview(page);
+  await page.getByRole("button", { name: "Ask your own question" }).click();
+  const question = "a".repeat(200);
+  await ask(page, question);
+  await expect(page.getByPlaceholder("Ask a question…")).toBeEnabled();
+  await page.getByRole("button", { name: "Notebook" }).click();
+  await page.getByRole("button", { name: "Appearance" }).click();
+  await page.getByRole("radio", { name: "Largest (24 px)" }).check();
+  await page.getByRole("button", { name: "Done" }).click();
+  for (const view of ["Comic", "Transcript"]) {
+    await page.getByRole("button", { name: view, exact: true }).click();
+    for (const width of [375, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      const caption = page.getByText(question, { exact: true });
+      await expect(caption).toBeVisible();
+      expect(await caption.evaluate(el => el.scrollWidth <= el.clientWidth && el.scrollHeight <= el.clientHeight)).toBe(true);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+    }
+  }
 });

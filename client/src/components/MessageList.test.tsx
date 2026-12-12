@@ -47,12 +47,14 @@ describe("MessageList", () => {
   // ---------------------------------------------------------------
   // Test 3: Announcing new messages to screen readers
   // ---------------------------------------------------------------
-  it("announces new messages to screen readers", () => {
+  it("marks the Major's newest reply as the focus target, instead of reading out every change (#205)", () => {
     render(<MessageList messages={messages} />);
 
-    // role="log" with aria-live="polite" makes screen readers read out new
-    // messages without interrupting what the user is doing
-    expect(screen.getByRole("log")).toHaveAttribute("aria-live", "polite");
+    // ChatWindow moves focus to the newest reply, so an automatic read-out would read it twice
+    expect(screen.getByRole("log")).toHaveAttribute("aria-live", "off");
+    const latest = document.getElementById("latest-reply");
+    expect(latest).toHaveAttribute("tabindex", "-1");
+    expect(latest).toHaveTextContent(messages.at(-1)!.text);
   });
 
   // ---------------------------------------------------------------

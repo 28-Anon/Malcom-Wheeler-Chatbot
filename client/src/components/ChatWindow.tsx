@@ -1,3 +1,4 @@
+import { ProfileMenu } from "./ProfileMenu";
 import { useEffect, useRef, useState } from "react";
 import type { ChatMessage, DialogueResponse } from "../types/dialogue";
 import { getSessionId, resumeConversation, sendChoice, sendQuestion, startConversation } from "../api/client";
@@ -6,19 +7,24 @@ import { thinkingTime, waitToThink } from "../thinking";
 import { ApiError, describeError, type ErrorNotice } from "../api/errors";
 import messagesStyles from "./Messages.module.css";
 import { ChoiceButtons } from "./ChoiceButtons";
+import { Notebook } from "./Notebook";
 import { EndingScreen } from "./EndingScreen";
 import { MalcolmPortrait } from "./MalcolmPortrait";
 import { MessagesLayout } from "./MessagesLayout";
 import { QuestionInput } from "./QuestionInput";
 import { TopicsTracker } from "./TopicsTracker";
+import { AppearanceSettings } from "./AppearanceSettings";
+import { usePreferences } from "../usePreferences";
 
 import flashbackArt from "../assets/publisher-flashback.jpg";
 import titleArt from "../assets/publishers-desk.webp";
 import "./Interview.css";
 
 /** Creates a chat message with a unique id. */
-function createMessage(speaker: ChatMessage["speaker"], text: string): ChatMessage {
-  return { id: crypto.randomUUID(), speaker, text };
+function createReply(response: DialogueResponse): ChatMessage {
+  const { id, text, mood } = response.node;
+  return { id: crypto.randomUUID(), speaker: "mwn", text, mood,
+    nodeId: response.transientReply ? undefined : id };
 }
 
 
@@ -55,7 +61,7 @@ async function openConversation(): Promise<Opening> {
   }
 
   const response = await startConversation();
-  return { response, messages: [createMessage("mwn", response.node.text)], notice };
+  return { response, messages: [createReply(response)], notice };
 }
 /**
  * Main conversation screen. Holds the conversation state, sends the user's
@@ -64,9 +70,8 @@ async function openConversation(): Promise<Opening> {
 export function ChatWindow() {
   const [mode, setMode] = useState<"Interview" | "Messages">("Interview");
   const [ask, setAsk] = useState(false);
-  const [scheme, setScheme] = useState<"light" | "dark">(() =>
-    window.matchMedia?.("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-  const [fontSize, setFontSize] = useState(1);
+  // Theme, text size and motion (#165), saved on this device
+  const { preferences, update, saved } = usePreferences();
   const editor = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (ask) editor.current?.querySelector("input")?.focus();
@@ -79,18 +84,29 @@ export function ChatWindow() {
 
   const main = useRef<HTMLElement>(null);
   const opening = useRef<Promise<Opening> | null>(null);
-  const restoreFocus = useRef(false);
+  // True from the start, so the opening line is focused when the interview opens
+  const restoreFocus = useRef(true);
 
-  // Disabling the controls during a request leaves keyboard focus on the body.
+  /**
+   * Moves keyboard focus to Malcolm's latest reply, so screen readers read it out and
+   * one Tab reaches the choices (#205). Falls back to the first enabled control.
+   */
+  function focusLatestReply() {
+    const reply = document.getElementById("latest-reply");
+    const fallback = main.current?.querySelector<HTMLElement>("fieldset button:enabled, button:enabled, input:enabled");
+    (reply ?? fallback)?.focus();
+  }
+
+  // After every reply (and the opening line), move focus to the new reply. Without this, focus stayed
+  // on a reply button that now held a different reply, and pressing Enter again sent it (#205).
   useEffect(() => {
-    if (loading || !restoreFocus.current) return;
+    if (loading || !restoreFocus.current || !current) return;
     restoreFocus.current = false;
-    if (document.activeElement === document.body) {
-      (main.current?.querySelector<HTMLElement>("fieldset button:enabled") ?? main.current?.querySelector<HTMLElement>("button:enabled, input:enabled"))?.focus();
-    }
-  }, [loading]);
+    focusLatestReply();
+  }, [loading, current]);
+
   /** Shows what the conversation opened with. */
-  function show(opened: Opening) {
+  function showOpening(opened: Opening) {
     setCurrent(opened.response);
     setMessages(opened.messages);
     setNotice(opened.notice);
@@ -110,7 +126,7 @@ export function ChatWindow() {
     setError(null);
     if (fresh) clearConversation();
     try {
-      show(await openConversation());
+      showOpening(await openConversation());
     } catch (failure) {
       setError(describeError(failure, false));
     } finally {
@@ -141,7 +157,7 @@ export function ChatWindow() {
     setError(null);
     setNotice(null);
     restoreFocus.current = true;
-    const sent = createMessage("user", userText);
+    const sent: ChatMessage = { id: crypto.randomUUID(), speaker: "user", text: userText };
     setMessages((previous) => [...previous, sent]);
     const started = Date.now();
     try {
@@ -149,7 +165,7 @@ export function ChatWindow() {
       // Malcolm "types" for a moment based on reply length, so replies don't appear instantly (#151)
       await waitToThink(thinkingTime(response.node.text), Date.now() - started);
       setCurrent(response);
-      setMessages((previous) => [...previous, createMessage("mwn", response.node.text)]);
+      setMessages((previous) => [...previous, createReply(response)]);
     } catch (failure) {
       // Take the unsent message back out, so sending it again doesn't show it twice
       setMessages((previous) => previous.filter((message) => message.id !== sent.id));
@@ -166,7 +182,7 @@ export function ChatWindow() {
     opening.current ??= openConversation();
     opening.current
       .then((opened) => {
-        if (!cancelled) show(opened);
+        if (!cancelled) showOpening(opened);
       })
       .catch((failure: unknown) => {
         if (!cancelled) setError(describeError(failure, false));
@@ -180,15 +196,75 @@ export function ChatWindow() {
     };
   }, []);
 
+  const [reading, setReading] = useState(false);
+  const opener = useRef<HTMLButtonElement | null>(null);
+  function openNotebook(event: React.MouseEvent<HTMLButtonElement>) {
+    opener.current = event.currentTarget;
+    setReading(true);
+  }
+  useEffect(() => {
+    if (!reading && opener.current) {
+      opener.current.focus();
+      opener.current = null;
+    }
+  }, [reading]);
+
+  const notebookButton = <button type="button" className="open-notebook" onClick={openNotebook}>Notebook</button>;
+    // Appearance (#165) is offered in the masthead and inside the Account dialog (#166)
+  const appearanceControls = <AppearanceSettings preferences={preferences} saved={saved} onChange={update} />;
+  const resolvedScheme = preferences.theme !== "device" ? preferences.theme
+    : window.matchMedia?.("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  const profile = (
+    <ProfileMenu scheme={resolvedScheme} size={1} controls={appearanceControls}
+      onNotebook={button => {
+        if (!reading) {
+          opener.current = button;
+          setReading(true);
+        }
+      }} />
+  );
+  const masthead = (
+    <div className="desk-bar">
+      <span className="desk-brand"><b aria-hidden="true">W</b> The Major’s Desk</span>
+      <div className="desk-tools">
+        {reading ? <span className="book-current">Notebook</span> : notebookButton}
+        {profile}
+        {appearanceControls}
+      </div>
+    </div>
+  );
+
+  // Text size and theme are applied to the whole page by usePreferences, so rem and em sizes both scale.
+  const appearance = { colorScheme: preferences.theme === "device" ? "light dark" : preferences.theme };
+  // Keep the chat mounted so opening the notebook preserves unsent drafts.
+  // "Skip to conversation" is the first Tab stop, as on BBC pages (#205). It moves focus without
+  // changing the URL, so the browser's Back button keeps working.
+  const skipLink = !reading && !current?.state.ended && (
+    <a className="skip-link" href="#latest-reply"
+      onClick={(event) => { event.preventDefault(); focusLatestReply(); }}>Skip to conversation</a>
+  );
+  const show = (chat: React.ReactNode) => (
+    <>
+      {skipLink}
+      <div hidden={reading}>{chat}</div>
+      {reading && <main className="interview-shell" style={appearance}>
+        {masthead}
+        <Notebook messages={messages} topics={current?.state.topicsVisited ?? []}
+          large={preferences.textSize !== "default"} onReturn={() => setReading(false)}
+          returnLabel={current?.state.ended ? "Back to the ending" : mode === "Messages" ? "Return to messages" : "Return to interview"} />
+      </main>}
+    </>
+  );
+
   if (current?.state.ended) {
-    return (
-      <main className="interview-shell" ref={main}>
-        <EndingScreen ending={current.node} state={current.state} messages={messages} onRestart={() => void open(true)}/>
+    return show(
+      <main className="interview-shell" ref={main} style={appearance}>
+        <EndingScreen onReadComic={openNotebook} masthead={masthead} ending={current.node} state={current.state} messages={messages} onRestart={() => { setMode("Interview"); void open(true); }} />
       </main>
     );
   }
 
-  const portrait = <MalcolmPortrait nodeId={current?.transientReply ? undefined : current?.node.id}
+  const portrait = <MalcolmPortrait messages={messages} nodeId={current?.transientReply ? undefined : current?.node.id}
     mood={current?.node.mood ?? "neutral"} thinking={loading} />;
   const flashback = !loading && !current?.transientReply &&
     ["founding_01", "founding_what_started"].includes(current?.node.id ?? "");
@@ -223,23 +299,15 @@ export function ChatWindow() {
   </>;
 
   if (mode === "Messages") {
-    return <MessagesLayout ref={main} messages={messages} portrait={<>{tracker}{portrait}</>}
+    return show(<MessagesLayout notebook={<>{notebookButton}{profile}</>} ref={main} messages={messages} portrait={<>{tracker}{portrait}</>}
       status={status} suggestedReplies={choices} questionInput={current && <>{question}{endButton}</>}
-      onInterview={() => setMode("Interview")} />;
+      onInterview={() => setMode("Interview")} />);
   }
 
-  return (
-    <main ref={main} className="interview-shell" style={{ colorScheme: scheme, fontSize: `${fontSize}em` }}>
+  return show(
+    <main ref={main} className="interview-shell" style={appearance}>
       <header>
-        <div className="desk-bar">
-          <span className="desk-brand"><b aria-hidden="true">W</b> The Major’s Desk</span>
-          <div className="desk-tools">
-            <button aria-label="Dark mode" aria-pressed={scheme === "dark"}
-              onClick={() => setScheme(scheme === "light" ? "dark" : "light")}>☾</button>
-            <button aria-label="Decrease text size" disabled={fontSize <= 1} onClick={() => setFontSize(fontSize - .25)}>A−</button>
-            <button aria-label="Increase text size" disabled={fontSize >= 1.75} onClick={() => setFontSize(fontSize + .25)}>A+</button>
-          </div>
-        </div>
+        {masthead}
         <div className="desk-edition">
           <div className="desk-title"><p>New York　/　1964</p><img src={titleArt} alt="At the Publisher’s Desk" /></div>
           <nav aria-label="Conversation view">{(["Interview", "Messages"] as const).map(view =>
@@ -255,7 +323,8 @@ export function ChatWindow() {
           <h1>Malcolm Wheeler-Nicholson</h1>
           <p className="desk-mood">☺ Mood · {moodLabel}</p>
           {tracker}
-          <div aria-live="polite">{current && <blockquote>{current.node.text}</blockquote>}</div>
+          {/* Focus moves here after each reply, so it is read out once (no aria-live, which read it twice) */}
+          {current && <blockquote id="latest-reply" tabIndex={-1}>{current.node.text}</blockquote>}
           {status}{choices}
           {current && <>
             <button className="ask-own" aria-expanded={ask} onClick={() => setAsk(!ask)}>Ask your own question</button>
