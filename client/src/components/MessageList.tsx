@@ -30,7 +30,9 @@ export function MessageList({ messages }: MessageListProps) {
   }, [messages.length]);
 
   return (
-    <ol className={styles.log} role="log" aria-label="Conversation" aria-live="polite">
+    // role="log" goes on a wrapper: on the <ol> itself it would hide the list from screen readers (#96)
+    <div role="log" aria-label="Conversation" aria-live="polite">
+      <ol className={styles.log}>
       {messages.map((message, index) => (
         <li
           key={message.id}
@@ -43,6 +45,7 @@ export function MessageList({ messages }: MessageListProps) {
           <p className={styles.bubble}>{message.text}</p>
         </li>
       ))}
-    </ol>
+      </ol>
+    </div>
   );
 }
