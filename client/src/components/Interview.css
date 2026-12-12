@@ -1,4 +1,4 @@
-#root:has(.interview-shell) { width: 100%; border: 0; }
+#root:has(.interview-shell, .conversation-frame) { width: 100%; border: 0; }
 .interview-shell {
   --paper: light-dark(#f6f1e6,#111b29);
   --ink: light-dark(#19263a,#f4ebdd);
@@ -14,14 +14,15 @@
 }
 .interview-shell button { cursor: pointer; }
 .interview-shell :focus-visible { outline: 3px solid var(--outgoing); outline-offset: 3px; }
-.desk-brand { font: 1.85rem "Desk Serif",serif; }
-.desk-brand b { color: var(--accent); font: bold 1.35em "Desk Condensed",sans-serif; }
+.desk-brand { background:transparent; color:inherit; border:0; padding:0; cursor:pointer; font: 1.85rem "Desk Serif",serif; }
+.desk-monogram::before { content: "W" / ""; }
+.desk-monogram, .desk-brand b { color: var(--accent); font: bold 1.35em "Desk Condensed",sans-serif; }
 .desk-bar,.desk-edition { display:flex; align-items:center; justify-content:space-between; gap:1rem; flex-wrap:wrap; border-bottom:2px solid; padding-bottom:1rem; }
 .desk-edition { padding-block:1.15rem; }
 .desk-title { width:min(38rem,100%); min-width:0; }
 .desk-title img { display:block; width:100%; }
-.desk-title p,.interview-copy h1,.desk-caption,.desk-footer { font:700 1rem/1.5 "Desk Sans",sans-serif; letter-spacing:normal; }
-.desk-title p,.interview-copy h1 { color:var(--accent); }
+.desk-title p,.interview-copy > h2,.desk-caption,.desk-footer { font:700 1rem/1.5 "Desk Sans",sans-serif; letter-spacing:normal; }
+.desk-title p,.interview-copy > h2 { color:var(--accent); }
 .desk-edition nav { display:flex; }
 .desk-edition button,.desk-tools button,.ask-own,.end-interview {
   background:var(--incoming); color:var(--ink); border:1px solid; padding:.65rem 1rem; font:700 1rem/1.5 "Desk Sans",sans-serif;
@@ -32,11 +33,11 @@
 .interview-grid figure { position:sticky; top:1rem; margin:0; }
 .interview-grid figure img { display:block; width:100%; max-height:78vh; object-fit:contain; background:var(--incoming); box-sizing:border-box; height:auto; border:2px solid var(--ink); }
 .interview-copy { min-width:0; }
-.interview-copy h1 { font-size:1rem; }
+.interview-copy > h2 { font-size:1rem; }
 .interview-copy blockquote { margin:1rem 0 1.4rem; font:clamp(1.6em,calc(1.2em + 1.35vw),2.55em)/1.5 "Desk Serif",serif; overflow-wrap:anywhere; }
 .interview-copy blockquote::before { content:"“"; }
 .interview-copy blockquote::after { content:"”"; }
-.desk-mood { color:light-dark(#11615b,#8ce0cf); font-weight:700; }
+
 .interview-copy fieldset { grid-template-columns:1fr; }
 .interview-copy fieldset button,.ask-own { text-align:left; width:100%; line-height:1.5; }
 .interview-copy fieldset button::after,.ask-own::after { content:"→"; float:right; }
@@ -50,7 +51,7 @@
  .desk-tools button { padding:.5rem; }
 }
 .interview-grid figcaption { position:absolute; bottom:.65rem; left:.65rem; background:#19263a; color:#fffcf5; padding:.4rem .7rem; font-weight:700; font-size:1rem; }
-.interview-copy h1 { margin:.6rem 0; }
+.interview-copy > h2 { margin:.6rem 0; }
 @media(max-width:720px) { .interview-grid figure { position:relative; top:0; } }
 
 /* Error notice and start instruction (#67, #97) */
@@ -58,3 +59,130 @@
 .interview-shell [role="alert"] p { margin:0 0 .5rem; }
 .interview-shell [role="alert"] button { background:var(--ink); color:var(--incoming); border:1px solid var(--ink); padding:.65rem 1rem; font:700 1rem/1.5 "Desk Sans",sans-serif; cursor:pointer; }
 .interview-shell .start-hint { margin:.5rem 0 0; color:var(--muted, inherit); }
+
+.conversation-frame .desk-bar { min-height: 76px; padding: 0; }
+.desk-navigation .desk-edition { flex-wrap: nowrap; }
+.desk-title h1 { position: relative; overflow: hidden; aspect-ratio: 1344 / 170; margin: 0; }
+.desk-title img { position: absolute; height: auto; top: 50%; transform: translateY(-50%); }
+.desk-edition nav { width: min(40%, 400px); flex: none; }
+.desk-edition button { flex: 1; padding: .5em .25em; cursor: pointer; }
+.desk-navigation button:focus-visible { outline: 3px solid var(--outgoing); outline-offset: 2px; }
+.desk-navigation .appearance-panel { max-height: calc(100dvh - 100px); overflow: auto; }
+.interview-copy blockquote {
+  color: var(--mood-ink);
+  background: var(--mood-paper);
+  border-inline-start: 4px solid;
+  padding: .4em .55em;
+}
+
+/* The header and artwork occupy their own tracks, outside the scrollport. */
+main.conversation-frame {
+  display: grid;
+  height: min(100dvh, var(--visible-height, 100dvh));
+  min-height: 0;
+  padding-block: 0;
+  grid-template-rows: auto minmax(0, 1fr);
+  grid-template-areas: "brand brand" "portrait chat";
+  container-type: size;
+}
+main:where(.interview-shell).conversation-frame {
+  grid-template-columns: minmax(0,.95fr) minmax(0,1fr);
+  column-gap: 4.5%;
+}
+.conversation-frame .interview-grid { display: contents; }
+.conversation-frame > .desk-navigation { grid-area: brand; margin-bottom: 0; }
+.conversation-frame .conversation-art {
+  grid-area: portrait;
+  position: relative;
+  top: auto;
+  align-self: start;
+  margin-top: 14px;
+}
+.conversation-frame .conversation-art picture { display: block; position: static; }
+.conversation-frame .conversation-art img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 100cqh;
+  object-fit: contain;
+}
+.conversation-frame .conversation-scroll {
+  grid-area: chat;
+  /* Contain absolute screen-reader hints inside this scrollport. */
+  position: relative;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 14px 8px 2rem;
+  scroll-padding-block: 12px;
+  overflow-wrap: anywhere;
+}
+.conversation-scroll > * { flex-shrink: 0; }
+.conversation-frame .conversation-scroll:focus-visible { outline-offset: -3px; }
+.conversation-scroll :focus-visible { outline: 3px solid var(--outgoing); outline-offset: 2px; }
+
+/* Size the illustration against its actual track as the header grows with text size. */
+@media (min-width: 56.01rem) {
+  .conversation-frame .conversation-art {
+    align-self: stretch;
+    min-height: 0;
+    margin-bottom: 10px;
+    container-type: size;
+  }
+  .conversation-frame .conversation-art img { max-width: 100cqh; }
+}
+
+@container (height < 650px) {
+  .desk-navigation .desk-bar { min-height: 50px; }
+  .desk-navigation .desk-edition { padding-block: 6px; min-height: 0; }
+  .desk-navigation .desk-title { max-width: 400px; }
+
+}
+
+@media (max-width: 56rem) {
+  main.conversation-frame {
+    --thumb: clamp(64px, 20vw, 90px);
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "brand" "chat";
+  }
+  .conversation-frame .conversation-art {
+    grid-area: brand;
+    align-self: end;
+    width: var(--thumb);
+    padding: 0;
+    margin: 0 0 15px;
+    border: 0;
+  }
+  .conversation-frame .conversation-art img { height: var(--thumb); }
+  .conversation-art figcaption { inset: auto 0 0; font-size: 10px; padding: 1px; text-align: center; }
+  .conversation-frame .desk-navigation .desk-bar { min-height: 50px; gap: 0; padding: 0; }
+  .conversation-frame .desk-navigation .desk-brand { font-size: min(5vw, 26px); }
+  .conversation-frame .desk-edition {
+    flex-direction: column;
+    padding: 6px 0 7px calc(var(--thumb) + 14px);
+    gap: 5px;
+    min-height: 0;
+  }
+  .conversation-frame .desk-title p { display: block; font-size: 12px; margin: 0 0 2px; }
+  .conversation-frame .desk-edition nav { width: 100%; }
+  .conversation-frame .desk-edition button { min-height: 44px; font-size: 16px; }
+  .conversation-frame .interview-copy blockquote { font-size: 1.3em; margin-block: .6em; }
+  .desk-navigation .desk-bar { flex-wrap: nowrap; }
+  .desk-navigation .desk-tools { gap: 4px; align-items: center; }
+  .desk-navigation .desk-tools > button, .desk-navigation .desk-tools > .appearance > button {
+    min-height: 44px;
+    padding: 4px;
+    font-size: 16px;
+  }
+  .desk-navigation .desk-tools .reader-trigger { min-width: 44px; }
+  .desk-navigation .desk-brand { line-height: 1; }
+  .desk-navigation .desk-title p { text-transform: uppercase; }
+  .desk-navigation .desk-edition button { padding-inline: 2px; }
+  .desk-navigation .desk-bar .open-notebook { font-size: 0; min-width: 44px; }
+  .desk-navigation .open-notebook svg { display: block; margin: auto; }
+  .desk-navigation .desk-bar .appearance > button { font-size: 0; min-width: 44px; }
+  .desk-navigation .desk-bar .appearance > button::before { content: "◐" / ""; font-size: 24px; }
+}
+@media (min-width: 56.01rem) {
+  .desk-navigation .open-notebook svg { display: none; }
+}

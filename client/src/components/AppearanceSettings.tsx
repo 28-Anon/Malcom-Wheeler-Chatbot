@@ -20,6 +20,7 @@ const MOTION_OPTIONS: Option<Motion>[] = [
 ];
 
 interface Props {
+  trigger?: React.RefObject<HTMLButtonElement | null>;
   preferences: Preferences;
   saved: boolean;
   onChange: <K extends keyof Preferences>(key: K, value: Preferences[K]) => void;
@@ -30,10 +31,11 @@ interface Props {
  * Uses native radio buttons, so arrow keys move between options and screen readers
  * announce each group. Escape or Done closes the panel and returns focus to the button.
  */
-export function AppearanceSettings({ preferences, saved, onChange }: Props) {
+export function AppearanceSettings({ trigger, preferences, saved, onChange }: Props) {
   const [open, setOpen] = useState(false);
   const id = useId();
-  const button = useRef<HTMLButtonElement>(null);
+  const localButton = useRef<HTMLButtonElement>(null);
+  const button = trigger ?? localButton;
   const panel = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -63,7 +65,7 @@ export function AppearanceSettings({ preferences, saved, onChange }: Props) {
 
   return (
     <div className="appearance">
-      <button type="button" ref={button} aria-expanded={open} aria-controls={`${id}-panel`}
+      <button type="button" ref={button} aria-label="Appearance" aria-expanded={open} aria-controls={`${id}-panel`}
         onClick={() => (open ? close() : setOpen(true))}>Appearance</button>
       {open && (
         <div id={`${id}-panel`} ref={panel} className="appearance-panel" role="group" aria-labelledby={`${id}-title`}

@@ -6,8 +6,17 @@ import { getSessionId, resumeConversation, sendChoice, sendQuestion, startConver
 import { loadConversation, saveConversation } from "../conversationStorage";
 import { mockEnding, mockStart } from "../test/fixtures";
 import type { DialogueResponse } from "../types/dialogue";
-import { ChatWindow } from "./ChatWindow";
+import { ChatWindow as Conversation, type DeskView } from "./ChatWindow";
+import { useState } from "react";
+import { usePreferences } from "../usePreferences";
 import { ApiError } from "../api/errors";
+
+// Isolate the conversation from browser history. App.test.tsx covers Back and Forward.
+function ChatWindow() {
+  const [view, setView] = useState<DeskView>("interview");
+  const display = usePreferences();
+  return <Conversation started view={view} navigate={setView} display={display} />;
+}
 
 // Replace the real API functions with fakes, so each test controls what the "server" returns
 vi.mock("../api/client");
@@ -269,7 +278,7 @@ describe("ChatWindow", () => {
     const page = within(screen.getByRole("main"));
     expect(page.getByText("The Major’s Desk")).toBeVisible();
     expect(page.getByText("Messages")).toBeVisible();
-    expect(page.getByText("At the Publisher’s Desk")).toBeVisible();
+    expect(page.getByRole("heading", { name: "At the Publisher’s Desk" })).toBeVisible();
     expect(page.getByRole("heading", { name: "Malcolm Wheeler-Nicholson" })).toBeVisible();
     expect(await page.findByText(mockStart.node.text)).toBeVisible();
     expect(startConversation).toHaveBeenCalledTimes(1);
@@ -314,6 +323,10 @@ describe("ChatWindow", () => {
     expect(items[0]).toHaveTextContent(mockStart.node.text);
     expect(items[1]).toHaveTextContent(path === "typed" ? typed : mockStart.choices[0].text);
     expect(items[2]).toHaveTextContent(mockReply.node.text);
+    expect(items[0]).toHaveAttribute("data-mood", "neutral");
+    expect(items[1]).not.toHaveAttribute("data-mood");
+    expect(items[2]).toHaveAttribute("data-mood", "proud");
+    expect(within(items[2]).getByText("Mood · Proud")).toHaveAttribute("data-icon", "smile");
     // Focus moves to the Major's new reply, so a screen reader reads it and one Tab reaches the choices (#205)
     expect(document.getElementById("latest-reply")).toHaveFocus();
     expect(document.getElementById("latest-reply")).toHaveTextContent(mockReply.node.text);

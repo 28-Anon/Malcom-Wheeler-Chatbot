@@ -1,0 +1,51 @@
+/* Each reply owns its colours, so subsequent turns cannot restyle it. */
+[data-mood="proud"] {
+  --mood-ink: light-dark(#214F87, #ADCFFF);
+  --mood-paper: light-dark(#DCE8F3, #182E49);
+}
+[data-mood="guarded"] {
+  --mood-ink: light-dark(#73551A, #F4D48B);
+  --mood-paper: light-dark(#F1E4C6, #372D19);
+}
+[data-mood="warm"] {
+  --mood-ink: light-dark(#14635F, #8CE0CF);
+  --mood-paper: light-dark(#D9ECE8, #123735);
+}
+[data-mood="amused"] {
+  --mood-ink: light-dark(#275541, #ACDFAD);
+  --mood-paper: light-dark(#DFEBDD, #1B3527);
+}
+[data-mood="bitter"] {
+  --mood-ink: light-dark(#913528, #FFB49A);
+  --mood-paper: light-dark(#F6DFD7, #442720);
+}
+[data-mood="angry"] {
+  --mood-ink: light-dark(#91183C, #FF9FB8);
+  --mood-paper: light-dark(#FBE0E8, #451A2D);
+}
+[data-mood="neutral"] {
+  --mood-ink: light-dark(#19263A, #F4EBDD);
+  --mood-paper: light-dark(#FFFCF5, #1B293B);
+}
+
+.desk-mood {
+  display: inline-flex;
+  align-items: center;
+  gap: .4em;
+  padding: .1em .55em;
+  border: 1px solid;
+  border-radius: 1em;
+  color: var(--mood-ink);
+  background: var(--mood-paper);
+  font: 700 max(16px, .94rem)/1.45 "Desk Sans", sans-serif;
+  white-space: nowrap;
+}
+.desk-mood svg {
+  width: 1em;
+  height: 1em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}

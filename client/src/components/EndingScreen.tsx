@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import unfinished from "../assets/unfinished-business.png";
 import animation from "../assets/final-edition.gif";
 import still from "../assets/final-edition.png";
 import "./EndingScreen.css";
@@ -28,6 +29,8 @@ export function EndingScreen({ onReadComic, masthead, ending, state, messages = 
   const heading = useRef<HTMLHeadingElement>(null);
   const [paused, setPaused] = useState(false);
   const transcript = useRef<HTMLHeadingElement>(null);
+  const title = titles[ending.id] ?? "The interview is over";
+  const illustrated = ending.id === "ending_unfinished";
   const last = messages.at(-1);
   const history = last?.speaker === "mwn" && last.text === ending.text ? messages.slice(0, -1) : messages;
   useEffect(() => {
@@ -57,7 +60,10 @@ export function EndingScreen({ onReadComic, masthead, ending, state, messages = 
     <section className="final-edition" aria-labelledby="ending-title">
       <header>{masthead}</header>
       <div className="edition-rule"><span>Final edition</span><span>New York　/　1964</span></div>
-      <h1 id="ending-title" ref={heading} tabIndex={-1}>{titles[ending.id] ?? "The interview is over"}</h1>
+      <h1 id="ending-title" ref={heading} tabIndex={-1}
+        className={illustrated ? "ending-art" : undefined} aria-label={illustrated ? title : undefined}>
+        {illustrated ? <img src={unfinished} width="1344" height="756" alt="" /> : title}
+      </h1>
       <div className="final-grid">
         <figure>
           <picture>

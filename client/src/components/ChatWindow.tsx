@@ -1,4 +1,8 @@
-import { ProfileMenu } from "./ProfileMenu";
+import { DeskTools } from "./DeskTools";
+import type { usePreferences } from "../usePreferences";
+import { AboutSection } from "./AboutSection";
+import { MoodLabel } from "./MoodLabel";
+import { safeMood } from "../mood";
 import { useEffect, useRef, useState } from "react";
 import type { ChatMessage, DialogueResponse } from "../types/dialogue";
 import { getSessionId, resumeConversation, sendChoice, sendQuestion, startConversation } from "../api/client";
@@ -13,11 +17,9 @@ import { MalcolmPortrait } from "./MalcolmPortrait";
 import { MessagesLayout } from "./MessagesLayout";
 import { QuestionInput } from "./QuestionInput";
 import { TopicsTracker } from "./TopicsTracker";
-import { AppearanceSettings } from "./AppearanceSettings";
-import { usePreferences } from "../usePreferences";
 
 import flashbackArt from "../assets/publisher-flashback.jpg";
-import titleArt from "../assets/publishers-desk.webp";
+import titleArt from "../assets/publishers-desk.png";
 import "./Interview.css";
 
 /** Creates a chat message with a unique id. */
@@ -63,15 +65,22 @@ async function openConversation(): Promise<Opening> {
   const response = await startConversation();
   return { response, messages: [createReply(response)], notice };
 }
-/**
- * Main conversation screen. Holds the conversation state, sends the user's
- * choices and questions to the API, and shows the replies, history and ending.
- */
-export function ChatWindow() {
-  const [mode, setMode] = useState<"Interview" | "Messages">("Interview");
+export type DeskView = "cover" | "interview" | "messages" | "notebook";
+interface ChatProps {
+  view: DeskView;
+  started: boolean;
+  navigate: (next: DeskView, replace?: boolean) => void;
+  display: ReturnType<typeof usePreferences>;
+}
+
+/** Owns the conversation and drafts while App handles view history. */
+export function ChatWindow({ view: active, started, navigate: go, display }: ChatProps) {
+  const reading = active === "notebook";
+  const from = window.history.state?.from;
+  const mode = (reading ? from : active) === "messages" ? "Messages" : "Interview";
   const [ask, setAsk] = useState(false);
   // Theme, text size and motion (#165), saved on this device
-  const { preferences, update, saved } = usePreferences();
+  const { preferences } = display;
   const editor = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (ask) editor.current?.querySelector("input")?.focus();
@@ -83,6 +92,24 @@ export function ChatWindow() {
   const [notice, setNotice] = useState<string | null>(null);
 
   const main = useRef<HTMLElement>(null);
+  // Safari can shrink only the visual viewport when the keyboard opens.
+  useEffect(() => {
+    const viewport = window.visualViewport;
+    const frame = main.current;
+    if (!viewport || !frame?.classList.contains("conversation-frame")) return;
+    function resize() {
+      if (!viewport || viewport.scale !== 1) return;
+      frame?.style.setProperty("--visible-height", viewport.height + "px");
+      const field = document.activeElement;
+      if (field instanceof HTMLInputElement && frame?.contains(field)) {
+        field.scrollIntoView({ block: "nearest" });
+      }
+    }
+    resize();
+    viewport.addEventListener("resize", resize);
+    return () => viewport.removeEventListener("resize", resize);
+  }, [active, current?.state.ended, started]);
+
   const opening = useRef<Promise<Opening> | null>(null);
   // True from the start, so the opening line is focused when the interview opens
   const restoreFocus = useRef(true);
@@ -94,16 +121,22 @@ export function ChatWindow() {
   function focusLatestReply() {
     const reply = document.getElementById("latest-reply");
     const fallback = main.current?.querySelector<HTMLElement>("fieldset button:enabled, button:enabled, input:enabled");
-    (reply ?? fallback)?.focus();
+    const pane = reply?.closest(".conversation-scroll");
+    if (reply && pane && reply.offsetHeight > pane.clientHeight - 24) {
+      reply.focus({ preventScroll: true });
+      reply.scrollIntoView?.({ block: "start", behavior: "instant" });
+    } else {
+      (reply ?? fallback)?.focus();
+    }
   }
 
   // After every reply (and the opening line), move focus to the new reply. Without this, focus stayed
   // on a reply button that now held a different reply, and pressing Enter again sent it (#205).
   useEffect(() => {
-    if (loading || !restoreFocus.current || !current) return;
+    if (loading || !restoreFocus.current || !current || reading || active === "cover") return;
     restoreFocus.current = false;
     focusLatestReply();
-  }, [loading, current]);
+  }, [loading, current, reading, active]);
 
   /** Shows what the conversation opened with. */
   function showOpening(opened: Opening) {
@@ -176,6 +209,7 @@ export function ChatWindow() {
   }
 
   useEffect(() => {
+    if (!started) return;
     let cancelled = false;
 
     // React StrictMode replays the effect. Both subscriptions must use one session.
@@ -194,13 +228,12 @@ export function ChatWindow() {
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [started]);
 
-  const [reading, setReading] = useState(false);
   const opener = useRef<HTMLButtonElement | null>(null);
   function openNotebook(event: React.MouseEvent<HTMLButtonElement>) {
     opener.current = event.currentTarget;
-    setReading(true);
+    go("notebook");
   }
   useEffect(() => {
     if (!reading && opener.current) {
@@ -209,27 +242,26 @@ export function ChatWindow() {
     }
   }, [reading]);
 
-  const notebookButton = <button type="button" className="open-notebook" onClick={openNotebook}>Notebook</button>;
-    // Appearance (#165) is offered in the masthead and inside the Account dialog (#166)
-  const appearanceControls = <AppearanceSettings preferences={preferences} saved={saved} onChange={update} />;
-  const resolvedScheme = preferences.theme !== "device" ? preferences.theme
-    : window.matchMedia?.("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-  const profile = (
-    <ProfileMenu scheme={resolvedScheme} size={1} controls={appearanceControls}
-      onNotebook={button => {
-        if (!reading) {
-          opener.current = button;
-          setReading(true);
-        }
-      }} />
-  );
+  if (active === "cover" && !started) return null;
+
+  const notebookButton = <button type="button" className="open-notebook" onClick={openNotebook} aria-label="Notebook">
+    <svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.8">
+      <path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14" />
+    </svg>
+    Notebook
+  </button>;
   const masthead = (
     <div className="desk-bar">
-      <span className="desk-brand"><b aria-hidden="true">W</b> The Major’s Desk</span>
+      <button className="desk-brand" onClick={() => go("cover")} aria-label="The Major’s Desk — Home">
+        <span className="desk-monogram" aria-hidden="true" /> The Major’s Desk
+      </button>
       <div className="desk-tools">
-        {reading ? <span className="book-current">Notebook</span> : notebookButton}
-        {profile}
-        {appearanceControls}
+        <DeskTools display={display} notebook={reading ? <span className="book-current">Notebook</span> : notebookButton}
+          onNotebook={button => {
+            if (reading) return;
+            opener.current = button;
+            go("notebook");
+          }} />
       </div>
     </div>
   );
@@ -246,12 +278,12 @@ export function ChatWindow() {
   const show = (chat: React.ReactNode) => (
     <>
       {skipLink}
-      <div hidden={reading}>{chat}</div>
+      {started && <div hidden={reading}>{chat}</div>}
       {reading && <main className="interview-shell" style={appearance}>
         {masthead}
         <Notebook messages={messages} topics={current?.state.topicsVisited ?? []}
-          large={preferences.textSize !== "default"} onReturn={() => setReading(false)}
-          returnLabel={current?.state.ended ? "Back to the ending" : mode === "Messages" ? "Return to messages" : "Return to interview"} />
+          large={preferences.textSize !== "default"} onReturn={() => from ? window.history.back() : go(started ? "interview" : "cover", true)}
+          returnLabel={from === "cover" || !started ? "Back to cover" : current?.state.ended ? "Back to the ending" : mode === "Messages" ? "Return to messages" : "Return to interview"} />
       </main>}
     </>
   );
@@ -259,17 +291,17 @@ export function ChatWindow() {
   if (current?.state.ended) {
     return show(
       <main className="interview-shell" ref={main} style={appearance}>
-        <EndingScreen onReadComic={openNotebook} masthead={masthead} ending={current.node} state={current.state} messages={messages} onRestart={() => { setMode("Interview"); void open(true); }} />
+        <EndingScreen onReadComic={openNotebook} masthead={masthead} ending={current.node} state={current.state} messages={messages} onRestart={() => { go("interview", true); void open(true); }} />
+        <AboutSection />
       </main>
     );
   }
 
   const portrait = <MalcolmPortrait messages={messages} nodeId={current?.transientReply ? undefined : current?.node.id}
-    mood={current?.node.mood ?? "neutral"} thinking={loading} />;
-  const flashback = !loading && !current?.transientReply &&
+    mood={safeMood(current?.node.mood)} thinking={loading} />;
+  const flashback = !current?.transientReply &&
     current?.node.id === "founding_what_started";
-  const mood = current?.node.mood ?? "neutral";
-  const moodLabel = mood.charAt(0).toUpperCase() + mood.slice(1);
+  const mood = safeMood(current?.node.mood);
   const choices = current && <ChoiceButtons choices={current.choices} disabled={loading}
     legend={mode === "Interview" ? "What will you ask next?" : "Choose a reply"}
     onChoose={(id) => {
@@ -298,42 +330,51 @@ export function ChatWindow() {
     </p>}
   </>;
 
+  const navigation = (
+    <header className="desk-navigation">
+      {masthead}
+      <div className="desk-edition">
+        <div className="desk-title">
+          <p>New York　/　1964</p>
+          <h1 aria-label="At the Publisher’s Desk"><img src={titleArt} width="1344" height="756" alt="" /></h1>
+        </div>
+        <nav aria-label="Conversation view">
+          <button aria-pressed={mode === "Interview"} onClick={() => go("interview")}>Interview</button>
+          <button aria-pressed={mode === "Messages"} onClick={() => go("messages")}>Messages</button>
+        </nav>
+      </div>
+    </header>
+  );
+
   if (mode === "Messages") {
-    return show(<MessagesLayout notebook={<>{notebookButton}{profile}</>} ref={main} messages={messages} portrait={<>{tracker}{portrait}</>}
-      status={status} suggestedReplies={choices} questionInput={current && <>{question}{endButton}</>}
-      onInterview={() => setMode("Interview")} />);
+    return show(<MessagesLayout navigation={navigation} ref={main} messages={messages} portrait={portrait}
+      tracker={tracker} status={status} suggestedReplies={choices} questionInput={current && <>{question}{endButton}</>} />);
   }
 
   return show(
-    <main ref={main} className="interview-shell" style={appearance}>
-      <header>
-        {masthead}
-        <div className="desk-edition">
-          <div className="desk-title"><p>New York　/　1964</p><img src={titleArt} alt="At the Publisher’s Desk" /></div>
-          <nav aria-label="Conversation view">{(["Interview", "Messages"] as const).map(view =>
-            <button key={view} aria-pressed={mode === view} onClick={() => setMode(view)}>{view}</button>)}</nav>
-        </div>
-      </header>
+    <main ref={main} className="interview-shell conversation-frame" style={appearance}>
+      {navigation}
       <section className="interview-grid">
-        <figure>{flashback ? <>
+        <figure className="conversation-art">{flashback ? <>
           <img src={flashbackArt} alt="Illustration of the publisher at his desk" />
           <figcaption>Flashback　/　1935</figcaption>
         </> : portrait}</figure>
-        <div className="interview-copy">
-          <h1>Malcolm Wheeler-Nicholson</h1>
-          <p className="desk-mood">☺ Mood · {moodLabel}</p>
+        <div className="interview-copy conversation-scroll" tabIndex={0} role="region" aria-label="Interview dialogue">
+          <h2>Malcolm Wheeler-Nicholson</h2>
+          <MoodLabel mood={mood} />
           {tracker}
           {/* Focus moves here after each reply, so it is read out once (no aria-live, which read it twice) */}
-          {current && <blockquote id="latest-reply" tabIndex={-1}>{current.node.text}</blockquote>}
+          {current && <blockquote data-mood={mood} id="latest-reply" tabIndex={-1}>{current.node.text}</blockquote>}
           {status}{choices}
           {current && <>
             <button className="ask-own" aria-expanded={ask} onClick={() => setAsk(!ask)}>Ask your own question</button>
             {ask && <div ref={editor}>{question}</div>}
             {endButton}
           </>}
+          <footer className="desk-footer">The Major’s Desk　/　{mode}</footer>
+          <AboutSection />
         </div>
       </section>
-      <footer className="desk-footer">The Major’s Desk　/　{mode}</footer>
     </main>
   );
 }

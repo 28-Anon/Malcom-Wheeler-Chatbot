@@ -1,6 +1,8 @@
 import { useEffect, useRef } from "react";
 import type { ChatMessage } from "../types/dialogue";
 import styles from "./Messages.module.css";
+import { MoodLabel } from "./MoodLabel";
+import { safeMood } from "../mood";
 import { reducedMotion } from "../preferences";
 
 interface MessageListProps {
@@ -33,6 +35,7 @@ export function MessageList({ messages }: MessageListProps) {
       {messages.map((message, index) => (
         <li
           key={message.id}
+          data-mood={message.speaker === "mwn" ? safeMood(message.mood) : undefined}
           className={styles[message.speaker]}
           ref={index === messages.length - 1 ? end : undefined}
           // The Major's newest reply is the focus target after each reply and for the skip link (#205)
@@ -41,6 +44,7 @@ export function MessageList({ messages }: MessageListProps) {
           <span className={styles.speaker}>
             {message.speaker === "mwn" ? "The Major" : "You"}
           </span>
+          {message.speaker === "mwn" && <MoodLabel mood={message.mood} />}
           <p className={styles.bubble}>{message.text}</p>
         </li>
       ))}

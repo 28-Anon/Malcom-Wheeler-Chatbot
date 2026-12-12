@@ -36,8 +36,10 @@ describe("Malcolm's reactions", () => {
     expect(img.src).toContain("vintage-portrait.gif");
     rerender(<MalcolmPortrait {...props} nodeId="intro_hub" />);
     expect(img.src).toContain("skeptical-portrait.gif");
-    rerender(<MalcolmPortrait {...props} thinking />);
-    expect(img.src).toContain("expressive-pondering.gif");
+    const pending: ChatMessage = { id: "pending", speaker: "user", text: "And then?" };
+    rerender(<MalcolmPortrait {...props} nodeId="intro_hub" messages={[...messages, pending]} thinking />);
+    expect(screen.getByRole("img")).toBe(img);
+    expect(img.src).toContain("skeptical-portrait.gif");
     rerender(<MalcolmPortrait {...props} nodeId="intro_hub" />);
     expect(img.src).toContain("skeptical-portrait.gif");
   });

@@ -90,3 +90,14 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* Keep the field and Send together above a phone keyboard. */
+@container (height < 520px) and (width < 640px) {
+  .controls { gap: 6px; }
+  .controls input,
+  .controls button {
+    min-block-size: 48px;
+    padding-block: 5px;
+  }
+  .controls input { scroll-margin-bottom: 60px; }
+}

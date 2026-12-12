@@ -78,3 +78,8 @@ dialog.reader-page {
   .reader-confirm { padding: 1em; }
   .reader-page h2 { font-size: 2.35em; }
 }
+
+@media (max-width: 720px) {
+  .reader-menu button, .reader-page > h2, .reader-page > .reader-kicker,
+  .appearance-panel h2 { text-align: center; }
+}

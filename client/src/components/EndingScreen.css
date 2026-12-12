@@ -73,3 +73,18 @@
 .comic-history ol li:nth-child(even) { margin-left: 8%; border-color: var(--outgoing); }
 .comic-history ol li:nth-child(odd) { margin-right: 8%; }
 .final-edition { padding-top: 1rem; min-height: 100svh; }
+
+.final-edition .ending-art {
+  width: min(100%, 786px);
+  aspect-ratio: 1344 / 218;
+  overflow: hidden;
+  position: relative;
+}
+.ending-art img {
+  position: absolute;
+  width: 100%;
+  height: auto;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+}

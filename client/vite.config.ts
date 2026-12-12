@@ -10,6 +10,7 @@ export default defineConfig({
   },
   test: {
     environment: "jsdom",
+    css: { include: /MoodLabel\.css/ },
     setupFiles: "./src/test/setup.ts",
     // Coverage settings for `npm run coverage` (issue #74)
     coverage: {
