@@ -155,7 +155,7 @@ export function ChatWindow() {
   const resolvedScheme = preferences.theme !== "device" ? preferences.theme
     : window.matchMedia?.("(prefers-color-scheme: dark)").matches ? "dark" : "light";
   const profile = (
-    <ProfileMenu scheme={resolvedscheme} size={1} controls={appearanceControls}
+    <ProfileMenu scheme={resolvedScheme} size={1} controls={appearanceControls}
       onNotebook={button => {
         if (!reading) {
           opener.current = button;
