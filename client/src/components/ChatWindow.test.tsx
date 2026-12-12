@@ -2,7 +2,8 @@ import { StrictMode } from "react";
 import { act, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { sendChoice, sendQuestion, startConversation } from "../api/client";
+import { getSessionId, resumeConversation, sendChoice, sendQuestion, startConversation } from "../api/client";
+import { loadConversation, saveConversation } from "../conversationStorage";
 import { mockEnding, mockStart } from "../test/fixtures";
 import type { DialogueResponse } from "../types/dialogue";
 import { ChatWindow } from "./ChatWindow";
@@ -293,5 +294,86 @@ describe("ChatWindow", () => {
     expect(await screen.findByText(mockStart.node.text)).toBeVisible();
     await user.click(screen.getByRole("button", { name: "Messages" }));
     expect(within(screen.getByRole("log", { name: "Conversation" })).getAllByRole("listitem")).toHaveLength(1);
+  });
+
+  // ---------------------------------------------------------------
+  // Carrying on after a refresh (req 3.5)
+  // ---------------------------------------------------------------
+  /** A conversation saved before a refresh: the opening, the user's choice and Malcolm's reply. */
+  const savedMessages = [
+    { id: "1", speaker: "mwn" as const, text: mockStart.node.text },
+    { id: "2", speaker: "user" as const, text: mockStart.choices[0].text },
+    { id: "3", speaker: "mwn" as const, text: mockReply.node.text },
+  ];
+
+  it("3.5: carries on a saved conversation after a refresh", async () => {
+    saveConversation({ sessionId: "abc-123", messages: savedMessages });
+    vi.mocked(resumeConversation).mockResolvedValue(mockReply);
+    const user = userEvent.setup();
+    render(<ChatWindow />);
+
+    // The server's current line and choices come back, with no new conversation started
+    expect(await screen.findByRole("button", { name: mockReply.choices[0].text })).toBeInTheDocument();
+    expect(resumeConversation).toHaveBeenCalledExactlyOnceWith("abc-123");
+    expect(startConversation).not.toHaveBeenCalled();
+    expect(screen.getByRole("heading", { name: /1 of 5/ })).toBeInTheDocument();
+
+    // The history from before the refresh is back
+    await user.click(screen.getByRole("button", { name: "Messages" }));
+    const items = within(screen.getByRole("log", { name: "Conversation" })).getAllByRole("listitem");
+    expect(items).toHaveLength(3);
+    expect(items[1]).toHaveTextContent(mockStart.choices[0].text);
+  });
+
+  it("3.5: starts a new conversation with a note when the server no longer has the saved one", async () => {
+    saveConversation({ sessionId: "gone", messages: savedMessages });
+    vi.mocked(resumeConversation).mockRejectedValue(new ApiError(404, "Conversation not found. Please start a new one."));
+    vi.mocked(getSessionId).mockReturnValue("new-id");
+    render(<ChatWindow />);
+
+    expect(await screen.findByText("Your last conversation couldn't be restored, so here's a fresh start.")).toBeInTheDocument();
+    expect(screen.getByText(mockStart.node.text)).toBeInTheDocument();
+    expect(startConversation).toHaveBeenCalledTimes(1);
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+    // The old conversation is replaced by the new one
+    expect(loadConversation()).toEqual({ sessionId: "new-id", messages: [expect.objectContaining({ text: mockStart.node.text })] });
+  });
+
+  it("3.5: keeps the saved conversation when the server can't be reached, and Try again carries it on", async () => {
+    saveConversation({ sessionId: "abc-123", messages: savedMessages });
+    vi.mocked(resumeConversation).mockRejectedValueOnce(new TypeError("Failed to fetch")).mockResolvedValue(mockReply);
+    const user = userEvent.setup();
+    render(<ChatWindow />);
+
+    expect(await screen.findByRole("alert")).toHaveTextContent(/could not reach the server/i);
+    expect(loadConversation()?.sessionId).toBe("abc-123");
+
+    await user.click(screen.getByRole("button", { name: "Try again" }));
+    expect(await screen.findByRole("button", { name: mockReply.choices[0].text })).toBeInTheDocument();
+    expect(resumeConversation).toHaveBeenCalledTimes(2);
+    expect(startConversation).not.toHaveBeenCalled();
+  });
+
+  it("3.5: saves the conversation after each reply and forgets it when it ends", async () => {
+    vi.mocked(getSessionId).mockReturnValue("abc-123");
+    vi.mocked(sendChoice).mockResolvedValueOnce(mockReply).mockResolvedValueOnce(mockEnding);
+    const user = userEvent.setup();
+    render(<ChatWindow />);
+
+    await user.click(await screen.findByRole("button", { name: mockStart.choices[0].text }));
+    await screen.findByText(mockReply.node.text);
+    expect(loadConversation()).toEqual({
+      sessionId: "abc-123",
+      messages: [
+        expect.objectContaining({ speaker: "mwn", text: mockStart.node.text }),
+        expect.objectContaining({ speaker: "user", text: mockStart.choices[0].text }),
+        expect.objectContaining({ speaker: "mwn", text: mockReply.node.text }),
+      ],
+    });
+
+    // Reaching the ending clears it, so refreshing the ending screen starts a new conversation
+    await user.click(screen.getByRole("button", { name: mockReply.choices[0].text }));
+    expect(await screen.findByRole("heading", { name: "The interview is over" })).toBeInTheDocument();
+    expect(loadConversation()).toBeNull();
   });
 });

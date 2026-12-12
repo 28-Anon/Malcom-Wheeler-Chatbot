@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 import type { ChatMessage, DialogueResponse } from "../types/dialogue";
-import { sendChoice, sendQuestion, startConversation } from "../api/client";
+import { getSessionId, resumeConversation, sendChoice, sendQuestion, startConversation } from "../api/client";
+import { clearConversation, loadConversation, saveConversation } from "../conversationStorage";
 import { thinkingTime, waitToThink } from "../thinking";
-import { describeError, type ErrorNotice } from "../api/errors";
+import { ApiError, describeError, type ErrorNotice } from "../api/errors";
 import messagesStyles from "./Messages.module.css";
 import { ChoiceButtons } from "./ChoiceButtons";
 import { EndingScreen } from "./EndingScreen";
@@ -20,6 +21,42 @@ function createMessage(speaker: ChatMessage["speaker"], text: string): ChatMessa
   return { id: crypto.randomUUID(), speaker, text };
 }
 
+
+/** What the conversation opens with: Malcolm's current line, the history to show, and any note about it. */
+interface Opening {
+  response: DialogueResponse;
+  messages: ChatMessage[];
+  /** Shown when a saved conversation couldn't be carried on, so the user knows why it starts again. */
+  notice: string | null;
+}
+
+/** Shown when the server no longer has the saved conversation (e.g. the server was restarted). */
+const NOT_RESTORED = "Your last conversation couldn't be restored, so here's a fresh start.";
+
+/**
+ * Opens the conversation (req 3.5). If one was saved before a refresh and the server still has it, it carries on
+ * with the saved history. Otherwise a new conversation is started.
+ * Network errors are passed on, so the saved conversation is kept and "Try again" can still carry it on.
+ */
+async function openConversation(): Promise<Opening> {
+  const saved = loadConversation();
+  let notice: string | null = null;
+
+  if (saved) {
+    try {
+      const response = await resumeConversation(saved.sessionId);
+      if (!response.state.ended) return { response, messages: saved.messages, notice: null };
+    } catch (failure) {
+      // Only give up on it if the server has forgotten it. Anything else (e.g. no connection) is shown as an error.
+      if (!(failure instanceof ApiError && failure.status === 404)) throw failure;
+      notice = NOT_RESTORED;
+    }
+    clearConversation();
+  }
+
+  const response = await startConversation();
+  return { response, messages: [createMessage("mwn", response.node.text)], notice };
+}
 /**
  * Main conversation screen. Holds the conversation state, sends the user's
  * choices and questions to the API, and shows the replies, history and ending.
@@ -38,9 +75,10 @@ export function ChatWindow() {
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<ErrorNotice | null>(null);
+  const [notice, setNotice] = useState<string | null>(null);
 
   const main = useRef<HTMLElement>(null);
-  const opening = useRef<Promise<DialogueResponse> | null>(null);
+  const opening = useRef<Promise<Opening> | null>(null);
   const restoreFocus = useRef(false);
 
   // Disabling the controls during a request leaves keyboard focus on the body.
@@ -51,25 +89,47 @@ export function ChatWindow() {
       (main.current?.querySelector<HTMLElement>("fieldset button:enabled") ?? main.current?.querySelector<HTMLElement>("button:enabled, input:enabled"))?.focus();
     }
   }, [loading]);
+  /** Shows what the conversation opened with. */
+  function show(opened: Opening) {
+    setCurrent(opened.response);
+    setMessages(opened.messages);
+    setNotice(opened.notice);
+  }
 
-  /** Starts a fresh conversation and shows the opening line. */
-  async function begin() {
+  /**
+   * Opens the conversation again and shows it.
+   * @param fresh - True to forget the saved conversation and start a new one, false to carry it on if possible.
+   */
+  async function open(fresh: boolean) {
     setAsk(false);
     restoreFocus.current = true;
     setCurrent(null);
     setMessages([]);
+    setNotice(null);
     setLoading(true);
     setError(null);
+    if (fresh) clearConversation();
     try {
-      const response = await startConversation();
-      setCurrent(response);
-      setMessages([createMessage("mwn", response.node.text)]);
+      show(await openConversation());
     } catch (failure) {
       setError(describeError(failure, false));
     } finally {
       setLoading(false);
     }
   }
+
+  // Save the conversation after every reply, so it survives a refresh (req 3.5).
+  // Not while a reply is on its way, so a refresh never saves a question without its answer.
+  // A finished conversation isn't kept: refreshing the ending screen starts a new one.
+  useEffect(() => {
+    if (!current || loading) return;
+    if (current.state.ended) {
+      clearConversation();
+      return;
+    }
+    const sessionId = getSessionId();
+    if (sessionId) saveConversation({ sessionId, messages });
+  }, [current, messages, loading]);
 
   /**
    * Adds the user's message to the history, sends the request, and shows the reply.
@@ -79,6 +139,7 @@ export function ChatWindow() {
   async function respond(userText: string, request: () => Promise<DialogueResponse>) {
     setLoading(true);
     setError(null);
+    setNotice(null);
     restoreFocus.current = true;
     const sent = createMessage("user", userText);
     setMessages((previous) => [...previous, sent]);
@@ -102,12 +163,10 @@ export function ChatWindow() {
     let cancelled = false;
 
     // React StrictMode replays the effect. Both subscriptions must use one session.
-    opening.current ??= startConversation();
+    opening.current ??= openConversation();
     opening.current
-      .then((response) => {
-        if (cancelled) return;
-        setCurrent(response);
-        setMessages([createMessage("mwn", response.node.text)]);
+      .then((opened) => {
+        if (!cancelled) show(opened);
       })
       .catch((failure: unknown) => {
         if (!cancelled) setError(describeError(failure, false));
@@ -124,7 +183,7 @@ export function ChatWindow() {
   if (current?.state.ended) {
     return (
       <main className="interview-shell" ref={main}>
-        <EndingScreen ending={current.node} state={current.state} messages={messages} onRestart={() => void begin()} />
+        <EndingScreen ending={current.node} state={current.state} messages={messages} onRestart={() => void open(true)}/>
       </main>
     );
   }
@@ -152,9 +211,10 @@ export function ChatWindow() {
     {loading && <p role="status">The Major is typing…</p>}
     {error && <div role="alert" className={mode === "Messages" ? messagesStyles.error : undefined}>
       <p>{error.message}</p>
-      {error.action === "retry" && <button type="button" onClick={() => void begin()}>Try again</button>}
-      {error.action === "restart" && <button type="button" onClick={() => void begin()}>Start a new conversation</button>}
+      {error.action === "retry" && <button type="button" onClick={() => void open(false)}>Try again</button>}
+      {error.action === "restart" && <button type="button" onClick={() => void open(true)}>Start a new conversation</button>}
     </div>}
+    {notice && !error && <p className="start-hint">{notice}</p>}
     {/* Short instruction before the first reply (#97) */}
     {!error && !loading && messages.length === 1 && <p className="start-hint">
       {mode === "Interview" ? "Choose a question below, or press “Ask your own question” to type one."
