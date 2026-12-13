@@ -1,0 +1,11 @@
+[
+  { "intent": "ask_who", "keywords": ["who are you", "your name", "introduce yourself", "about yourself", "tell me about you", "who am i talking to", "who am i speaking to", "who is this", "who is malcolm", "who was malcolm", "who is the major"], "target": "intro_who" },
+  { "intent": "ask_forgotten", "keywords": ["dont many people visit", "why dont people visit", "nobody visits", "no one visits", "forgotten", "been forgotten"], "target": "intro_forgotten" },
+  { "intent": "ask_how_are_you", "keywords": ["how are you", "how have you been", "how are things", "you alright", "you ok", "how are you keeping", "keeping well", "are you well", "how are you doing", "how you doing", "hows it going"], "target": "intro_how_are_you" },
+
+  { "intent": "ask_born", "keywords": ["born", "birthplace", "tennessee", "greeneville", "malcolm strain", "strain", "real name", "father", "name change", "changed your name", "how old", "your age", "birthday", "1890"], "target": "military_born" },
+  { "intent": "ask_childhood", "keywords": ["childhood", "grew up", "grow up", "growing up", "ranch", "horse", "horses", "ride", "riding", "washington", "as a boy", "as a child"], "target": "military_childhood" },
+  { "intent": "ask_family", "keywords": ["your family", "your parents", "mother", "mum", "mom", "roosevelt", "kipling", "family like"], "target": "military_family" },
+  { "intent": "ask_marriage", "keywords": ["wife", "married", "marry", "marriage", "elsa", "koblenz", "rhine", "rhineland", "your children", "have children", "any children", "kids", "your kids", "sons", "daughters"], "target": "military_marriage" },
+  { "intent": "ask_school", "keywords": ["school", "manlius", "education", "discipline", "join the army", "joined the army", "end up in the cavalry", "join the cavalry", "joined the cavalry", "military school"], "target": "military_school" },
+]
