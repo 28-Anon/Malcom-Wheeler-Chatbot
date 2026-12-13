@@ -104,5 +104,18 @@
   { "intent": "char_other_rogues", "keywords": ["clayface", "mad hatter", "mr zero", "mister zero", "mr freeze", "mister freeze"], "target": "characters_other_rogues" },
   { "intent": "char_batman_villains_more", "keywords": ["more batman villains", "other batman villains"], "target": "characters_batman_villains_more" },
   { "intent": "char_batman_villains", "keywords": ["batman villains", "batmans villains", "batman enemies", "batmans enemies", "rogues gallery", "batman fights", "does batman fight", "who does batman fight", "else does batman fight"], "target": "characters_batman_villains" },
-  
+
+  { "intent": "char_spectre", "keywords": ["spectre", "specter"], "target": "characters_spectre" },
+  { "intent": "char_aquaman", "keywords": ["aquaman", "green arrow", "appeared in more fun", "talks to fish"], "target": "characters_aquaman" },
+  { "intent": "char_sandman", "keywords": ["sandman", "else was in adventure", "in adventure comics"], "target": "characters_sandman" },
+  { "intent": "char_old_magazines", "keywords": ["more fun", "more fun comics", "adventure comics", "new adventure", "old magazines", "your old magazines"], "target": "characters_old_magazines" },
+  { "intent": "char_rogues", "keywords": ["captain cold", "grodd", "gorilla grodd", "talking gorilla", "sinestro", "flash rogues", "flash villains", "lantern villains", "flash fight", "does the flash fight", "green lantern fight", "newer villains", "newer heroes villains", "newer heroes fight"], "target": "characters_newer_villains" },
+  { "intent": "char_wonder_woman", "keywords": ["wonder woman", "amazon princess", "golden lasso", "lasso of truth", "wonder womans lasso"], "target": "characters_wonder_woman" },
+  { "intent": "char_flash_lantern", "keywords": ["the flash", "about flash", "is flash", "flash and green lantern", "fastest man", "barry allen", "jay garrick", "green lantern", "magic ring"], "target": "characters_flash_lantern" },
+  { "intent": "char_teams", "keywords": ["justice league", "justice society", "teams of heroes", "superhero team", "superhero teams", "hero teams", "whole league"], "target": "characters_teams" },
+  { "intent": "char_martian_manhunter", "keywords": ["martian manhunter", "martian", "manhunter", "mars", "stranger heroes", "strangest heroes", "weirdest heroes"], "target": "characters_martian_manhunter" },
+  { "intent": "char_later_heroes", "keywords": ["new heroes", "newer heroes", "later heroes"], "target": "characters_newer_heroes" },
+  { "intent": "char_captain_marvel", "keywords": ["captain marvel", "shazam", "fawcett", "other publishers"], "target": "characters_captain_marvel" },
+  { "intent": "char_marvel_comics", "keywords": ["marvel", "marvel comics", "timely", "captain america", "spider man", "spiderman", "hulk", "fantastic four", "stan lee", "jack kirby", "besides fawcett", "there besides fawcett", "other than fawcett", "there other than fawcett"], "target": "characters_marvel_comics" },
+  { "intent": "char_who_would_win", "keywords": ["who would win", "superman or batman", "batman or superman", "superman vs batman", "batman vs superman", "superman versus batman", "batman versus superman", "worlds finest", "fight each other", "win in a fight", "superman fight batman", "batman fight superman"], "target": "characters_who_would_win" },
 ]
