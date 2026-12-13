@@ -28,7 +28,6 @@ const titles: Record<string, string> = {
 export function EndingScreen({ onReadComic, masthead, ending, state, messages = [], onRestart }: EndingScreenProps) {
   const heading = useRef<HTMLHeadingElement>(null);
   const [paused, setPaused] = useState(false);
-  const transcript = useRef<HTMLHeadingElement>(null);
   const title = titles[ending.id] ?? "The interview is over";
   const illustrated = ending.id === "ending_unfinished";
   const last = messages.at(-1);
@@ -39,24 +38,6 @@ export function EndingScreen({ onReadComic, masthead, ending, state, messages = 
   }, []);
 
   return (
-    <>
-    {history.length > 0 && (
-      <section className="comic-history" aria-labelledby="history-title">
-        <h2 id="history-title" ref={transcript} tabIndex={-1}>Your conversation</h2>
-        {/* role="log" sits on a wrapper so the list keeps its list role for screen readers (#96) */}
-        <div role="log" aria-label="Conversation">
-          <ol>
-            {history.map(message => (
-              <li key={message.id}>
-                <strong>{message.speaker === "user" ? "You" : "The Major"}</strong>
-                <p>{message.text}</p>
-              </li>
-            ))}
-          </ol>
-        </div>
-        <button className="restart-interview" onClick={() => heading.current?.focus()}>Back to the ending</button>
-      </section>
-    )}
     <section className="final-edition" aria-labelledby="ending-title">
       <header>{masthead}</header>
       <div className="edition-rule"><span>Final edition</span><span>New York　/　1964</span></div>
@@ -84,7 +65,7 @@ export function EndingScreen({ onReadComic, masthead, ending, state, messages = 
             <ul>{state.topicsVisited.map(topic => <li key={topic}>{TOPIC_NAMES[topic]}</li>)}</ul>
           ) : <p>You did not explore any topics this time.</p>}
           {history.length > 0 && (
-            <button className="read-comic" onClick={onReadComic ?? (() => transcript.current?.focus())}>
+            <button className="read-comic" onClick={onReadComic}>
               Read your comic <span aria-hidden="true">→</span>
             </button>
           )}
@@ -95,6 +76,5 @@ export function EndingScreen({ onReadComic, masthead, ending, state, messages = 
       </div>
       <footer className="desk-footer">THE MAJOR’S DESK　/　END OF INTERVIEW</footer>
     </section>
-    </>
   );
 }
