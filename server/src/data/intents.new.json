@@ -16,13 +16,25 @@
   { "intent": "ask_philippines", "keywords": ["philippines", "polo", "fever", "fevers", "manila"], "target": "military_philippines" },
   { "intent": "ask_siberia", "keywords": ["siberia", "bolsheviks", "bolshevik", "russia", "russian"], "target": "military_siberia" },
   { "intent": "ask_france", "keywords": ["france", "french", "saint cyr", "st cyr", "ecole", "war college", "after the war", "study", "studied", "paris"], "target": "military_france" },
-  { "intent": "ask_letter", "keywords": ["letter", "open letter", "harding", "president", "army agree", "your ideas"], "target": "military_letter" },
+  { "intent": "ask_letter", "keywords": ["letter", "open letter", "harding", "president", "army agree", "ideas home"], "target": "military_letter" },
   { "intent": "ask_court_martial", "keywords": ["court martial", "courtmartial", "convicted", "trial", "court martialed", "court martialled", "guilty"], "target": "military_court_martial" },
   { "intent": "ask_shooting_warm", "keywords": ["shot", "shooting", "bullet", "wounded", "intruder"], "target": "military_shooting", "conditions": { "minRapport": 60 } },
   { "intent": "ask_shooting_cold", "keywords": ["shot", "shooting", "bullet", "wounded", "intruder"], "target": "military_shooting_deflect", "conditions": { "maxRapport": 59 } },
   { "intent": "ask_resign", "keywords": ["resign", "resigned", "resignation", "left the army", "leave the army", "leaving the army", "quit the army", "stay in the army", "why did you leave"], "target": "military_resigned" },
 
-
+  { "intent": "ask_syndicate", "keywords": ["syndicate", "newspaper syndicate", "sell to the newspapers", "comic strip", "comic strips", "1925", "your own outfit", "besides magazines"], "target": "pulps_syndicate" },
+  { "intent": "ask_treasure_island", "keywords": ["treasure island", "stevenson", "long john silver"], "target": "pulps_treasure_island" },
+  { "intent": "ask_modern_cavalry", "keywords": ["modern cavalry", "macmillan", "your book", "wrote a book", "military theory", "written anything", "before the pulps", "first book", "write a book"], "target": "pulps_modern_cavalry" },
+  { "intent": "ask_bills", "keywords": ["bills", "pay the bills", "keep a family", "depression", "make ends meet"], "target": "pulps_bills" },
+  { "intent": "ask_pulp_pay", "keywords": ["per word", "paid per word", "penny a word", "how much were you paid", "how much did you earn", "how much did you make", "how much money did you", "pay well", "paid well", "did it pay", "pulps pay", "your income", "were you rich", "were you wealthy"], "target": "pulps_pay" },
+  { "intent": "ask_magazines", "keywords": ["magazines", "magazine", "argosy", "adventure magazine", "which magazines"], "target": "pulps_magazines" },
+  { "intent": "ask_own_adventures", "keywords": ["your own adventures", "own adventures", "based on your life", "from real life", "true stories", "true story", "own experience"], "target": "pulps_own_adventures" },
+  { "intent": "ask_pulp_stories", "keywords": ["your stories", "yarns", "what did you write", "kind of stories", "stories did you write", "did you write about"], "target": "pulps_stories" },
+  { "intent": "ask_deadlines", "keywords": ["deadline", "deadlines", "write so much", "how did you write", "coffee", "write so fast", "find the time"], "target": "pulps_deadlines" },
+  { "intent": "ask_rejections", "keywords": ["rejected", "rejection", "rejection slip", "turned down", "turn you down", "editors"], "target": "pulps_rejections" },
+  { "intent": "ask_reputation", "keywords": ["critics", "reputation", "what did people think", "people make of", "respectable", "lowbrow"], "target": "pulps_reputation" },
+  { "intent": "ask_trash", "keywords": ["trash", "rubbish", "junk"], "target": "pulps_trash" },
+  { "intent": "ask_pictures", "keywords": ["why pictures", "why comics", "words to pictures", "rather than words", "move to pictures"], "target": "pulps_pictures" },
 
 
 
