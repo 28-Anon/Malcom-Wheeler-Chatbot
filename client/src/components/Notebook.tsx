@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { ChatMessage, TopicId } from "../types/dialogue";
 import { STORY_TOPICS, TOPIC_NAMES } from "../topics";
+import { downloadTranscript } from "../transcript";
 import reporter from "../../../docs/design/illustrated-frontend/reporter.jpg";
 import editor from "../../../docs/design/illustrated-frontend/editor.jpg";
 import press from "../../../docs/design/illustrated-frontend/press.jpg";
@@ -72,6 +73,7 @@ export function Notebook({ messages, topics, large, returnLabel, onReturn }: Not
         </ol>}
       <div className="book-actions">
         <button onClick={onReturn}><span aria-hidden="true">←　</span>{returnLabel}</button>
+        {messages.length > 0 && <button onClick={() => downloadTranscript(messages, topics)}>Download transcript (.txt)</button>}
         <button onClick={() => setComic(!comic)}>{comic ? "Read transcript" : "Read your comic"}</button>
       </div>
       <footer className="desk-footer">The Major’s Desk　/　Notebook　/　Illustrated flashback</footer>
