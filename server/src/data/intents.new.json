@@ -88,4 +88,21 @@
   { "intent": "char_phantom_zone", "keywords": ["phantom zone", "zod", "general zod"], "target": "characters_phantom_zone" },
   { "intent": "char_superman_villains_more", "keywords": ["more superman villains", "other superman villains"], "target": "characters_superman_villains_more" },
   { "intent": "char_superman_villains", "keywords": ["superman villains", "supermans villains", "superman enemies", "supermans enemies", "does superman fight", "who does superman fight", "else does superman fight", "superman fights"], "target": "characters_superman_villains" },
+
+  { "intent": "char_batman_origin", "keywords": ["batmans parents", "batman parents", "why a bat", "batmans origin", "batman origin", "bruce waynes parents", "dress like a bat", "dress as a bat", "bat costume", "why does batman dress"], "target": "characters_batman_origin" },
+  { "intent": "char_robin", "keywords": ["robin", "boy wonder", "dick grayson", "batmans sidekick", "batman sidekick", "batmans partner", "batman partner"], "target": "characters_robin" },
+  { "intent": "char_bat_family", "keywords": ["batwoman", "batgirl", "bat girl", "ace the bat hound", "bat hound", "bat mite", "batmite", "bat family", "batfamily"], "target": "characters_bat_family" },
+  { "intent": "char_batman_allies", "keywords": ["commissioner gordon", "alfred", "batmans butler", "batman butler", "batmans friends", "batman friends", "batman allies", "batmans allies", "who helps batman"], "target": "characters_batman_allies" },
+  { "intent": "char_batman_gadgets", "keywords": ["batmobile", "utility belt", "bat signal", "batsignal", "batcave", "bat cave", "batmans gadgets", "batman gadgets", "gadgets does batman", "bat gadgets", "batmans car", "batman car"], "target": "characters_batman_gadgets" },
+  { "intent": "char_batman_world", "keywords": ["batmans world", "batman world", "gotham", "gotham city"], "target": "characters_batman_world" },
+  { "intent": "char_joker", "keywords": ["joker"], "target": "characters_joker" },
+  { "intent": "char_catwoman", "keywords": ["catwoman", "cat woman", "cat burglar", "jewel thief"], "target": "characters_catwoman" },
+  { "intent": "char_penguin", "keywords": ["penguin", "trick umbrella"], "target": "characters_penguin" },
+  { "intent": "char_two_face", "keywords": ["two face", "twoface", "harvey dent", "harvey kent"], "target": "characters_two_face" },
+  { "intent": "char_riddler", "keywords": ["riddler"], "target": "characters_riddler" },
+  { "intent": "char_scarecrow", "keywords": ["scarecrow", "fear gas"], "target": "characters_scarecrow" },
+  { "intent": "char_other_rogues", "keywords": ["clayface", "mad hatter", "mr zero", "mister zero", "mr freeze", "mister freeze"], "target": "characters_other_rogues" },
+  { "intent": "char_batman_villains_more", "keywords": ["more batman villains", "other batman villains"], "target": "characters_batman_villains_more" },
+  { "intent": "char_batman_villains", "keywords": ["batman villains", "batmans villains", "batman enemies", "batmans enemies", "rogues gallery", "batman fights", "does batman fight", "who does batman fight", "else does batman fight"], "target": "characters_batman_villains" },
+  
 ]
