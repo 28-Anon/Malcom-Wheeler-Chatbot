@@ -89,6 +89,7 @@ export function ChatWindow({ view: active, started, navigate: go, display }: Cha
   }, [ask]);
   const [current, setCurrent] = useState<DialogueResponse | null>(null);
   const [messages, setMessages] = useState<ChatMessage[]>([]);
+  const [bookmark, setBookmark] = useState(0);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<ErrorNotice | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
@@ -156,6 +157,7 @@ export function ChatWindow({ view: active, started, navigate: go, display }: Cha
     restoreFocus.current = true;
     setCurrent(null);
     setMessages([]);
+    setBookmark(0);
     setNotice(null);
     setLoading(true);
     setError(null);
@@ -269,7 +271,8 @@ export function ChatWindow({ view: active, started, navigate: go, display }: Cha
       {started && <div hidden={reading}>{chat}</div>}
       {reading && <main className="interview-shell" style={appearance}>
         {masthead}
-        <Notebook messages={notebookMessages} topics={current?.state.topicsVisited ?? []}
+        <Notebook bookmark={bookmark} onBookmark={setBookmark}
+          messages={notebookMessages} topics={current?.state.topicsVisited ?? []}
           large={preferences.textSize !== "default"} onReturn={() => from ? window.history.back() : go(started ? "interview" : "cover", true)}
           returnLabel={returnLabel} />
       </main>}
