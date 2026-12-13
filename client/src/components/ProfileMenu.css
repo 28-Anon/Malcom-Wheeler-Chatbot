@@ -17,6 +17,10 @@
   display: block; width: 100%; min-height: 44px; color: inherit; background: transparent; border: 0;
   padding: .5rem .6rem; font: 700 1rem "Desk Sans", sans-serif; text-align: left; cursor: pointer;
 }
+.reader-menu span[aria-current] {
+  display: block; margin: 0 .6rem .6rem; padding-inline-start: .6rem;
+  border-left: 3px solid var(--accent); font-size: .9rem; font-weight: 700;
+}
 .reader-page { overflow-wrap: anywhere; letter-spacing: normal; }
 .reader-page h1 {
   margin: 0; font: 700 3em/1 "Desk Condensed",sans-serif; text-transform: uppercase;

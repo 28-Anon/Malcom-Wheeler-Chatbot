@@ -7,7 +7,9 @@ import { usePreferences } from "./usePreferences";
 import { IllustratedCover } from "./components/IllustratedCover";
 
 function currentView(): DeskView {
-  const view = window.history.state?.majorDeskView;
+  // Old entries stored the view only in history. New entries also work as direct links.
+  const path = window.location.pathname.replace(/^\/|\/$/g, "");
+  const view = path || window.history.state?.majorDeskView;
   return isReaderView(view) || view === "interview" || view === "messages" || view === "notebook" ? view : "cover";
 }
 
@@ -49,10 +51,14 @@ function App() {
 
   function navigate(next: DeskView, replace = false) {
     if (view === next) return;
-    const chatMode = next === "interview" || next === "messages" ? next : window.history.state?.chatMode;
+    const lastChat = view === "interview" || view === "messages" ? view : window.history.state?.chatMode;
+    const chatMode = next === "interview" || next === "messages" ? next : lastChat;
     const state = { ...window.history.state, majorDeskView: next, from: view, chatMode };
-    if (replace) window.history.replaceState(state, "");
-    else window.history.pushState(state, "");
+    const url = new URL(window.location.href);
+    url.pathname = next === "cover" ? "/" : `/${next}`;
+    url.hash = "";
+    if (replace) window.history.replaceState(state, "", url);
+    else window.history.pushState(state, "", url);
     moveFocus.current = true;
     if (next === "interview" || next === "messages") setHasStarted(true);
     setView(next);

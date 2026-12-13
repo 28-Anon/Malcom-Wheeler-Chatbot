@@ -247,7 +247,10 @@ export function ChatWindow({ view: active, started, navigate: go, display }: Cha
   if (!reading && !started) return null;
 
   const masthead = <DeskBar display={display} navigate={go} view={active} onNotebook={openNotebook} />;
-  const returnLabel = from === "privacy" ? "Back to privacy policy"
+  // A direct Notebook link can show the saved transcript without starting a session.
+  const notebookMessages = reading && !started ? loadConversation()?.messages ?? [] : messages;
+  const returnLabel = !from && !started ? "Back to cover"
+    : from === "privacy" ? "Back to privacy policy"
     : from && from !== "interview" && from !== "messages" ? `Back to ${from}`
     : current?.state.ended ? "Back to the ending" : mode === "Messages" ? "Return to messages" : "Return to interview";
 
@@ -266,7 +269,7 @@ export function ChatWindow({ view: active, started, navigate: go, display }: Cha
       {started && <div hidden={reading}>{chat}</div>}
       {reading && <main className="interview-shell" style={appearance}>
         {masthead}
-        <Notebook messages={messages} topics={current?.state.topicsVisited ?? []}
+        <Notebook messages={notebookMessages} topics={current?.state.topicsVisited ?? []}
           large={preferences.textSize !== "default"} onReturn={() => from ? window.history.back() : go(started ? "interview" : "cover", true)}
           returnLabel={returnLabel} />
       </main>}
@@ -324,8 +327,10 @@ export function ChatWindow({ view: active, started, navigate: go, display }: Cha
           <h1 aria-label="At the Publisher’s Desk"><img src={titleArt} width="1344" height="756" alt="" /></h1>
         </div>
         <nav aria-label="Conversation view">
-          <button aria-pressed={mode === "Interview"} onClick={() => go("interview")}>Interview</button>
-          <button aria-pressed={mode === "Messages"} onClick={() => go("messages")}>Messages</button>
+          <button aria-pressed={mode === "Interview"} aria-current={mode === "Interview" ? "page" : undefined}
+            onClick={() => go("interview")}>Interview</button>
+          <button aria-pressed={mode === "Messages"} aria-current={mode === "Messages" ? "page" : undefined}
+            onClick={() => go("messages")}>Messages</button>
         </nav>
       </div>
     </header>

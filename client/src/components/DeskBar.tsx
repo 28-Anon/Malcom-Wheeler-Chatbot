@@ -24,7 +24,8 @@ export function DeskBar({ view, display, navigate, onNotebook }: Props) {
 
   return (
     <div className="desk-bar">
-      <button className="desk-brand" onClick={() => navigate("cover")} aria-label="The Major’s Desk — Home">
+      <button className="desk-brand" aria-current={view === "cover" ? "page" : undefined}
+        onClick={() => navigate("cover")} aria-label="The Major’s Desk — Home">
         <span className="desk-monogram" aria-hidden="true" /> The Major’s Desk
       </button>
       <div className="desk-tools">
@@ -35,7 +36,7 @@ export function DeskBar({ view, display, navigate, onNotebook }: Props) {
           </svg>
           Notebook
         </button>
-        <ProfileMenu navigate={navigate} />
+        <ProfileMenu view={view} navigate={navigate} />
         <button className="theme-toggle" aria-label={`Switch to ${nextTheme} mode`}
           onClick={() => display.update("theme", nextTheme)}>
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"

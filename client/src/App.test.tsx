@@ -3,17 +3,18 @@ import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import App from "./App";
 import { startConversation } from "./api/client";
+import { saveConversation } from "./conversationStorage";
 import { mockStart } from "./test/fixtures";
 
 vi.mock("./api/client");
 
 beforeEach(() => {
-  window.history.replaceState(null, "");
+  window.history.replaceState(null, "", "/");
   vi.mocked(startConversation).mockReset().mockResolvedValue(mockStart);
 });
 afterEach(() => {
   cleanup();
-  window.history.replaceState(null, "");
+  window.history.replaceState(null, "", "/");
 });
 
 it("opens Interview with Enter, and does not start another session after going Back", async () => {
@@ -101,4 +102,51 @@ it("keeps a Messages draft through Settings, Home, Back and Privacy", async () =
   await click("Back to messages");
   expect(await screen.findByRole("textbox")).toHaveValue("My draft");
   expect(startConversation).toHaveBeenCalledOnce();
+});
+
+it.each([
+  ["/account", "Account"],
+  ["/settings", "Settings"],
+  ["/appearance", "Appearance"],
+  ["/privacy", "Privacy policy"],
+])("marks the exact reader page on a direct visit to %s", (path, title) => {
+  window.history.replaceState(null, "", path);
+  const { container } = render(<App />);
+  expect(screen.getByRole("button", { name: "Notebook" })).not.toHaveAttribute("aria-current");
+  expect(screen.getByRole("button", { name: "Profile menu" })).toHaveAttribute("aria-current", "true");
+  expect(container.querySelector('.reader-menu [aria-current="page"]')).toHaveTextContent(title);
+  expect(container.querySelector('.reader-grid nav [aria-current="page"]')).toHaveTextContent(title);
+  expect(startConversation).not.toHaveBeenCalled();
+});
+
+it("moves the current marker between the chat tabs and Notebook, including Back and Forward", async () => {
+  const user = userEvent.setup();
+  window.history.replaceState(null, "", "/messages");
+  render(<App />);
+  const button = (name: string) => screen.getByRole("button", { name });
+  await screen.findByRole("log");
+  expect(button("Messages")).toHaveAttribute("aria-current", "page");
+  expect(button("Interview")).not.toHaveAttribute("aria-current");
+  expect(button("Notebook")).not.toHaveAttribute("aria-current");
+  await user.click(button("Interview"));
+  expect(window.location.pathname).toBe("/interview");
+  expect(button("Interview")).toHaveAttribute("aria-current", "page");
+  expect(button("Messages")).not.toHaveAttribute("aria-current");
+  await user.click(button("Notebook"));
+  expect(button("Notebook")).toHaveAttribute("aria-current", "page");
+  window.history.back();
+  await waitFor(() => expect(button("Interview")).toHaveAttribute("aria-current", "page"));
+  expect(button("Notebook")).not.toHaveAttribute("aria-current");
+  window.history.forward();
+  await waitFor(() => expect(button("Notebook")).toHaveAttribute("aria-current", "page"));
+  expect(startConversation).toHaveBeenCalledOnce();
+});
+
+it("shows the saved transcript on a direct Notebook visit without starting another chat", () => {
+  saveConversation({ sessionId: "saved", messages: [{ id: "1", speaker: "mwn", text: mockStart.node.text }] });
+  window.history.replaceState(null, "", "/notebook");
+  render(<App />);
+  expect(screen.getByText(mockStart.node.text)).toBeVisible();
+  expect(screen.getByRole("button", { name: "Notebook" })).toHaveAttribute("aria-current", "page");
+  expect(startConversation).not.toHaveBeenCalled();
 });

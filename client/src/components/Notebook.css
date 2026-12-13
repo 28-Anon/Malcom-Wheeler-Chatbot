@@ -1,7 +1,7 @@
 .open-notebook, .desk-tools .open-notebook {
   margin-left: auto; padding: .55rem .7rem; color: var(--ink);
   font: 700 1rem "Desk Sans", sans-serif; background: transparent;
-  border: 0; border-bottom: 3px solid var(--accent); cursor: pointer;
+  border: 0; cursor: pointer;
 }
 .desk-bar .open-notebook { min-height: 44px; }
 .desk-bar .open-notebook:disabled { cursor: default; opacity: 1; }

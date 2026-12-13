@@ -28,6 +28,15 @@
   background:var(--incoming); color:var(--ink); border:1px solid; padding:.65rem 1rem; font:700 1rem/1.5 "Desk Sans",sans-serif;
 }
 .desk-edition button[aria-pressed=true] { background:var(--ink); color:var(--paper); }
+/* Keep the marker out of the box model so the masthead never shifts. */
+.desk-bar button[aria-current], .desk-edition button[aria-current] { position: relative; }
+.desk-bar button[aria-current]::after, .desk-edition button[aria-current]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  border-bottom: 3px solid var(--accent);
+}
+.desk-edition button[aria-current]::after { bottom: -5px; }
 .desk-tools { display:flex; gap:.35rem; }
 .interview-grid { display:grid; grid-template-columns:minmax(0,.95fr) minmax(0,1fr); gap:4.5%; margin-block:1.35rem 2rem; align-items:start; }
 .interview-grid figure { position:sticky; top:1rem; margin:0; }
