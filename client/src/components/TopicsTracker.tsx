@@ -1,3 +1,4 @@
+import { useState } from "react";
 import type { TopicId } from "../types/dialogue";
 import { STORY_TOPICS, TOPIC_NAMES } from "../topics";
 import "./TopicsTracker.css";
@@ -13,14 +14,21 @@ interface TopicsTrackerProps {
  * @param visited - Topics the user has visited so far.
  */
 export function TopicsTracker({ visited }: TopicsTrackerProps) {
+  const [expanded, setExpanded] = useState(false);
   const found = STORY_TOPICS.filter((topic) => visited.includes(topic));
 
   return (
     <section className="topics-tracker" aria-labelledby="topics-tracker-heading">
-      <h2 id="topics-tracker-heading">
-        Topics discovered <span>{found.length} of {STORY_TOPICS.length}</span>
-      </h2>
-      <ul>
+      <div className="topics-summary">
+        <h2 id="topics-tracker-heading">
+          Topics discovered <span>{found.length} of {STORY_TOPICS.length}</span>
+        </h2>
+        <button type="button" aria-labelledby="topics-tracker-heading" aria-expanded={expanded}
+          aria-controls="topics-list" onClick={() => setExpanded(!expanded)}>
+          <span aria-hidden="true">{expanded ? "−" : "+"}</span>
+        </button>
+      </div>
+      <ul id="topics-list" data-expanded={expanded}>
         {STORY_TOPICS.map((topic) => {
           const isFound = visited.includes(topic);
           return (

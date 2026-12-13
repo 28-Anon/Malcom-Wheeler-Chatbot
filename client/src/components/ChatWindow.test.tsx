@@ -158,16 +158,23 @@ describe("ChatWindow", () => {
   // ---------------------------------------------------------------
   // Topics tracker updates as topics are visited (3.2, issue #66)
   // ---------------------------------------------------------------
-  it("3.2: the topics tracker updates when a new topic is reached", async () => {
+  it.each(["Interview", "Messages"])("3.2: discoveries update beneath the same portrait in %s", async (view) => {
     const user = userEvent.setup();
     vi.mocked(sendChoice).mockResolvedValue(mockReply);
     render(<ChatWindow />);
-    expect(await screen.findByRole("heading", { name: /Topics discovered\s*0 of 5/ })).toBeInTheDocument();
+    await screen.findByText(mockStart.node.text);
+    if (view === "Messages") await user.click(screen.getByRole("button", { name: "Messages" }));
+    const portrait = screen.getByRole("img", { name: /Malcolm Wheeler-Nicholson/ });
+    const tracker = screen.getByRole("region", { name: /Topics discovered\s*0 of 5/ });
+    expect(portrait.closest(".conversation-art")?.nextElementSibling).toBe(tracker);
+    expect(tracker.closest(".conversation-scroll")).toBeNull();
 
     await user.click(screen.getByRole("button", { name: mockStart.choices[0].text }));
 
     expect(await screen.findByRole("heading", { name: /1 of 5/ })).toBeInTheDocument();
-    expect(screen.getByText("Army career")).toBeInTheDocument();
+    expect(within(tracker).getByText("Army career")).toBeInTheDocument();
+    expect(screen.getByRole("img", { name: /proud/ })).toBe(portrait);
+    expect(document.getElementById("latest-reply")).toHaveFocus();
   });
 
   it("shows an error when the server cannot be reached, and can try again", async () => {

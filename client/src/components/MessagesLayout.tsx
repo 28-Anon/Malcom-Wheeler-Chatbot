@@ -29,13 +29,14 @@ export function MessagesLayout({
   return (
     <main ref={ref} className={`${styles.page} conversation-frame`}>
       {navigation}
-      {portrait && <div className={`${styles.portrait} conversation-art`}>{portrait}</div>}
-      <div className={`${styles.chat} conversation-scroll`} role="region" aria-label="Chat messages" tabIndex={0}>
-        <div className={styles.contact}>
-          <Heading>Malcolm Wheeler-Nicholson</Heading>
-          <span>Dramatised chat</span>
+      {(portrait || tracker) && (
+        <div className={`${styles.portrait} conversation-rail`}>
+          {portrait && <div className="conversation-art">{portrait}</div>}
+          {tracker}
         </div>
-        {tracker}
+      )}
+      <div className={`${styles.chat} conversation-scroll`} role="region" aria-label="Chat messages" tabIndex={0}>
+        <Heading className={styles.contact}>Malcolm Wheeler-Nicholson</Heading>
         <MessageList messages={messages} />
         {status}
         {suggestedReplies}

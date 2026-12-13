@@ -345,14 +345,16 @@ export function ChatWindow({ view: active, started, navigate: go, display }: Cha
     <main ref={main} className="interview-shell conversation-frame" style={appearance}>
       {navigation}
       <section className="interview-grid">
-        <figure className="conversation-art">{flashback ? <>
-          <img src={flashbackArt} alt="Illustration of the publisher at his desk" />
-          <figcaption>Flashback　/　1935</figcaption>
-        </> : portrait}</figure>
+        <div className="conversation-rail">
+          <figure className="conversation-art">{flashback ? <>
+            <img src={flashbackArt} alt="Illustration of the publisher at his desk" />
+            <figcaption>Flashback　/　1935</figcaption>
+          </> : portrait}</figure>
+          {tracker}
+        </div>
         <div className="interview-copy conversation-scroll" tabIndex={0} role="region" aria-label="Interview dialogue">
           <h2>Malcolm Wheeler-Nicholson</h2>
           <MoodLabel mood={mood} />
-          {tracker}
           {/* Focus moves here after each reply, so it is read out once (no aria-live, which read it twice) */}
           {current && <blockquote data-mood={mood} id="latest-reply" tabIndex={-1}>{current.node.text}</blockquote>}
           {status}{choices}

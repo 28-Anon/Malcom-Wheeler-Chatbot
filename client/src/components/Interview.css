@@ -122,13 +122,23 @@ main:where(.interview-shell).conversation-frame {
 
 /* Size the illustration against its actual track as the header grows with text size. */
 @media (min-width: 56.01rem) {
+  .conversation-rail {
+    grid-area: portrait;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    min-width: 0;
+    padding-bottom: .75rem;
+  }
   .conversation-frame .conversation-art {
-    align-self: stretch;
+    width: 100%;
+    aspect-ratio: 1;
+    flex: 0 1 auto;
     min-height: 0;
     margin-bottom: 10px;
     container-type: size;
   }
-  .conversation-frame .conversation-art img { max-width: 100cqh; }
+  .conversation-frame .conversation-art img { max-width: 100cqh; margin-inline: auto; }
 }
 
 @container (height < 650px) {
@@ -142,8 +152,10 @@ main:where(.interview-shell).conversation-frame {
   main.conversation-frame {
     --thumb: clamp(64px, 20vw, 90px);
     grid-template-columns: minmax(0, 1fr);
-    grid-template-areas: "brand" "chat";
+    grid-template-areas: "brand" "topics" "chat";
+    grid-template-rows: auto auto minmax(0, 1fr);
   }
+  .conversation-rail { display: contents; }
   .conversation-frame .conversation-art {
     grid-area: brand;
     align-self: end;
