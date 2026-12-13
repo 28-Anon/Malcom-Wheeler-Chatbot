@@ -23,7 +23,7 @@
 
   { "intent": "ask_syndicate", "keywords": ["syndicate", "newspaper syndicate", "sell to the newspapers", "sold to the newspapers", "newspaper strips", "1925", "your own outfit", "besides magazines", "besides writing"], "target": "pulps_syndicate" },
   { "intent": "ask_treasure_island", "keywords": ["treasure island", "stevenson", "long john silver"], "target": "pulps_treasure_island" },
-  { "intent": "ask_modern_cavalry", "keywords": ["modern cavalry", "macmillan", "your book", "wrote a book", "military theory", "written anything", "before the pulps", "first book", "write a book"], "target": "pulps_modern_cavalry" },
+  { "intent": "ask_modern_cavalry", "keywords": ["modern cavalry", "macmillan", "your book", "wrote a book", "military theory", "written anything", "before the pulps", "first book", "write a book", "write books", "write any books"], "target": "pulps_modern_cavalry" },
   { "intent": "ask_bills", "keywords": ["bills", "pay the bills", "keep a family", "depression", "make ends meet"], "target": "pulps_bills" },
   { "intent": "ask_pulp_pay", "keywords": ["per word", "paid per word", "penny a word", "how much were you paid", "how much did you earn", "how much did you make", "how much money did you", "pay well", "paid well", "did it pay", "pulps pay", "your income", "were you rich", "were you wealthy"], "target": "pulps_pay" },
   { "intent": "ask_magazines", "keywords": ["magazines", "magazine", "argosy", "adventure magazine", "which magazines"], "target": "pulps_magazines" },
@@ -118,4 +118,15 @@
   { "intent": "char_captain_marvel", "keywords": ["captain marvel", "shazam", "fawcett", "other publishers"], "target": "characters_captain_marvel" },
   { "intent": "char_marvel_comics", "keywords": ["marvel", "marvel comics", "timely", "captain america", "spider man", "spiderman", "hulk", "fantastic four", "stan lee", "jack kirby", "besides fawcett", "there besides fawcett", "other than fawcett", "there other than fawcett"], "target": "characters_marvel_comics" },
   { "intent": "char_who_would_win", "keywords": ["who would win", "superman or batman", "batman or superman", "superman vs batman", "batman vs superman", "superman versus batman", "batman versus superman", "worlds finest", "fight each other", "win in a fight", "superman fight batman", "batman fight superman"], "target": "characters_who_would_win" },
+
+  { "intent": "ask_legacy", "keywords": ["legacy", "remembered", "children reading", "dc today", "dc now", "feel about dc", "golden age", "nowadays", "became of", "still think about the comics", "still think about comics", "dc like now", "comics like now", "superman and batman", "batman and superman"], "target": "legacy_start" },
+  { "intent": "ask_founding", "keywords": ["dc", "dc comics", "publishing", "publisher", "founded", "founding", "comic company", "start a comic", "started publishing", "into comics", "turned to comics", "comics business", "bigger idea"], "target": "founding_start" },
+  { "intent": "ask_pulps", "keywords": ["pulp", "pulps", "writer", "writing", "pulp magazine", "pulp magazines", "write for the pulps"], "target": "pulps_start" },
+  { "intent": "ask_army", "keywords": ["army", "cavalry", "military", "soldier", "soldiers", "war", "ww1", "wwi", "world war", "great war", "fought", "officer"], "target": "military_start" },
+  { "intent": "char_superman_warm", "keywords": ["superman", "supermans", "man of steel", "action comics", "turned down superman", "turn down superman"], "target": "characters_superman", "conditions": { "minRapport": 60 } },
+  { "intent": "char_superman_cold", "keywords": ["superman", "supermans", "man of steel", "action comics", "turned down superman", "turn down superman"], "target": "characters_superman_deflect", "conditions": { "maxRapport": 59 } },
+  { "intent": "char_batman", "keywords": ["batman", "batmans", "bruce wayne", "detective comics 27", "bob kane", "caped crusader"], "target": "characters_batman" },
+  { "intent": "ask_characters", "keywords": ["characters", "comic characters", "heroes and villains", "favourite character", "favorite character"], "target": "characters_menu" },
+  { "intent": "ask_villains", "keywords": ["villain", "villains", "bad guys", "scoundrels", "baddies"], "target": "characters_villains_menu" },
+  { "intent": "ask_heroes", "keywords": ["heroes", "superhero", "superheroes", "favourite hero", "favorite hero", "favourite superhero", "favorite superhero"], "target": "characters_heroes_menu" },
 ]
