@@ -61,7 +61,7 @@
   { "intent": "ask_lockout_warm", "keywords": ["cuba", "cruise", "locked you out", "lock you out", "locked out", "lockout", "locked office", "treat you fairly", "treated fairly"], "target": "downfall_lockout", "conditions": { "minRapport": 60 } },
   { "intent": "ask_lockout_cold", "keywords": ["cuba", "cruise", "locked you out", "lock you out", "locked out", "lockout", "locked office", "treat you fairly", "treated fairly"], "target": "downfall_lost_company", "conditions": { "maxRapport": 59 } },
   { "intent": "ask_lost_company", "keywords": ["lose your company", "lost your company", "lost the company", "forced out", "lose dc", "lost dc", "lose the company", "how did your company end", "stole your company", "took your company"], "target": "downfall_lost_company" },
-  { "intent": "ask_afterwards", "keywords": ["what did you do after", "do afterwards", "after you lost", "after losing", "after dc", "later life", "later books", "do now", "doing now", "these days", "battle shield", "america can win"], "target": "downfall_afterwards" },
+  { "intent": "ask_afterwards", "keywords": ["what did you do after", "do afterwards", "after you lost", "after losing", "after dc", "later life", "later in life", "later books", "do now", "doing now", "these days", "battle shield", "america can win"], "target": "downfall_afterwards" },
   { "intent": "ask_debts", "keywords": ["debt", "debts", "owe", "owed", "bankrupt", "bankruptcy", "money troubles", "short of money", "run out of money", "happened to your company", "pay for it all"], "target": "downfall_start" },
 
   { "intent": "ask_death_told", "keywords": ["die in 1965", "died in 1965", "september 1965", "you die in", "you will die", "pass away in 1965"], "target": "legacy_death_told" },
@@ -129,4 +129,14 @@
   { "intent": "ask_characters", "keywords": ["characters", "comic characters", "heroes and villains", "favourite character", "favorite character"], "target": "characters_menu" },
   { "intent": "ask_villains", "keywords": ["villain", "villains", "bad guys", "scoundrels", "baddies"], "target": "characters_villains_menu" },
   { "intent": "ask_heroes", "keywords": ["heroes", "superhero", "superheroes", "favourite hero", "favorite hero", "favourite superhero", "favorite superhero"], "target": "characters_heroes_menu" },
+
+  { "intent": "change_topic", "keywords": ["something else", "change the subject", "change topic", "another topic", "different topic", "move on", "main menu", "more questions", "about your life", "your side", "learn more"], "target": "intro_hub" },
+  { "intent": "say_goodbye", "keywords": ["bye", "goodbye", "farewell", "thats all", "that is all", "im done", "let you rest", "rest now", "thats everything", "i have to go", "i need to go", "i must go", "i should go", "ive got to go", "gotta go", "end the conversation", "cya", "see ya", "see you later", "see you soon", "catch you later", "take care", "good night", "goodnight", "cheerio", "so long", "im off", "im leaving", "ttyl"], "target": "ending_goodbye" },
+  { "intent": "greet_formal", "keywords": ["pleased to meet you", "nice to meet you", "how do you do", "greetings"], "target": "intro_formal", "conditions": { "blockedByFlags": ["introDone"] } },
+  { "intent": "greet_morning", "keywords": ["good morning"], "target": "intro_morning", "conditions": { "blockedByFlags": ["introDone"] } },
+  { "intent": "greet_afternoon", "keywords": ["good afternoon"], "target": "intro_afternoon", "conditions": { "blockedByFlags": ["introDone"] } },
+  { "intent": "greet_evening", "keywords": ["good evening"], "target": "intro_evening", "conditions": { "blockedByFlags": ["introDone"] } },
+  { "intent": "say_hello", "keywords": ["hello", "hi", "hey", "hiya", "howdy", "yo", "whats up"], "target": "intro_hello", "conditions": { "blockedByFlags": ["introDone"] } },
+  { "intent": "say_hello_again", "keywords": ["hello", "hi", "hey", "hiya", "howdy", "yo", "whats up", "good morning", "good afternoon", "good evening", "pleased to meet you", "nice to meet you", "how do you do", "greetings"], "target": "intro_hello_again", "conditions": { "requiresFlags": ["introDone"] } }
+  
 ]
