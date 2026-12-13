@@ -7,9 +7,9 @@
   { "intent": "ask_childhood", "keywords": ["childhood", "grew up", "grow up", "growing up", "ranch", "horse", "horses", "learn to ride", "learned to ride", "ride horses", "riding horses", "washington", "as a boy", "as a child"], "target": "military_childhood" },
   { "intent": "ask_family", "keywords": ["your family", "your parents", "your mother", "your mum", "your mom", "roosevelt", "kipling", "family like"], "target": "military_family" },
   { "intent": "ask_marriage", "keywords": ["wife", "married", "marry", "marriage", "elsa", "koblenz", "rhine", "rhineland", "your children", "have children", "any children", "how many children", "your kids", "have kids", "any kids", "how many kids", "your sons", "your daughters"], "target": "military_marriage" },
+  { "intent": "ask_school", "keywords": ["school", "manlius", "education", "discipline", "join the army", "joined the army", "end up in the cavalry", "join the cavalry", "joined the cavalry", "military school"], "target": "military_school" },
 
   { "intent": "ask_rank", "keywords": ["rank", "promoted", "promotion", "youngest", "a major", "the major", "become a major", "made major", "called major", "call you major", "why major", "good soldier"], "target": "military_major" },
-  { "intent": "ask_postings_menu", "keywords": ["those places", "another place", "the places"], "target": "military_postings_menu" },
   { "intent": "ask_postings", "keywords": ["postings", "posted", "stationed", "where did you serve", "served", "army send you", "where did they send you", "were you sent", "places you served"], "target": "military_postings" },
   { "intent": "ask_border", "keywords": ["mexico", "mexican", "border", "bandits", "pancho villa"], "target": "military_border" },
   { "intent": "ask_philippines", "keywords": ["philippines", "polo", "fever", "fevers", "manila"], "target": "military_philippines" },
@@ -49,4 +49,20 @@
   { "intent": "char_slam_bradley", "keywords": ["slam bradley", "slam", "bradley", "in detective comics", "who was in detective comics"], "target": "founding_char_slam" },
   { "intent": "ask_pay_artists", "keywords": ["pay the artists", "paid the artists", "pay them", "paid late", "late payment", "pay them properly"], "target": "founding_pay_artists" },
 
+  { "intent": "ask_blame", "keywords": ["blame donenfeld", "who do you blame", "whose fault", "betrayed you", "were you betrayed", "betrayal", "cheated you", "did they cheat", "swindled"], "target": "downfall_blame" },
+  { "intent": "ask_crook", "keywords": ["donenfeld a crook", "donenfeld was a crook", "donenfeld is a crook", "donenfeld a criminal", "donenfeld a gangster", "donenfeld crooked", "donenfeld was crooked", "donenfeld dishonest"], "target": "downfall_donenfeld_deflect" },
+  { "intent": "ask_donenfeld", "keywords": ["donenfeld", "your partner", "business partner", "who did you owe", "printers bill", "your printer"], "target": "downfall_donenfeld" },
+  { "intent": "ask_partnership", "keywords": ["partnership", "your partners", "three partners", "detective comics inc"], "target": "downfall_partnership" },
+  { "intent": "ask_liebowitz", "keywords": ["liebowitz", "jack liebowitz", "accountant"], "target": "downfall_liebowitz" },
+  { "intent": "ask_returns", "keywords": ["returns", "unsold", "unsold copies", "newsstand returns"], "target": "downfall_returns" },
+  { "intent": "ask_cut_costs", "keywords": ["cut costs", "cut your costs", "cutting costs", "your costs"], "target": "downfall_cutting_costs" },
+  { "intent": "ask_pay_first", "keywords": ["paid them first", "pay them first", "paid the artists first"], "target": "downfall_pay_first" },
+  { "intent": "ask_bad_deal", "keywords": ["bad deal", "business deal", "bad business"], "target": "downfall_bad_deal" },
+  { "intent": "ask_lockout_warm", "keywords": ["cuba", "cruise", "locked you out", "lock you out", "locked out", "lockout", "locked office", "treat you fairly", "treated fairly"], "target": "downfall_lockout", "conditions": { "minRapport": 60 } },
+  { "intent": "ask_lockout_cold", "keywords": ["cuba", "cruise", "locked you out", "lock you out", "locked out", "lockout", "locked office", "treat you fairly", "treated fairly"], "target": "downfall_lost_company", "conditions": { "maxRapport": 59 } },
+  { "intent": "ask_lost_company", "keywords": ["lose your company", "lost your company", "lost the company", "forced out", "lose dc", "lost dc", "lose the company", "how did your company end", "stole your company", "took your company"], "target": "downfall_lost_company" },
+  { "intent": "ask_afterwards", "keywords": ["what did you do after", "do afterwards", "after you lost", "after losing", "after dc", "later life", "later books", "do now", "doing now", "these days", "battle shield", "america can win"], "target": "downfall_afterwards" },
+  { "intent": "ask_debts", "keywords": ["debt", "debts", "owe", "owed", "bankrupt", "bankruptcy", "money troubles", "short of money", "run out of money", "happened to your company", "pay for it all"], "target": "downfall_start" },
+
+  
 ]
