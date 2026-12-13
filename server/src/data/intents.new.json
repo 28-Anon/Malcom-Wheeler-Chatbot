@@ -71,5 +71,21 @@
   { "intent": "ask_advice", "keywords": ["advice", "start a company", "starting a company", "lessons"], "target": "legacy_advice" },
   { "intent": "ask_moving_on", "keywords": ["enough about heroes", "enough about villains", "enough about comics", "enough about the characters", "enough about characters", "enough about superman", "enough about batman", "no more heroes", "no more villains", "no more characters", "no more comics", "done with heroes", "done with villains", "done with the characters"], "target": "legacy_moving_on" },
 
-  
+  { "intent": "char_superboy", "keywords": ["superboy", "superman as a boy", "young superman"], "target": "characters_superboy" },
+  { "intent": "char_supergirl", "keywords": ["supergirl", "supermans cousin", "superman cousin", "superman have a cousin", "supermans family", "superman family", "superman have any family"], "target": "characters_supergirl" },
+  { "intent": "char_lois_lane", "keywords": ["lois", "lois lane", "jimmy olsen", "perry white", "daily planet", "supermans girlfriend", "superman girlfriend", "supermans love interest", "superman love", "supermans friends", "superman friends"], "target": "characters_superman_friends" },
+  { "intent": "char_clark_kent", "keywords": ["clark kent", "clark", "supermans secret identity", "superman secret identity", "supermans disguise", "recognise superman", "recognize superman", "recognises superman", "recognizes superman"], "target": "characters_clark_kent" },
+  { "intent": "char_krypton", "keywords": ["krypton", "jor el", "smallville", "supermans origin", "superman origin", "where is superman from", "superman from", "superman come from", "home planet"], "target": "characters_krypton" },
+  { "intent": "char_kryptonite", "keywords": ["kryptonite", "supermans weakness", "superman weakness"], "target": "characters_kryptonite" },
+  { "intent": "char_fortress", "keywords": ["fortress of solitude", "fortress", "kandor", "krypto", "north pole", "superman get away", "superman go to get away"], "target": "characters_fortress" },
+  { "intent": "char_superman_world", "keywords": ["supermans world", "superman world", "metropolis"], "target": "characters_superman_world" },
+  { "intent": "char_lex_luthor", "keywords": ["lex", "luthor", "lex luthor", "who hates superman", "supermans worst enemy", "superman worst enemy", "supermans arch enemy"], "target": "characters_luthor" },
+  { "intent": "char_ultra_humanite", "keywords": ["ultra humanite", "humanite", "supermans first villain", "superman first villain", "first superman villain"], "target": "characters_ultra_humanite" },
+  { "intent": "char_mxyzptlk", "keywords": ["mxyzptlk", "mister mxyzptlk", "mr mxyzptlk", "fifth dimension"], "target": "characters_mxyzptlk" },
+  { "intent": "char_brainiac", "keywords": ["brainiac", "shrank the city", "shrinks cities", "bottle city", "bottled city"], "target": "characters_brainiac" },
+  { "intent": "char_bizarro", "keywords": ["bizarro", "bizarro world"], "target": "characters_bizarro" },
+  { "intent": "char_toyman", "keywords": ["toyman", "toy man", "prankster"], "target": "characters_toyman" },
+  { "intent": "char_phantom_zone", "keywords": ["phantom zone", "zod", "general zod"], "target": "characters_phantom_zone" },
+  { "intent": "char_superman_villains_more", "keywords": ["more superman villains", "other superman villains"], "target": "characters_superman_villains_more" },
+  { "intent": "char_superman_villains", "keywords": ["superman villains", "supermans villains", "superman enemies", "supermans enemies", "does superman fight", "who does superman fight", "else does superman fight", "superman fights"], "target": "characters_superman_villains" },
 ]
