@@ -114,10 +114,9 @@ describe("ChatWindow", () => {
     await user.click(await screen.findByRole("button", { name: "Tell me about your time in the Army." }));
     expect(await screen.findByRole("heading", { name: "The interview is over" })).toBeInTheDocument();
 
-    // The conversation stays visible above the summary (issue #64)
-    const history = screen.getByRole("log", { name: "Conversation" });
-    expect(history).toHaveTextContent(mockStart.node.text);
-    expect(history).toHaveTextContent("Tell me about your time in the Army.");
+    // The conversation isn't repeated above the ending. It's read in the comic instead.
+    expect(screen.queryByRole("log", { name: "Conversation" })).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Read your comic" })).toBeInTheDocument();
 
     // Restarting goes back to the opening line
     await user.click(screen.getByRole("button", { name: "Start a new interview" }));

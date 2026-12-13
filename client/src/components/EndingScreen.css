@@ -60,18 +60,11 @@
   color: var(--outgoing);
 }
 .read-comic { background: var(--outgoing); color: var(--paper); }
-.comic-history ol { padding: 0; list-style: none; }
-.comic-history ol li { padding: .8em; margin-block: .65em; border: 2px solid; background: var(--incoming); }
-.comic-history strong { color: var(--accent); }
 @media (max-width: 720px) {
   .final-grid { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
 }
 .read-comic { text-align: left; }
 .read-comic span { float: right; }
-.comic-history { max-width: 52rem; margin: 0 auto 2em; overflow-wrap: anywhere; }
-.comic-history h2 { color: var(--ink); font: 2em "Desk Serif", serif; }
-.comic-history ol li:nth-child(even) { margin-left: 8%; border-color: var(--outgoing); }
-.comic-history ol li:nth-child(odd) { margin-right: 8%; }
 .final-edition { padding-top: 1rem; min-height: 100svh; }
 
 .final-edition .ending-art {
