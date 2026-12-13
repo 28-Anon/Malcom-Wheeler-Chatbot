@@ -16,7 +16,7 @@ async function beginInterview(page: Page) {
 /** Types a question into the question box and sends it. */
 async function ask(page: Page, question: string) {
   await page.getByPlaceholder("Ask a question…").fill(question);
-  await page.getByRole("button", { name: "Send" }).click();
+  await page.getByRole("button", { name: "Send", exact: true }).click();
 }
 
 test("plays a full conversation with choices and a typed question, reaches an ending, and restarts", async ({ page }) => {

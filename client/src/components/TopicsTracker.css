@@ -1,8 +1,9 @@
 .topics-tracker {
   grid-area: topics;
+  display: flex;
+  flex-direction: column;
   flex: none;
   max-height: 45%;
-  overflow-y: auto;
   overflow-wrap: anywhere;
   text-align: start;
 }
@@ -24,10 +25,16 @@
 .topics-tracker ul {
   display: flex;
   flex-wrap: wrap;
+  overflow-y: auto;
   gap: .35rem .8rem;
   margin: .45rem 0 0;
   padding: 0;
   list-style: none;
+}
+
+.topics-tracker ul:focus-visible {
+  outline: 3px solid var(--outgoing);
+  outline-offset: 2px;
 }
 
 .topics-tracker li {
@@ -84,7 +91,6 @@
     margin: 0;
     padding-bottom: .45rem;
     max-height: 23cqh;
-    overflow-y: auto;
   }
   .topics-tracker ul[data-expanded=false] { display: none; }
 }

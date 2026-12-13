@@ -6,6 +6,7 @@ describe("TopicsTracker (3.2, #66)", () => {
   it("shows nothing discovered at the start", () => {
     render(<TopicsTracker visited={[]} />);
     expect(screen.getByRole("heading", { name: /Topics discovered\s*0 of 5/ })).toBeInTheDocument();
+    expect(screen.getByRole("list", { name: /Topics discovered/ })).toHaveAttribute("tabindex", "0");
     expect(screen.getAllByRole("listitem")).toHaveLength(5);
     expect(screen.getAllByText("Undiscovered")).toHaveLength(5);
   });

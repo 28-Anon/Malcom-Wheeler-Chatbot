@@ -28,7 +28,7 @@ export function TopicsTracker({ visited }: TopicsTrackerProps) {
           <span aria-hidden="true">{expanded ? "−" : "+"}</span>
         </button>
       </div>
-      <ul id="topics-list" data-expanded={expanded}>
+      <ul id="topics-list" data-expanded={expanded} tabIndex={0} aria-labelledby="topics-tracker-heading">
         {STORY_TOPICS.map((topic) => {
           const isFound = visited.includes(topic);
           return (
