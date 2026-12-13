@@ -50,3 +50,26 @@ test("a full conversation works with the keyboard alone, with focus on each new 
   await page.keyboard.press("Enter");
   await expect(reply).toBeFocused();
 });
+
+test("Messages gives each new reply a single focus target named by its text (#213)", async ({ page }) => {
+  await page.goto("/messages");
+  const question = page.getByRole("textbox", { name: "Your question" });
+  await expect(page.getByText("Come in, come in.")).toBeVisible();
+  await question.fill("Were you in the army?");
+  await question.press("Enter");
+
+  const log = page.getByRole("log", { name: "Conversation" });
+  const reply = log.getByRole("group", { name: /Cavalry, mind you/ });
+  await expect(reply).toBeFocused();
+  await expect(reply).toHaveAccessibleName(await reply.innerText());
+  await expect(log).toHaveAttribute("aria-live", "off");
+
+  await page.keyboard.press("Tab");
+  const choices = page.getByRole("group", { name: "Choose a reply" });
+  await expect(choices.getByRole("button").first()).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(reply).toHaveCount(0);
+  const next = log.getByRole("group");
+  await expect(next).toBeFocused();
+  await expect(next).toHaveAccessibleName(await next.innerText());
+});

@@ -11,10 +11,14 @@ for (const width of [375, 1440]) {
     await question.fill("Keep this draft");
     await button("Profile menu").click();
     await button("Account").click();
-    const account = page.getByRole("dialog", { name: "Account" });
+    const account = page.getByRole("main", { name: "Account" });
     await expect(account).toBeVisible();
     expect(await account.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
 
+    await button("Edit profile").click();
+    await expect(page.getByRole("heading", { name: "Edit profile" })).toBeFocused();
+    await page.keyboard.press("Escape");
+    await expect(button("Edit profile")).toBeFocused();
     await button("Edit profile").click();
     const name = page.getByLabel("Display name");
     await name.selectOption("");
@@ -35,7 +39,8 @@ for (const width of [375, 1440]) {
       else await button("Cancel").click();
       await expect(button("Preview sign out")).toBeFocused();
     }
-    await button("Close account").click();
+    await expect(button("Close account")).toHaveCount(0);
+    await page.goBack();
     await expect(button("Profile menu")).toBeFocused();
     await expect(question).toHaveValue("Keep this draft");
   });

@@ -141,9 +141,12 @@ test("long questions reflow in large comic panels and the transcript", async ({ 
   await ask(page, question);
   await expect(page.getByPlaceholder("Ask a question…")).toBeEnabled();
   await page.getByRole("button", { name: "Notebook" }).click();
-  await page.getByRole("button", { name: "Appearance" }).click();
+  await page.getByRole("button", { name: "Profile menu" }).click();
+  await page.getByRole("button", { name: "Settings", exact: true }).click();
+  await page.getByRole("button", { name: /Appearance Light/ }).click();
   await page.getByRole("radio", { name: "Largest (24 px)" }).check();
-  await page.getByRole("button", { name: "Done" }).click();
+  await page.goBack();
+  await page.goBack();
   for (const view of ["Comic", "Transcript"]) {
     await page.getByRole("button", { name: view, exact: true }).click();
     for (const width of [375, 1440]) {

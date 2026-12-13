@@ -6,7 +6,8 @@ import { getSessionId, resumeConversation, sendChoice, sendQuestion, startConver
 import { loadConversation, saveConversation } from "../conversationStorage";
 import { mockEnding, mockStart } from "../test/fixtures";
 import type { DialogueResponse } from "../types/dialogue";
-import { ChatWindow as Conversation, type DeskView } from "./ChatWindow";
+import type { DeskView } from "../navigation";
+import { ChatWindow as Conversation } from "./ChatWindow";
 import { useState } from "react";
 import { usePreferences } from "../usePreferences";
 import { ApiError } from "../api/errors";
@@ -327,9 +328,15 @@ describe("ChatWindow", () => {
     expect(items[1]).not.toHaveAttribute("data-mood");
     expect(items[2]).toHaveAttribute("data-mood", "proud");
     expect(within(items[2]).getByText("Mood · Proud")).toHaveAttribute("data-icon", "smile");
-    // Focus moves to the Major's new reply, so a screen reader reads it and one Tab reaches the choices (#205)
-    expect(document.getElementById("latest-reply")).toHaveFocus();
-    expect(document.getElementById("latest-reply")).toHaveTextContent(mockReply.node.text);
+    // Both typed and suggested replies use one focus announcement, with the complete reply as its name.
+    const reply = within(items[2]).getByRole("group", { name: mockReply.node.text });
+    expect(reply).toHaveFocus();
+    expect(reply).toHaveAttribute("id", "latest-reply");
+    expect(items[2]).not.toHaveAttribute("tabindex");
+    expect(log).toHaveAttribute("aria-live", "off");
+    expect(log.querySelectorAll("#latest-reply")).toHaveLength(1);
+    await user.tab();
+    expect(screen.getByRole("button", { name: mockReply.choices[0].text })).toHaveFocus();
     const portrait = screen.getByRole("img", { name: /proud/ });
     expect(portrait).toHaveAttribute("src", expect.stringContaining("vintage-portrait.gif"));
     expect(portrait.closest("picture")?.querySelector("source")).toHaveAttribute(
@@ -434,25 +441,4 @@ describe("ChatWindow", () => {
     expect(loadConversation()).toBeNull();
   });
 
-  it("#165: appearance choices apply to the whole page and are kept after a refresh", async () => {
-    localStorage.clear();
-    const user = userEvent.setup();
-    const { unmount } = render(<ChatWindow />);
-    expect(await screen.findByText(mockStart.node.text)).toBeVisible();
-    await user.click(screen.getByRole("button", { name: "Appearance" }));
-    await user.click(screen.getByRole("radio", { name: "Largest (24 px)" }));
-    await user.click(screen.getByRole("radio", { name: "Dark" }));
-    expect(document.documentElement.style.fontSize).toBe("24px");
-    expect(document.documentElement.style.colorScheme).toBe("dark");
-    unmount();
-
-    // A fresh mount stands in for a page refresh
-    render(<ChatWindow />);
-    expect(await screen.findByText(mockStart.node.text)).toBeVisible();
-    await user.click(screen.getByRole("button", { name: "Appearance" }));
-    expect(screen.getByRole("radio", { name: "Largest (24 px)" })).toBeChecked();
-    expect(screen.getByRole("radio", { name: "Dark" })).toBeChecked();
-    localStorage.clear();
-    document.documentElement.removeAttribute("style");
-  });
 });
