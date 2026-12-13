@@ -405,8 +405,13 @@ describe("ChatWindow", () => {
     expect(screen.getByText(mockStart.node.text)).toBeInTheDocument();
     expect(startConversation).toHaveBeenCalledTimes(1);
     expect(screen.queryByRole("alert")).not.toBeInTheDocument();
-    // The old conversation is replaced by the new one
-    expect(loadConversation()).toEqual({ sessionId: "new-id", messages: [expect.objectContaining({ text: mockStart.node.text })] });
+    // The notice can render before the effect saves the replacement conversation.
+    await waitFor(() => {
+      expect(loadConversation()).toEqual({
+        sessionId: "new-id",
+        messages: [expect.objectContaining({ text: mockStart.node.text })],
+      });
+    });
   });
 
   it("3.5: keeps the saved conversation when the server can't be reached, and Try again carries it on", async () => {
