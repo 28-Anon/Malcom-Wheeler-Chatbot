@@ -8,4 +8,22 @@
   { "intent": "ask_family", "keywords": ["your family", "your parents", "mother", "mum", "mom", "roosevelt", "kipling", "family like"], "target": "military_family" },
   { "intent": "ask_marriage", "keywords": ["wife", "married", "marry", "marriage", "elsa", "koblenz", "rhine", "rhineland", "your children", "have children", "any children", "kids", "your kids", "sons", "daughters"], "target": "military_marriage" },
   { "intent": "ask_school", "keywords": ["school", "manlius", "education", "discipline", "join the army", "joined the army", "end up in the cavalry", "join the cavalry", "joined the cavalry", "military school"], "target": "military_school" },
+
+  { "intent": "ask_rank", "keywords": ["rank", "promoted", "promotion", "youngest", "a major", "the major", "become a major", "made major", "called major", "call you major", "why major", "good soldier"], "target": "military_major" },
+  { "intent": "ask_postings_menu", "keywords": ["those places", "another place", "the places"], "target": "military_postings_menu" },
+  { "intent": "ask_postings", "keywords": ["postings", "posted", "stationed", "where did you serve", "served", "send you", "were you sent", "places"], "target": "military_postings" },
+  { "intent": "ask_border", "keywords": ["mexico", "mexican", "border", "bandits", "pancho villa"], "target": "military_border" },
+  { "intent": "ask_philippines", "keywords": ["philippines", "polo", "fever", "fevers", "manila"], "target": "military_philippines" },
+  { "intent": "ask_siberia", "keywords": ["siberia", "bolsheviks", "bolshevik", "russia", "russian"], "target": "military_siberia" },
+  { "intent": "ask_france", "keywords": ["france", "french", "saint cyr", "st cyr", "ecole", "war college", "after the war", "study", "studied", "paris"], "target": "military_france" },
+  { "intent": "ask_letter", "keywords": ["letter", "open letter", "harding", "president", "army agree", "your ideas"], "target": "military_letter" },
+  { "intent": "ask_court_martial", "keywords": ["court martial", "courtmartial", "convicted", "trial", "court martialed", "court martialled", "guilty"], "target": "military_court_martial" },
+  { "intent": "ask_shooting_warm", "keywords": ["shot", "shooting", "bullet", "wounded", "intruder"], "target": "military_shooting", "conditions": { "minRapport": 60 } },
+  { "intent": "ask_shooting_cold", "keywords": ["shot", "shooting", "bullet", "wounded", "intruder"], "target": "military_shooting_deflect", "conditions": { "maxRapport": 59 } },
+  { "intent": "ask_resign", "keywords": ["resign", "resigned", "resignation", "left the army", "leave the army", "leaving the army", "quit the army", "stay in the army", "why did you leave"], "target": "military_resigned" },
+
+
+
+
+
 ]
