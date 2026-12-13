@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useId, useRef } from "react";
 import type { ChatMessage } from "../types/dialogue";
 import styles from "./Messages.module.css";
 import { MoodLabel } from "./MoodLabel";
@@ -17,6 +17,7 @@ interface MessageListProps {
  */
 export function MessageList({ messages }: MessageListProps) {
   const end = useRef<HTMLLIElement>(null);
+  const replyTextId = useId();
 
   // Scroll to the newest message whenever one is added. Smooth unless the user prefers less motion.
   useEffect(() => {
@@ -38,14 +39,17 @@ export function MessageList({ messages }: MessageListProps) {
           data-mood={message.speaker === "mwn" ? safeMood(message.mood) : undefined}
           className={styles[message.speaker]}
           ref={index === messages.length - 1 ? end : undefined}
-          // The Major's newest reply is the focus target after each reply and for the skip link (#205)
-          {...(index === messages.length - 1 && message.speaker === "mwn" ? { id: "latest-reply", tabIndex: -1 } : {})}
         >
           <span className={styles.speaker}>
             {message.speaker === "mwn" ? "The Major" : "You"}
           </span>
           {message.speaker === "mwn" && <MoodLabel mood={message.mood} />}
-          <p className={styles.bubble}>{message.text}</p>
+          {/* Focus the words, not the list item. VoiceOver otherwise announces the list position (#213). */}
+          {index === messages.length - 1 && message.speaker === "mwn" ? (
+            <div id="latest-reply" tabIndex={-1} role="group" aria-labelledby={replyTextId}>
+              <p id={replyTextId} className={styles.bubble}>{message.text}</p>
+            </div>
+          ) : <p className={styles.bubble}>{message.text}</p>}
         </li>
       ))}
       </ol>
