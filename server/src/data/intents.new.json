@@ -64,5 +64,12 @@
   { "intent": "ask_afterwards", "keywords": ["what did you do after", "do afterwards", "after you lost", "after losing", "after dc", "later life", "later books", "do now", "doing now", "these days", "battle shield", "america can win"], "target": "downfall_afterwards" },
   { "intent": "ask_debts", "keywords": ["debt", "debts", "owe", "owed", "bankrupt", "bankruptcy", "money troubles", "short of money", "run out of money", "happened to your company", "pay for it all"], "target": "downfall_start" },
 
+  { "intent": "ask_death_told", "keywords": ["die in 1965", "died in 1965", "september 1965", "you die in", "you will die", "pass away in 1965"], "target": "legacy_death_told" },
+  { "intent": "ask_death", "keywords": ["did you die", "you died", "your death", "did you pass away", "you passed away", "did malcolm die", "did wheeler nicholson die", "are you dead", "still alive", "when did you die"], "target": "legacy_death" },
+  { "intent": "ask_pride", "keywords": ["proud of the comics", "proud of dc", "proud of the heroes", "proud of what they", "proud of what theyve", "what theyve become", "proud of what you built", "your pride"], "target": "legacy_pride" },
+  { "intent": "ask_regrets", "keywords": ["regret", "regrets", "any regrets", "biggest mistake", "your mistakes", "wrong partner", "do differently", "do anything differently"], "target": "legacy_regrets" },
+  { "intent": "ask_advice", "keywords": ["advice", "start a company", "starting a company", "lessons"], "target": "legacy_advice" },
+  { "intent": "ask_moving_on", "keywords": ["enough about heroes", "enough about villains", "enough about comics", "enough about the characters", "enough about characters", "enough about superman", "enough about batman", "no more heroes", "no more villains", "no more characters", "no more comics", "done with heroes", "done with villains", "done with the characters"], "target": "legacy_moving_on" },
+
   
 ]
