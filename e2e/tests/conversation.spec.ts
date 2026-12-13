@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { expect, test, type Page } from "@playwright/test";
 
 /*
@@ -178,4 +179,24 @@ test("keeps the masthead and portrait visible while the same conversation scroll
   await page.goBack();
   await expect(page.getByRole("button", { name: "Interview" })).toHaveAttribute("aria-pressed", "true");
   await expect(page.locator("#latest-reply")).not.toContainText("Come in, come in.");
+});
+
+
+test("#188: downloads the conversation as a text file from the notebook", async ({ page }) => {
+  await beginInterview(page);
+  await page.getByRole("button", { name: "Ask your own question" }).click();
+  await ask(page, "Were you in the army?");
+  await expect(page.getByText(/Cavalry, mind you/)).toBeVisible();
+
+  await page.getByRole("button", { name: "Notebook" }).click();
+  const [download] = await Promise.all([
+    page.waitForEvent("download"),
+    page.getByRole("button", { name: "Download transcript (.txt)" }).click(),
+  ]);
+
+  expect(download.suggestedFilename()).toMatch(/^interview-with-malcolm-wheeler-nicholson-\d{4}-\d{2}-\d{2}\.txt$/);
+  const text = readFileSync(await download.path(), "utf8");
+  expect(text).toContain("The Major: Come in, come in.");
+  expect(text).toContain("You: Were you in the army?");
+  expect(text).toContain("Topics explored: Army career");
 });
