@@ -38,11 +38,13 @@ test("plays a full conversation with choices and a typed question, reaches an en
   await page.getByRole("button", { name: "Thank you for your time, Major." }).click();
   await expect(page.getByRole("heading", { name: "Unfinished business", level: 1 })).toBeVisible();
 
-  // 4. The conversation is still there to reread, with the explored topic listed
-  const history = page.getByRole("log", { name: "Conversation" });
-  await expect(history).toContainText("How are you keeping, Major?");
-  await expect(history).toContainText("Were you in the army?");
+  // 4. The explored topic is listed, and the conversation can be reread in the comic
   await expect(page.getByRole("listitem").filter({ hasText: "Army career" }).last()).toBeVisible();
+  await expect(page.getByRole("log", { name: "Conversation" })).toHaveCount(0);
+  await page.getByRole("button", { name: "Read your comic" }).click();
+  await expect(page.getByRole("main")).toContainText("How are you keeping, Major?");
+  await expect(page.getByRole("main")).toContainText("Were you in the army?");
+  await page.getByRole("button", { name: "Back to the ending" }).click();
 
   // 5. Start again: back to the opening line, with no topics found
   await page.getByRole("button", { name: "Start a new interview" }).click();
