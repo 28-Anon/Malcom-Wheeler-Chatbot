@@ -1,8 +1,7 @@
 .choices {
-  /* The current chat also renders this group outside MessagesLayout. */
-  --reply-ink: var(--outgoing, light-dark(#214f7d, #a5ceff));
-  --reply-surface: var(--incoming, light-dark(#fffcf5, #1b293b));
-  --reply-muted: var(--muted, light-dark(#46566b, #bdcad8));
+  --reply-ink: var(--outgoing);
+  --reply-surface: var(--incoming);
+  --reply-muted: var(--muted);
 
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

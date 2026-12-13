@@ -6,20 +6,11 @@
 .cover {
   display: flex;
   flex-direction: column;
-  --accent: var(--cover-accent);
-  --ink: var(--cover-ink);
-  --paper: var(--cover-paper);
-  --incoming: light-dark(#fffcf5, #1b293b);
-  --outgoing: var(--cover-focus);
-  --cover-paper: light-dark(#f6f1e6, #111b29);
-  --cover-ink: light-dark(#19263a, #f4ebdd);
-  --cover-accent: light-dark(#a63123, #ff9979);
-  --cover-focus: light-dark(#214f7d, #a5ceff);
   box-sizing: border-box;
   min-height: 100svh;
   padding: 0 max(5.55vw, calc((100% - 80rem) / 2));
-  color: var(--cover-ink);
-  background: var(--cover-paper);
+  color: var(--ink);
+  background: var(--paper);
   text-align: left;
   font: 1rem/1.5 "Desk Sans", sans-serif;
 }
@@ -41,11 +32,11 @@
   box-sizing: border-box;
   width: 100%;
   height: auto;
-  border: 2px solid var(--cover-ink);
+  border: 2px solid var(--ink);
 }
 
 .copy { grid-column: 1; grid-row: 1; min-width: 0; }
-.kicker { margin: 0 0 .75rem; color: var(--cover-accent); font-weight: 700; letter-spacing: .045em; }
+.kicker { margin: 0 0 .75rem; color: var(--accent); font-weight: 700; letter-spacing: .045em; }
 .copy h1 {
   margin: 0;
   color: inherit;
@@ -71,7 +62,7 @@
   padding: .65rem 1rem;
   border: 1px solid transparent;
   border-radius: 5px;
-  background: var(--cover-accent);
+  background: var(--accent);
   color: light-dark(#fff, #19263a);
   cursor: pointer;
   text-align: left;
@@ -79,7 +70,7 @@
 }
 
 .start::after { content: "→" / ""; }
-.start:focus-visible { outline: 3px solid var(--cover-focus); outline-offset: 4px; }
+.start:focus-visible { outline: 3px solid var(--outgoing); outline-offset: 4px; }
 .colophon { border-top: 1px solid; padding-block: 1.125rem; font-weight: 700; font-size: 1rem; }
 
 @media (max-width: 720px) {
@@ -96,14 +87,14 @@
 .book {
   margin: .65rem 0 0 .6rem;
   background: transparent;
-  color: var(--cover-ink);
+  color: var(--ink);
   border: 1px solid;
   border-radius: 5px;
   font: inherit;
   padding: .85rem;
   cursor: pointer;
 }
-.book:focus-visible { outline: 3px solid var(--cover-focus); outline-offset: 4px; }
+.book:focus-visible { outline: 3px solid var(--outgoing); outline-offset: 4px; }
 @media (max-width: 720px) { .book { width: 100%; margin-left: 0; } }
 
 /* At high zoom or beside a docked inspector, keep Home clear of the toolbar. */
