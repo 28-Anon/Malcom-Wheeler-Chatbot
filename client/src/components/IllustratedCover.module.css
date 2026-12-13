@@ -105,3 +105,11 @@
 }
 .book:focus-visible { outline: 3px solid var(--cover-focus); outline-offset: 4px; }
 @media (max-width: 720px) { .book { width: 100%; margin-left: 0; } }
+
+/* At high zoom or beside a docked inspector, keep Home clear of the toolbar. */
+@media (max-width: 280px) {
+  .masthead :global(.desk-bar) { flex-direction: column; gap: 6px; padding-block: 6px; }
+  .masthead :global(.desk-brand) { min-width: 44px; font-size: 1rem; }
+  .masthead :global(.desk-tools) { width: 100%; justify-content: space-evenly; gap: 0; flex-wrap: wrap; }
+  .masthead :global(.open-notebook) { margin-left: 0; }
+}
