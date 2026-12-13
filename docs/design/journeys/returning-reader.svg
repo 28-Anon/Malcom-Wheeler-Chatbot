@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="7in" height="4.0833333in" viewBox="0 0 504 294" role="img" aria-labelledby="title description">
+  <title id="title">Example journey 2 · Returning reader</title>
+  <desc id="description">Revisit an unfinished interview to find the name of Malcolm’s company. This illustrative journey is based on an app walkthrough. Thoughts and obstacles are assumptions. The final row separates observed friction from a proposed change.</desc>
+  <rect x="0" y="0" width="504" height="294" fill="#ffffff"/>
+  <g id="journey-goal">
+  <polyline points="27,15 21,12 12,12 12,32 21,32 27,35 33,32 42,32 42,12 33,12 27,15 27,35" fill="none" stroke="#19263a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="33,12 33,23 36,20.5 39,23 39,12" fill="none" stroke="#a63123" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="16,18 22,18.6" fill="none" stroke="#19263a" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="16,22 22,22.6" fill="none" stroke="#19263a" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="16,26 22,26.6" fill="none" stroke="#19263a" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text font-family="Arial, sans-serif" font-size="11.2" fill="#a63123" font-weight="bold"><tspan x="52.00" y="19.6">Example 2</tspan></text>
+  <polyline points="114,8 114,22" fill="none" stroke="#5a6875" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round"/>
+  <text font-family="Georgia, serif" font-size="15.8" fill="#19263a" font-weight="bold"><tspan x="123.00" y="20">Returning reader</tspan></text>
+  <text font-family="Arial, sans-serif" font-size="11.2" fill="#a63123" font-weight="bold"><tspan x="52.00" y="38">Goal</tspan></text>
+  <text font-family="Arial, sans-serif" font-size="11.2" fill="#19263a"><tspan x="83.00" y="38">Revisit an unfinished interview to find the name of Malcolm’s company.</tspan></text>
+  <a href="https://github.com/28-Anon/Malcom-Wheeler-Chatbot/issues/163" xlink:href="https://github.com/28-Anon/Malcom-Wheeler-Chatbot/issues/163">
+  <text font-family="Arial, sans-serif" font-size="10.6" fill="#214f7d" font-weight="bold"><tspan x="471.42" y="19">#163</tspan></text>
+  </a>
+  <polyline points="471.419140625,21.3 495,21.3" fill="none" stroke="#214f7d" stroke-width="0.65" stroke-linecap="round" stroke-linejoin="round"/>
+  <a href="https://github.com/28-Anon/Malcom-Wheeler-Chatbot/issues/162" xlink:href="https://github.com/28-Anon/Malcom-Wheeler-Chatbot/issues/162">
+  <text font-family="Arial, sans-serif" font-size="10.6" fill="#214f7d" font-weight="bold"><tspan x="439.84" y="19">#162</tspan></text>
+  </a>
+  <polyline points="439.83828125,21.3 463.419140625,21.3" fill="none" stroke="#214f7d" stroke-width="0.65" stroke-linecap="round" stroke-linejoin="round"/>
+  <a href="https://github.com/28-Anon/Malcom-Wheeler-Chatbot/issues/187" xlink:href="https://github.com/28-Anon/Malcom-Wheeler-Chatbot/issues/187">
+  <text font-family="Arial, sans-serif" font-size="10.6" fill="#214f7d" font-weight="bold"><tspan x="408.26" y="19">#187</tspan></text>
+  </a>
+  <polyline points="408.25742187500003,21.3 431.83828125,21.3" fill="none" stroke="#214f7d" stroke-width="0.65" stroke-linecap="round" stroke-linejoin="round"/>
+  <a href="https://github.com/28-Anon/Malcom-Wheeler-Chatbot/issues/110" xlink:href="https://github.com/28-Anon/Malcom-Wheeler-Chatbot/issues/110">
+  <text font-family="Arial, sans-serif" font-size="10.6" fill="#214f7d" font-weight="bold"><tspan x="376.68" y="19">#110</tspan></text>
+  </a>
+  <polyline points="376.67656250000005,21.3 400.25742187500003,21.3" fill="none" stroke="#214f7d" stroke-width="0.65" stroke-linecap="round" stroke-linejoin="round"/>
+  <text font-family="Arial, sans-serif" font-size="10.6" fill="#29384c"><tspan x="335.69" y="19">GitHub</tspan></text>
+  </g>
+  <g id="headings">
+  <rect x="0" y="48" width="282" height="19" fill="#19263a"/>
+  <rect x="282" y="48" width="222" height="19" fill="#214f7d"/>
+  <text font-family="Arial, sans-serif" font-size="11.5" fill="#ffffff" font-weight="bold"><tspan x="11.00" y="61.6">Observed in the app</tspan></text>
+  <text font-family="Arial, sans-serif" font-size="11.5" fill="#ffffff" font-weight="bold"><tspan x="291.00" y="61.6">Assumptions about the reader</tspan></text>
+  <rect x="0" y="67" width="282" height="20" fill="#eef3f8"/>
+  <rect x="282" y="67" width="222" height="20" fill="#f6f1e6"/>
+  <text font-family="Arial, sans-serif" font-size="10.7" fill="#19263a" font-weight="bold"><tspan x="30.00" y="81">Reader action</tspan></text>
+  <text font-family="Arial, sans-serif" font-size="10.7" fill="#19263a" font-weight="bold"><tspan x="149.00" y="81">What the app does</tspan></text>
+  <text font-family="Arial, sans-serif" font-size="10.7" fill="#19263a" font-weight="bold"><tspan x="290.00" y="81">Possible thought</tspan></text>
+  <text font-family="Arial, sans-serif" font-size="10.7" fill="#19263a" font-weight="bold"><tspan x="397.00" y="81">Possible obstacle</tspan></text>
+  </g>
+  <rect x="282" y="87" width="222" height="175" fill="#fffcf5"/>
+  <polyline points="142,67 142,262" fill="none" stroke="#9da6ac" stroke-width="0.52" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="282,67 282,262" fill="none" stroke="#9da6ac" stroke-width="0.52" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="389,67 389,262" fill="none" stroke="#9da6ac" stroke-width="0.52" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="0,87 504,87" fill="none" stroke="#5a6875" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <g id="step-1">
+  <polyline points="15,118.375 15,139.625" fill="none" stroke="#214f7d" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="12.5,136.625 15,139.625 17.5,136.625" fill="none" stroke="#214f7d" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="15" cy="108.875" r="9.2" fill="#a63123"/>
+  <text font-family="Arial, sans-serif" font-size="11.5" fill="#ffffff" font-weight="bold"><tspan x="11.80" y="112.675">1</tspan></text>
+  <text font-family="Arial, sans-serif" font-size="10.9" fill="#19263a" font-weight="bold"><tspan x="30.00" y="100.335">Reload the saved</tspan><tspan x="30.00" y="112.575">interview in the</tspan><tspan x="30.00" y="124.815">same browser.</tspan></text>
+  <text font-family="Arial, sans-serif" font-size="11" fill="#19263a"><tspan x="149.00" y="100.335">The reply about</tspan><tspan x="149.00" y="112.575">New Fun and both</tspan><tspan x="149.00" y="124.815">follow-ups return.</tspan></text>
+  <text font-family="Arial, sans-serif" font-size="11" fill="#214f7d" font-style="italic"><tspan x="290.00" y="106.455">“Is my chat still</tspan><tspan x="290.00" y="118.695">here?”</tspan></text>
+  <text font-family="Arial, sans-serif" font-size="11" fill="#29384c"><tspan x="397.00" y="100.335">A new browser may</tspan><tspan x="397.00" y="112.575">not have the saved</tspan><tspan x="397.00" y="124.815">chat.</tspan></text>
+  </g>
+  <g id="step-2">
+  <polyline points="29,130.75 504,130.75" fill="none" stroke="#adb3b6" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="15,162.125 15,183.375" fill="none" stroke="#214f7d" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="12.5,180.375 15,183.375 17.5,180.375" fill="none" stroke="#214f7d" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="15" cy="152.625" r="9.2" fill="#a63123"/>
+  <text font-family="Arial, sans-serif" font-size="11.5" fill="#ffffff" font-weight="bold"><tspan x="11.80" y="156.425">2</tspan></text>
+  <text font-family="Arial, sans-serif" font-size="10.9" fill="#19263a" font-weight="bold"><tspan x="30.00" y="150.205">Open Notebook</tspan><tspan x="30.00" y="162.445">from the header.</tspan></text>
+  <text font-family="Arial, sans-serif" font-size="11" fill="#19263a"><tspan x="149.00" y="144.085">Comic shows the earlier</tspan><tspan x="149.00" y="156.325">questions and replies in</tspan><tspan x="149.00" y="168.565">order.</tspan></text>
+  <text font-family="Arial, sans-serif" font-size="11" fill="#214f7d" font-style="italic"><tspan x="290.00" y="150.205">“Is this where my</tspan><tspan x="290.00" y="162.445">chat went?”</tspan></text>
+  <text font-family="Arial, sans-serif" font-size="11" fill="#29384c"><tspan x="397.00" y="144.085">Notebook might</tspan><tspan x="397.00" y="156.325">sound like a place to</tspan><tspan x="397.00" y="168.565">take notes.</tspan></text>
+  </g>
+  <g id="step-3">
+  <polyline points="29,174.5 504,174.5" fill="none" stroke="#adb3b6" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="15,205.875 15,227.125" fill="none" stroke="#214f7d" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="12.5,224.125 15,227.125 17.5,224.125" fill="none" stroke="#214f7d" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="15" cy="196.375" r="9.2" fill="#a63123"/>
+  <text font-family="Arial, sans-serif" font-size="11.5" fill="#ffffff" font-weight="bold"><tspan x="11.80" y="200.175">3</tspan></text>
+  <text font-family="Arial, sans-serif" font-size="10.9" fill="#19263a" font-weight="bold"><tspan x="30.00" y="193.955">Switch from Comic</tspan><tspan x="30.00" y="206.195">to Transcript.</tspan></text>
+  <text font-family="Arial, sans-serif" font-size="11" fill="#19263a"><tspan x="149.00" y="187.835">The text view numbers</tspan><tspan x="149.00" y="200.075">all 11 messages and</tspan><tspan x="149.00" y="212.315">names each speaker.</tspan></text>
+  <text font-family="Arial, sans-serif" font-size="11" fill="#214f7d" font-style="italic"><tspan x="290.00" y="193.955">“I just want the</tspan><tspan x="290.00" y="206.195">words.”</tspan></text>
+  <text font-family="Arial, sans-serif" font-size="11" fill="#29384c"><tspan x="397.00" y="187.835">Finding one name in</tspan><tspan x="397.00" y="200.075">a comic may take</tspan><tspan x="397.00" y="212.315">time.</tspan></text>
+  </g>
+  <g id="step-4">
+  <polyline points="29,218.25 504,218.25" fill="none" stroke="#adb3b6" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="15" cy="240.125" r="9.2" fill="#a63123"/>
+  <text font-family="Arial, sans-serif" font-size="11.5" fill="#ffffff" font-weight="bold"><tspan x="11.80" y="243.925">4</tspan></text>
+  <text font-family="Arial, sans-serif" font-size="10.9" fill="#19263a" font-weight="bold"><tspan x="30.00" y="237.705">Scroll to question</tspan><tspan x="30.00" y="249.945">08 and reply 09.</tspan></text>
+  <text font-family="Arial, sans-serif" font-size="11" fill="#19263a"><tspan x="149.00" y="231.585">Reply 09 names the</tspan><tspan x="149.00" y="243.825">company, National</tspan><tspan x="149.00" y="256.065">Allied Publications.</tspan></text>
+  <text font-family="Arial, sans-serif" font-size="11" fill="#214f7d" font-style="italic"><tspan x="290.00" y="237.705">“That’s the name I</tspan><tspan x="290.00" y="249.945">forgot.”</tspan></text>
+  <text font-family="Arial, sans-serif" font-size="11" fill="#29384c"><tspan x="397.00" y="231.585">Similar questions</tspan><tspan x="397.00" y="243.825">can be hard to tell</tspan><tspan x="397.00" y="256.065">apart.</tspan></text>
+  </g>
+  <g id="observed-friction-and-proposal">
+  <rect x="0" y="262" width="252" height="32" fill="#eef3f8"/>
+  <rect x="252" y="262" width="252" height="32" fill="#f6f1e6"/>
+  <polyline points="0.5,262 251.5,262" fill="none" stroke="#19263a" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="252.5,262 503.5,262" fill="none" stroke="#a63123" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text font-family="Arial, sans-serif" font-size="10.8" fill="#19263a" font-weight="bold"><tspan x="10.00" y="274.5">Observed friction</tspan></text>
+  <text font-family="Arial, sans-serif" font-size="11" fill="#19263a"><tspan x="10.00" y="288">Finding reply 09 required scrolling.</tspan></text>
+  <text font-family="Arial, sans-serif" font-size="10.8" fill="#a63123" font-weight="bold"><tspan x="262.00" y="274.5">Suggested change</tspan></text>
+  <text font-family="Arial, sans-serif" font-size="11" fill="#19263a"><tspan x="262.00" y="288">Link each topic to its first exchange.</tspan></text>
+  </g>
+</svg>
