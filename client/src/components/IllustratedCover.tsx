@@ -25,7 +25,7 @@ export function IllustratedCover({ ref, onStart, onMessages, tools }: Illustrate
           <p className={styles.kicker}>An interactive comics history</p>
           <h1 id="cover-title">DC before<br /> the capes.</h1>
           <p className={styles.intro}>
-            Interview Malcolm Wheeler-Nicholson, the publisher who helped build the company that became DC Comics.
+            Interview Malcolm Wheeler-Nicholson, the soldier turned publisher who helped build the company that became DC Comics.
           </p>
           <button type="button" className={styles.start} onClick={onStart}>
             Begin the interview
