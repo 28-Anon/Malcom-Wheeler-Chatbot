@@ -235,3 +235,18 @@ test("#188: downloads the conversation as a text file from the notebook", async 
   expect(text).toContain("You: Were you in the army?");
   expect(text).toContain("Topics explored: Army career");
 });
+
+test("Messages scrolls each new reply fully into place, so the reply buttons line up with what is drawn", async ({ page }) => {
+  await beginInterview(page);
+  await page.getByRole("button", { name: "Messages", exact: true }).click();
+  for (const choice of ["How are you keeping, Major?", "Can you tell me about yourself?"]) {
+    await page.getByRole("button", { name: choice }).click();
+    await expect(page.getByText("The Major is typing…")).toBeHidden();
+    // The newest message should end up at the top of the chat pane, not stop part-way
+    await expect.poll(() => page.evaluate(() => {
+      const pane = document.querySelector(".conversation-scroll")!;
+      const last = [...pane.querySelectorAll("[role=log] li")].pop()!;
+      return Math.round(last.getBoundingClientRect().top - pane.getBoundingClientRect().top);
+    })).toBeLessThan(40);
+  }
+});

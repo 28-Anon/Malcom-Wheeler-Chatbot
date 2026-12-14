@@ -128,6 +128,10 @@ export function ChatWindow({ view: active, started, navigate: go, display }: Cha
     if (reply && pane && reply.offsetHeight > pane.clientHeight - 24) {
       reply.focus({ preventScroll: true });
       reply.scrollIntoView?.({ block: "start", behavior: "instant" });
+    } else if (reply && mode === "Messages") {
+      // The message list is already smooth-scrolling to this reply. Letting focus scroll as well
+      // cut that scroll short, and the reply buttons could then miss clicks until the page was scrolled.
+      reply.focus({ preventScroll: true });
     } else {
       (reply ?? fallback)?.focus();
     }
