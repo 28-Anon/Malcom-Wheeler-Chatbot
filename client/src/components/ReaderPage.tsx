@@ -91,8 +91,43 @@ function Settings({ navigate }: Pick<Props, "navigate">) {
         <strong>Account</strong>View the sample profile.
       </button>
       <button className="reader-link" onClick={() => navigate("privacy")}>
-        <strong>Privacy policy</strong>Policy unavailable.
+        <strong>Privacy policy</strong>What the app stores and where.
       </button>
+    </section>
+  );
+}
+
+/**
+ * Privacy policy (#107). Describes only what the app really does: no accounts, no cookies, no analytics.
+ * Keep it in step with conversationStorage.ts, preferences.ts and the server's sessionStore.ts.
+ */
+function Privacy() {
+  return (
+    <section className="reader-settings reader-privacy">
+      <p className="reader-notice">Last updated 13 December 2026.</p>
+      <h2>What we collect</h2>
+      <ul>
+        <li>The replies you pick and the questions you type (up to 200 characters each).</li>
+        <li>Nothing else. There are no real accounts: the Account page shows a sample profile, and no name, email or password is ever asked for.</li>
+      </ul>
+      <h2>Where it is kept</h2>
+      <ul>
+        <li><strong>On our server:</strong> your conversation’s progress (rapport, topics and where you are) is held in memory only, never in a database or file. It is deleted when the server restarts, or sooner when more than 1,000 conversations are open. To stop people sending too many requests, the server also counts requests from each IP address for one minute.</li>
+        <li><strong>In your browser:</strong> the current conversation is saved in this browser’s local storage, so it carries on if you refresh the page. Your theme, text size and motion choices are saved there too. This saved copy stays on your device.</li>
+      </ul>
+      <h2>What we don’t do</h2>
+      <ul>
+        <li>No cookies, analytics, adverts or tracking.</li>
+        <li>No sharing or selling of anything you type. Nothing is sent to any third party, including AI services: Malcolm’s replies are written in advance by our team.</li>
+      </ul>
+      <h2>Removing your data</h2>
+      <ul>
+        <li>Ending a conversation or starting a new one removes the saved conversation from your browser.</li>
+        <li>Clearing this site’s data in your browser settings removes everything, including your appearance choices.</li>
+        <li>A transcript is only saved to your computer if you choose Download transcript in the Notebook.</li>
+      </ul>
+      <h2>Terms of use</h2>
+      <p>The Major’s Desk is an educational project. Malcolm Wheeler-Nicholson’s replies are a dramatised portrayal based on historical sources, not his own words, and may simplify events. Please don’t type personal information into the chat.</p>
     </section>
   );
 }
@@ -128,7 +163,7 @@ export function ReaderPage({ view, navigate, display }: Props) {
           {view === "settings" && <Settings navigate={navigate} />}
           {view === "appearance" && <AppearanceSettings preferences={display.preferences}
             saved={display.saved} onChange={display.update} />}
-          {view === "privacy" && <p>The privacy policy is not available yet.</p>}
+          {view === "privacy" && <Privacy />}
           {!editing && previous && <button className="reader-back" onClick={() => window.history.back()}>
             <span aria-hidden="true">← </span>Back to {previous}
           </button>}

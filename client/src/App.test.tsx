@@ -96,7 +96,9 @@ it("keeps a Messages draft through Settings, Home, Back and Privacy", async () =
   window.history.back();
   await screen.findByRole("heading", { name: "Settings" });
   await click("Privacy policy");
-  expect(screen.getByText(/privacy policy is not available/)).toBeVisible();
+  // The real policy, not a placeholder (#107)
+  expect(screen.getByRole("heading", { name: "What we collect" })).toBeVisible();
+  expect(screen.getByText(/No cookies, analytics, adverts or tracking/)).toBeVisible();
   await click("Back to settings");
   await screen.findByRole("heading", { name: "Settings" });
   await click("Back to messages");
