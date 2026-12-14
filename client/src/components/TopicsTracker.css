@@ -1,38 +1,96 @@
-/* Topics tracker (issue #66). Inherits the page colours so it works in light and dark mode. */
 .topics-tracker {
-  margin-block: 1rem;
+  grid-area: topics;
+  display: flex;
+  flex-direction: column;
+  flex: none;
+  max-height: 45%;
+  overflow-wrap: anywhere;
   text-align: start;
 }
 
-.topics-tracker h2 {
-  margin: 0 0 0.4rem;
-  font-size: 1rem;
-  font-weight: 700;
+.topics-summary h2 {
+  margin: 0;
+  font: 700 1rem/1.4 "Desk Sans", sans-serif;
+  letter-spacing: normal;
 }
 
-.topics-tracker h2 span {
-  margin-inline-start: 0.4rem;
-  font-weight: 400;
+.topics-summary h2 span {
+  display: inline-block;
+  color: var(--accent);
+  white-space: nowrap;
 }
+
+.topics-summary button { display: none; }
 
 .topics-tracker ul {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.4rem;
-  margin: 0;
+  overflow-y: auto;
+  gap: .35rem .8rem;
+  margin: .45rem 0 0;
   padding: 0;
   list-style: none;
 }
 
+.topics-tracker ul:focus-visible {
+  outline: 3px solid var(--outgoing);
+  outline-offset: 2px;
+}
+
 .topics-tracker li {
-  padding: 0.25rem 0.6rem;
-  border: 1px dashed currentColor;
-  font-size: 1rem;
-  opacity: 0.7;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+.topics-tracker li span {
+  display: inline-block;
+  min-width: 1em;
+  font-weight: 700;
+  text-align: center;
 }
 
 .topics-tracker li.found {
-  border-style: solid;
+  color: var(--ink);
   font-weight: 700;
-  opacity: 1;
+}
+
+.topics-tracker .found span { color: var(--accent); }
+
+@media (max-width: 56rem) {
+  .topics-tracker {
+    max-height: none;
+    border-bottom: 1px solid var(--outline);
+  }
+  .topics-summary {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding-right: 44px;
+  }
+  .topics-summary h2 {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    column-gap: .45em;
+  }
+  .topics-summary button {
+    display: flex;
+    position: absolute;
+    inset: 0;
+    align-items: center;
+    justify-content: flex-end;
+    background: transparent;
+    color: var(--ink);
+    border: 0;
+    font: 700 1.35rem "Desk Sans", sans-serif;
+    cursor: pointer;
+  }
+  .topics-summary button:focus-visible { outline: 3px solid var(--outgoing); outline-offset: -3px; }
+  .topics-tracker ul {
+    margin: 0;
+    padding-bottom: .45rem;
+    max-height: 23cqh;
+  }
+  .topics-tracker ul[data-expanded=false] { display: none; }
 }

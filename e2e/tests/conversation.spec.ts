@@ -16,7 +16,7 @@ async function beginInterview(page: Page) {
 /** Types a question into the question box and sends it. */
 async function ask(page: Page, question: string) {
   await page.getByPlaceholder("Ask a question…").fill(question);
-  await page.getByRole("button", { name: "Send" }).click();
+  await page.getByRole("button", { name: "Send", exact: true }).click();
 }
 
 test("plays a full conversation with choices and a typed question, reaches an ending, and restarts", async ({ page }) => {
@@ -43,6 +43,7 @@ test("plays a full conversation with choices and a typed question, reaches an en
   await expect(page.getByRole("log", { name: "Conversation" })).toHaveCount(0);
   await page.getByRole("button", { name: "Read your comic" }).click();
   await expect(page.getByRole("main")).toContainText("How are you keeping, Major?");
+  await page.getByRole("button", { name: "Next", exact: true }).click();
   await expect(page.getByRole("main")).toContainText("Were you in the army?");
   await page.getByRole("button", { name: "Back to the ending" }).click();
 
@@ -64,6 +65,37 @@ test("works the same in the Messages view", async ({ page }) => {
   await page.getByRole("button", { name: "End conversation" }).click();
   await page.getByRole("button", { name: "Thank you for your time, Major." }).click();
   await expect(page.getByRole("heading", { name: "Unfinished business", level: 1 })).toBeVisible();
+});
+
+test("both cover shortcuts share a single session and the notebook remembers the page", async ({ page }) => {
+  let sessions = 0;
+  page.on("request", request => {
+    if (request.method() === "POST" && new URL(request.url()).pathname === "/api/sessions") sessions++;
+  });
+  const button = (name: string) => page.getByRole("button", { name, exact: true });
+  await page.goto("/");
+  await button("Open messages").click();
+  await expect(page).toHaveURL(/\/messages$/);
+  await expect(page.getByRole("log").getByRole("listitem")).toHaveCount(1);
+  await ask(page, "Were you in the army?");
+  await expect(page.getByText(/Cavalry, mind you/)).toBeVisible();
+  await button("The Major’s Desk — Home").click();
+  await button("Begin the interview").click();
+  await expect(page.getByRole("blockquote")).toContainText("Cavalry, mind you");
+  await button("The Major’s Desk — Home").click();
+  await button("Open messages").click();
+  await ask(page, "What did you write for the pulps?");
+  await expect(page.getByRole("log").getByRole("listitem")).toHaveCount(5);
+  await button("Notebook").click();
+  await expect(page.getByRole("status")).toHaveText("Page 1 of 2");
+  await button("Next").press("Enter");
+  await expect(page.getByRole("listitem")).toHaveCount(2);
+  await button("Return to messages").click();
+  await button("Notebook").click();
+  await expect(page.getByRole("status")).toHaveText("Page 2 of 2");
+  await button("Transcript").click();
+  await expect(page.getByRole("listitem")).toHaveCount(5);
+  expect(sessions).toBe(1);
 });
 
 test("explains the problem when a question is too long, and won't send it", async ({ page }) => {
@@ -129,6 +161,7 @@ test("Notebook keeps the draft, includes the ending, and resets with the session
   await button("End conversation").click();
   await button("Thank you for your time, Major.").click();
   await button("Read your comic").click();
+  await button("Next").click();
   await expect(page.getByRole("listitem").last()).toContainText("that's enough for one day");
   await button("Back to the ending").click();
   await button("Start a new interview").click();

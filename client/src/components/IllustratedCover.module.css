@@ -84,7 +84,7 @@
   .colophon span { display: none; }
 }
 
-.book {
+.messages {
   margin: .65rem 0 0 .6rem;
   background: transparent;
   color: var(--ink);
@@ -94,8 +94,8 @@
   padding: .85rem;
   cursor: pointer;
 }
-.book:focus-visible { outline: 3px solid var(--outgoing); outline-offset: 4px; }
-@media (max-width: 720px) { .book { width: 100%; margin-left: 0; } }
+.messages:focus-visible { outline: 3px solid var(--outgoing); outline-offset: 4px; }
+@media (max-width: 720px) { .messages { width: 100%; margin-left: 0; } }
 
 /* At high zoom or beside a docked inspector, keep Home clear of the toolbar. */
 @media (max-width: 280px) {

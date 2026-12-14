@@ -67,7 +67,7 @@ function App() {
   return (
     <>
       {view === "cover" && <IllustratedCover ref={cover} onStart={() => navigate("interview")}
-        onNotebook={() => navigate("notebook")}
+        onMessages={() => navigate("messages")}
         tools={<DeskBar display={display} navigate={navigate} view={view} />} />}
       {isReaderView(view) && <ReaderPage key={view} view={view} display={display} navigate={navigate} />}
       <div ref={interview} hidden={view === "cover" || isReaderView(view)} tabIndex={-1}>

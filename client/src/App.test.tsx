@@ -1,3 +1,4 @@
+import { StrictMode } from "react";
 import { cleanup, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
@@ -38,11 +39,29 @@ it("opens Interview with Enter, and does not start another session after going B
   expect(startConversation).toHaveBeenCalledTimes(1);
 });
 
+it("opens Messages directly and reuses the same conversation from either cover button", async () => {
+  const user = userEvent.setup();
+  render(<StrictMode><App /></StrictMode>);
+  const click = (name: string) => user.click(screen.getByRole("button", { name }));
+  await click("Open messages");
+  expect(window.location.pathname).toBe("/messages");
+  expect(await screen.findByRole("log")).toHaveTextContent(mockStart.node.text);
+  expect(screen.queryByText(/dramati[sz]ed chat/i)).not.toBeInTheDocument();
+  window.history.back();
+  await screen.findByRole("button", { name: "Begin the interview" });
+  await click("Begin the interview");
+  expect(await screen.findByRole("blockquote")).toHaveTextContent(mockStart.node.text);
+  await click("The Major’s Desk — Home");
+  await click("Open messages");
+  expect(screen.getByRole("log")).toHaveTextContent(mockStart.node.text);
+  expect(startConversation).toHaveBeenCalledTimes(1);
+});
+
 it("restores the chat view with Back and returns from Notebook without a new session", async () => {
   const user = userEvent.setup();
   render(<App />);
   const click = (name: string) => user.click(screen.getByRole("button", { name }));
-  await click("Open notebook");
+  await click("Notebook");
   expect(startConversation).not.toHaveBeenCalled();
   await click("Back to cover");
   await screen.findByRole("button", { name: "Begin the interview" });

@@ -89,6 +89,7 @@ export function ChatWindow({ view: active, started, navigate: go, display }: Cha
   }, [ask]);
   const [current, setCurrent] = useState<DialogueResponse | null>(null);
   const [messages, setMessages] = useState<ChatMessage[]>([]);
+  const [bookmark, setBookmark] = useState(0);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<ErrorNotice | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
@@ -156,6 +157,7 @@ export function ChatWindow({ view: active, started, navigate: go, display }: Cha
     restoreFocus.current = true;
     setCurrent(null);
     setMessages([]);
+    setBookmark(0);
     setNotice(null);
     setLoading(true);
     setError(null);
@@ -269,7 +271,8 @@ export function ChatWindow({ view: active, started, navigate: go, display }: Cha
       {started && <div hidden={reading}>{chat}</div>}
       {reading && <main className="interview-shell" style={appearance}>
         {masthead}
-        <Notebook messages={notebookMessages} topics={current?.state.topicsVisited ?? []}
+        <Notebook bookmark={bookmark} onBookmark={setBookmark}
+          messages={notebookMessages} topics={current?.state.topicsVisited ?? []}
           large={preferences.textSize !== "default"} onReturn={() => from ? window.history.back() : go(started ? "interview" : "cover", true)}
           returnLabel={returnLabel} />
       </main>}
@@ -345,14 +348,16 @@ export function ChatWindow({ view: active, started, navigate: go, display }: Cha
     <main ref={main} className="interview-shell conversation-frame" style={appearance}>
       {navigation}
       <section className="interview-grid">
-        <figure className="conversation-art">{flashback ? <>
-          <img src={flashbackArt} alt="Illustration of the publisher at his desk" />
-          <figcaption>Flashback　/　1935</figcaption>
-        </> : portrait}</figure>
+        <div className="conversation-rail">
+          <figure className="conversation-art">{flashback ? <>
+            <img src={flashbackArt} alt="Illustration of the publisher at his desk" />
+            <figcaption>Flashback　/　1935</figcaption>
+          </> : portrait}</figure>
+          {tracker}
+        </div>
         <div className="interview-copy conversation-scroll" tabIndex={0} role="region" aria-label="Interview dialogue">
           <h2>Malcolm Wheeler-Nicholson</h2>
           <MoodLabel mood={mood} />
-          {tracker}
           {/* Focus moves here after each reply, so it is read out once (no aria-live, which read it twice) */}
           {current && <blockquote data-mood={mood} id="latest-reply" tabIndex={-1}>{current.node.text}</blockquote>}
           {status}{choices}

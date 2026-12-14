@@ -6,10 +6,10 @@
 .desk-bar .open-notebook { min-height: 44px; }
 .desk-bar .open-notebook:disabled { cursor: default; opacity: 1; }
 .desk-tools { flex-wrap: wrap; align-items: center; }
-.notebook { overflow-wrap: anywhere; }
+.notebook { overflow-wrap: anywhere; container-type: inline-size; }
 .notebook nav, .book-heading, .book-actions {
   display: flex; align-items: center; justify-content: space-between;
-  flex-wrap: wrap; gap: .75rem; padding: 1rem 0;
+  flex-wrap: wrap; gap: .75rem; padding: .6rem 0;
 }
 .notebook strong, .byline, .notebook footer {
   font: 700 .85em/1.4 "Desk Sans", sans-serif;
@@ -17,7 +17,7 @@
 }
 .notebook button {
   background: var(--incoming); color: var(--ink); border: 1px solid var(--ink);
-  padding: .65em 1.1em; font: 700 .95em/1.4 "Desk Sans", sans-serif; min-height: 44px;
+  padding: .45em 1em; font: 700 .95em/1.4 "Desk Sans", sans-serif; min-height: 44px;
 }
 .notebook nav div { display: flex; flex-wrap: wrap; }
 .notebook button[aria-pressed=true] { background: var(--ink); color: var(--paper); }
@@ -25,44 +25,123 @@
   border-top: 5px double var(--ink);
   border-bottom: 2px solid var(--ink);
   display: grid; grid-template-columns: 1fr 2.4fr 1fr;
-  align-items: center; padding: .65rem 0; gap: .5rem;
+  align-items: center; padding: .35rem 0; gap: .5rem;
 }
 .notebook header strong { display: block; }
 .notebook header div:last-child { text-align: right; }
 .notebook h1 {
   text-align: center; margin: 0; color: inherit; letter-spacing: -.035em;
-  font: clamp(2.35em, 5.6vw, 5em)/1.04 "Desk Serif", serif;
+  font: clamp(2.1em, 5vw, 4em)/1.04 "Desk Serif", serif;
 }
 .notebook h1:focus { outline: none; }
 .notebook h2 { margin: 0; text-transform: uppercase; color: inherit; font: 700 2.15em/1.1 "Desk Condensed", sans-serif; }
-.book-topics { margin: 0 0 1em; }
+.book-topics { margin: 1em 0 0; }
 .book-topics strong { margin-right: .65em; }
 .notebook ol { margin: 0; padding: 0; list-style: none; }
-.comic-panels { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .85rem; }
-.comic-panels[data-large=true] { grid-template-columns: minmax(0,1fr); }
+.notebook .book-pager {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: .5rem;
+  padding: .45rem 0;
+  background: var(--paper);
+  border-top: 1px solid var(--ink);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.book-pager button { justify-self: start; min-width: 7em; white-space: nowrap; }
+.book-pager button:last-child { justify-self: end; }
+.book-pager button:not([aria-disabled=true]):hover { background: var(--ink); color: var(--paper); }
+.book-pager button[aria-disabled=true] {
+  color: var(--muted);
+  border-color: var(--outline);
+  background: transparent;
+  cursor: default;
+}
+.book-pager button:focus-visible { outline-offset: -4px; }
+
+.comic-panels {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(10px, 1.1vw, 18px);
+}
 .comic-panels li {
-  position: relative; display: flex; flex-direction: column;
-  border: 2px solid var(--ink); background: var(--paper); box-shadow: 2px 3px 0 #19263a38;
+  grid-column: 1 / -1;
+  position: relative;
+  display: grid;
+  grid-template-rows: minmax(clamp(9rem, 14vw, 13rem), 1fr) auto;
+  grid-template-columns: minmax(0, 1fr);
+  border: 4px solid var(--ink);
+  background: var(--paper);
 }
-.comic-panels img {
-  width: 100%; aspect-ratio: 1.8; object-fit: cover; object-position: center 24%;
-  flex-grow: 1; min-height: 9rem; max-height: 32rem;
+.comic-shot {
+  position: absolute;
+  grid-area: 1 / 1 / 2 / 2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 30%;
 }
-.comic-panels[data-large=true] img { aspect-ratio: 2.6; }
 .comic-panels .byline {
-  position: absolute; z-index: 1; top: .55rem; left: .55rem;
-  padding: .2em .65em; color: #fffaf0; background: #19263a; font-size: .75em;
+  grid-area: 1 / 1;
+  z-index: 1;
+  place-self: end start;
+  margin: 0 0 1.9rem .45rem;
+  padding: .2em .65em;
+  color: #fffaf0;
+  background: #19263a;
 }
 .comic-panels p {
-  position: relative; margin: -1.35em .75rem .75rem; padding: .5em .75em;
-  background: var(--incoming); border: 2px solid var(--ink); border-radius: .5rem;
-  line-height: 1.5; white-space: pre-wrap;
+  position: relative;
+  margin: -1.35em .75rem .75rem;
+  padding: .55em .85em;
+  background: var(--incoming);
+  border: 2px solid var(--ink);
+  border-radius: .65rem;
+  line-height: 1.5;
+  white-space: pre-wrap;
 }
 .comic-panels p::before {
-  content: ""; position: absolute; top: -.55em; left: 2em; width: .9em; height: .9em;
-  transform: skew(20deg) rotate(45deg); background: var(--incoming);
-  border-left: 2px solid var(--ink); border-top: 2px solid var(--ink);
+  content: "";
+  position: absolute;
+  top: -.55em;
+  left: 80%;
+  width: .9em;
+  height: .9em;
+  transform: skew(20deg) rotate(45deg);
+  background: var(--incoming);
+  border-left: 2px solid var(--ink);
+  border-top: 2px solid var(--ink);
 }
+
+@media (min-width: 761px) {
+  .comic-panels[data-large=false] .small { grid-column: span 5; }
+  .comic-panels[data-large=false] .medium { grid-column: span 7; }
+  .comic-panels :is(.wide, [data-large=true] li):not([data-eyes]) {
+    grid-template-rows: auto;
+    grid-template-columns: 45% minmax(0, 1fr);
+    align-items: center;
+    min-height: 10rem;
+    background: radial-gradient(var(--outline) .65px, transparent .85px) 0 0 / 5px 5px;
+  }
+  .comic-panels :is(.wide, [data-large=true] li):not([data-eyes]) .byline { margin-bottom: .45rem; }
+  .comic-panels :is(.wide, [data-large=true] li):not([data-eyes]) .comic-shot {
+    border-right: 3px solid var(--ink);
+    box-sizing: border-box;
+  }
+  .comic-panels :is(.wide, [data-large=true] li):not([data-eyes]) p {
+    grid-column: 2;
+    margin: 1rem 1.15rem;
+  }
+  .comic-panels :is(.wide, [data-large=true] li):not([data-eyes]) p::before {
+    top: calc(50% - .45em);
+    left: -.55em;
+    transform: rotate(-45deg);
+  }
+}
+
 .book-transcript li { max-width: 68ch; padding: 1em 0; border-top: 1px solid var(--outline); }
 .book-transcript p { margin-top: .35em; white-space: pre-wrap; line-height: 1.6; }
 .book-transcript .byline span:last-child { color: var(--muted); text-transform: capitalize; }
@@ -71,13 +150,45 @@
 .notebook footer { color: var(--muted); }
 .empty-book { padding: 2rem 0; }
 @media (max-width: 760px) {
-  .comic-panels { grid-template-columns: minmax(0,1fr); }
-  .notebook header { grid-template-columns: 1fr 1fr; font-size: .9em; }
-  .notebook h1 { grid-column: 1 / -1; grid-row: 1; }
-  .notebook nav button { padding-inline: .65em; }
+  .notebook header { display: block; }
+  .notebook header div, .book-heading span { display: none; }
+  .notebook nav button { padding-inline: .5em; min-width: 44px; }
+  .notebook > nav { justify-content: center; gap: .4rem; }
+  .book-heading { justify-content: center; padding: .4rem 0; }
+  .book-heading h2 { font-size: 1.6em; }
+  .notebook .book-pager { gap: .25rem; }
   .book-actions button { width: 100%; }
+  .comic-panels li { grid-template-rows: clamp(145px, 42vw, 220px) auto; }
+  .comic-panels .byline { margin-bottom: 1.45rem; }
+  .comic-panels p { margin: -1em .45rem .45rem; padding: .45em .6em; }
+}
+@container (width < 18em) {
+  .notebook .book-pager { grid-template-columns: 1fr 1fr; }
+  .book-pager span { grid-column: 1 / -1; grid-row: 1; text-align: center; }
+  .book-pager button { width: 100%; }
+}
+
+
+/* Leave the gaze uninterrupted, even when the other panel has a long caption. */
+.comic-panels li[data-eyes] {
+  grid-template-rows: auto auto 1fr;
+  background: radial-gradient(var(--outline) .65px, transparent .85px) 0 0 / 5px 5px;
+}
+.comic-panels [data-eyes] .comic-shot {
+  position: static;
+  height: auto;
+  aspect-ratio: 4;
+  object-position: center;
+  border-bottom: 3px solid var(--ink);
+}
+.comic-panels [data-eyes] .byline {
+  grid-row: 2;
+  margin: 0 0 0 .65rem;
+}
+.comic-panels [data-eyes] p {
+  align-self: center;
+  margin-block: .35rem .65rem;
 }
 @media (min-width: 761px) {
-  .comic-panels li:last-child:nth-child(odd) { grid-column: 1 / -1; }
-  .comic-panels li:last-child:nth-child(odd) img { aspect-ratio: 2.6; }
+  .comic-panels :is(.wide, [data-large=true] li)[data-eyes] .comic-shot { aspect-ratio: 6; }
 }

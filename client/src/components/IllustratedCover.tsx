@@ -6,11 +6,11 @@ interface IllustratedCoverProps {
   ref?: Ref<HTMLElement>;
   onStart: () => void;
   tools: React.ReactNode;
-  onNotebook: () => void;
+  onMessages: () => void;
 }
 
 /** Editorial cover, based on the desktop and phone Penpot boards. */
-export function IllustratedCover({ ref, onStart, onNotebook, tools }: IllustratedCoverProps) {
+export function IllustratedCover({ ref, onStart, onMessages, tools }: IllustratedCoverProps) {
   return (
     <main ref={ref} tabIndex={-1} className={styles.cover} aria-labelledby="cover-title">
       <div className={styles.feature}>
@@ -30,7 +30,7 @@ export function IllustratedCover({ ref, onStart, onNotebook, tools }: Illustrate
           <button type="button" className={styles.start} onClick={onStart}>
             Begin the interview
           </button>
-          <button type="button" className={styles.book} onClick={onNotebook}>Open notebook</button>
+          <button type="button" className={styles.messages} onClick={onMessages}>Open messages</button>
         </div>
       </div>
 

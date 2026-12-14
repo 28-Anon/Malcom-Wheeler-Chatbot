@@ -8,6 +8,14 @@
 
 See also the [persona](persona.md), [conversation schema](schema.md) and [system architecture diagram](architecture.png) ([SVG](architecture.svg)).
 
+## Comic Notebook artwork
+
+The [editor](illustrated-frontend/editor.jpg) and [reporter](illustrated-frontend/reporter.jpg) from the Illustrated Edition are the character references. Both pictures also appear in the comic.
+
+On 13 December 2026, we used OpenAI image generation in Codex to create [22 additional panels](../../client/src/assets/notebook/). These include four views of the desk, nine shots of Malcolm and nine of the interviewer, including close-ups of their eyes. The sample comic page guided the layout only.
+
+The [panel selection code](../../client/src/components/comicArtwork.ts) chooses from the saved images using the speaker and Malcolm’s recorded mood. The app displays the conversation as selectable text.
+
 ## Animated artwork
 
 - [Angry clench](animations/angry-clench.gif)
